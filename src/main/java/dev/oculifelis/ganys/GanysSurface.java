@@ -13,6 +13,7 @@ import dev.oculifelis.ganys.block.WeepingPodBlock;
 import dev.oculifelis.ganys.block.SoulTntBlock;
 import dev.oculifelis.ganys.entity.SoulPrimedTnt;
 import dev.oculifelis.ganys.entity.BlazeGolem;
+import dev.oculifelis.ganys.entity.LightningBall;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import dev.oculifelis.ganys.block.SoulChestBlock;
@@ -294,6 +295,10 @@ public final class GanysSurface {
     /** Blaze golem: two blaze blocks and a pumpkin; it guards against monsters with small fireballs. Stats in the blaze_golem data map. */
     public static final Supplier<EntityType<BlazeGolem>> BLAZE_GOLEM = ENTITIES.registerEntityType("blaze_golem", BlazeGolem::new,
             MobCategory.MISC, b -> b.sized(1.4F, 3.9F).eyeHeight(3.1F).fireImmune().clientTrackingRange(10));
+
+    /** Lightning ball: flies straight with no drop and calls a lightning bolt down where it hits. */
+    public static final Supplier<EntityType<LightningBall>> LIGHTNING_BALL = ENTITIES.registerEntityType("lightning_ball",
+            LightningBall::new, MobCategory.MISC, b -> b.sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
 
     private static Consumable.Builder tea() {
         return Consumables.defaultDrink().consumeSeconds(1.75F);
