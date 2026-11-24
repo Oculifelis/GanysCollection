@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "zxz",
+    "yzy"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:water_bucket"
+    },
+    "y": {
+      "item": "minecraft:ender_pearl"
+    },
+    "z": {
+      "tag": "c:ingots/gold"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:infinite_bucket",
+    "count": 1
+  }
+}

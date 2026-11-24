@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "ganyscollection:nether_club",
+    "ganyscollection:sceptre_of_fire_charging",
+    "ganyscollection:sceptre_of_lightning",
+    "ganyscollection:sceptre_of_concealment",
+    "ganyscollection:sceptre_of_withering"
+  ]
+}

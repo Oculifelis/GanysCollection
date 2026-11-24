@@ -1,0 +1,19 @@
+{
+  "values": {
+    "ganyscollection:sceptre_of_fire_charging": {
+      "ammo": "ganyscollection:sceptre_ammo/fire_charging",
+      "ammo_saves_durability": true,
+      "speed": 0.1,
+      "explosion_power": 1
+    },
+    "ganyscollection:sceptre_of_lightning": {
+      "speed": 1.5
+    },
+    "ganyscollection:sceptre_of_concealment": {
+      "ammo": "ganyscollection:sceptre_ammo/concealment"
+    },
+    "ganyscollection:sceptre_of_withering": {
+      "speed": 0.1
+    }
+  }
+}

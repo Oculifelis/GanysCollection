@@ -1,0 +1,17 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "ganyscollection:item/sceptre_of_withering_cage"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "ganyscollection:item/sceptre_of_withering_icon"
+    },
+    "ground": {
+      "parent": "ganyscollection:item/sceptre_of_withering_icon"
+    },
+    "fixed": {
+      "parent": "ganyscollection:item/sceptre_of_withering_icon"
+    }
+  }
+}

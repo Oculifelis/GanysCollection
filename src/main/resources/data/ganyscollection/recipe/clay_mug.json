@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x x",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:clay_mug",
+    "count": 1
+  }
+}

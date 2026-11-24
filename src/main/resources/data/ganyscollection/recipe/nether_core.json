@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xyz",
+    "wab",
+    "cde"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:magma_cream"
+    },
+    "y": {
+      "item": "minecraft:nether_wart"
+    },
+    "z": {
+      "item": "minecraft:quartz"
+    },
+    "w": {
+      "item": "minecraft:blaze_rod"
+    },
+    "a": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "b": {
+      "item": "minecraft:soul_sand"
+    },
+    "c": {
+      "item": "minecraft:nether_bricks"
+    },
+    "d": {
+      "item": "minecraft:ghast_tear"
+    },
+    "e": {
+      "item": "minecraft:wither_skeleton_skull"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:nether_core",
+    "count": 1
+  }
+}
