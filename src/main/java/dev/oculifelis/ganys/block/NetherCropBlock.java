@@ -1,7 +1,7 @@
 package dev.oculifelis.ganys.block;
 
 import com.mojang.serialization.MapCodec;
-import dev.oculifelis.ganys.GanysBlocks;
+import dev.oculifelis.ganys.GanysTags;
 import dev.oculifelis.ganys.GanysItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -34,7 +34,7 @@ public class NetherCropBlock extends CropBlock {
 
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-        return state.is(GanysBlocks.TILLED_NETHERRACK.get());
+        return state.is(GanysTags.NETHER_CROP_SOIL);
     }
 
     @Override

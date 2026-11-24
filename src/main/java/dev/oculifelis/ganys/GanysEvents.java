@@ -19,7 +19,6 @@ import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -38,7 +37,10 @@ import org.jetbrains.annotations.Nullable;
 /** Gany's End game events: inventory tagging, head drops, scythe charging, the endium chestplate and ender flower bone meal. */
 public final class GanysEvents {
     public static void register(IEventBus modBus) {
-        modBus.addListener((RegisterDataMapTypesEvent e) -> e.register(MobHead.DATA_MAP));
+        modBus.addListener((RegisterDataMapTypesEvent e) -> {
+            e.register(MobHead.DATA_MAP);
+            e.register(InteractionData.CROP_SEEDS);
+        });
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener(GanysEvents::tag);
         bus.addListener(EventPriority.LOWEST, GanysEvents::livingDrops);
@@ -97,7 +99,7 @@ public final class GanysEvents {
         if (head != null) {
             int looting = weapon.isEmpty() ? 0 : level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
                     .get(Enchantments.LOOTING).map(h -> EnchantmentHelper.getItemEnchantmentLevel(h, weapon)).orElse(0);
-            if (head.random() && victim.getRandom().nextInt(Math.max(200 - 50 * looting, 50)) == 0) {
+            if (head.random() && victim.getRandom().nextInt(head.rollBound(looting)) == 0) {
                 addHead(event, victim, head);
             }
             if (weapon.getItem() instanceof EnderScytheItem) {
@@ -139,7 +141,7 @@ public final class GanysEvents {
     private static void bonemeal(BonemealEvent event) {
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
-        if (level.dimension() != Level.END || !event.getState().is(Blocks.END_STONE) || !level.getBlockState(pos.above()).isAir()) return;
+        if (level.dimension() != Level.END || !event.getState().is(GanysTags.ENDER_FLOWER_SOIL) || !level.getBlockState(pos.above()).isAir()) return;
         if (!level.isClientSide()) {
             level.setBlockAndUpdate(pos.above(), GanysBlocks.ENDER_FLOWER.get().defaultBlockState());
             event.getStack().shrink(1);
@@ -150,7 +152,7 @@ public final class GanysEvents {
     /** The endium chestplate keeps out fire and lava damage. */
     private static void fireproofChest(LivingIncomingDamageEvent event) {
         if (event.getSource().is(DamageTypeTags.IS_FIRE)
-                && event.getEntity().getItemBySlot(EquipmentSlot.CHEST).is(GanysItems.ENDIUM_CHESTPLATE.get())) {
+                && event.getEntity().getItemBySlot(EquipmentSlot.CHEST).is(GanysTags.FIREPROOF_CHEST_ARMOR)) {
             event.setCanceled(true);
         }
     }

@@ -92,3 +92,7 @@ tasks.named('jar') {
         into 'META-INF'
     }
 }
+
+if (providers.gradleProperty('interactionTests').isPresent()) {
+    apply from: 'gradle/interaction-tests.gradle'
+}
