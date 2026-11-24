@@ -8,6 +8,7 @@ import dev.oculifelis.ganys.block.VoidCrateBlock;
 import dev.oculifelis.ganys.block.VoidCrateBlockEntity;
 import dev.oculifelis.ganys.item.EnderBagItem;
 import dev.oculifelis.ganys.item.NetherClubItem;
+import dev.oculifelis.ganys.item.SceptreItem;
 import dev.oculifelis.ganys.block.GlowBoxBlock;
 import dev.oculifelis.ganys.block.WeepingPodBlock;
 import dev.oculifelis.ganys.block.SoulTntBlock;
@@ -297,6 +298,29 @@ public final class GanysSurface {
     /** Nether club: heavy knockback that weakens as it wears. */
     public static final DeferredItem<NetherClubItem> NETHER_CLUB = ITEMS.registerItem("nether_club", NetherClubItem::new,
             p -> p.durability(256).component(net.minecraft.core.component.DataComponents.WEAPON, new net.minecraft.world.item.component.Weapon(1)));
+
+    /** Sceptre caps: the top of each sceptre and what repairs it. */
+    public static final DeferredItem<Item> FIRE_CHARGING_CAP = cap("fire_charging_cap");
+    public static final DeferredItem<Item> LIGHTNING_CAP = cap("lightning_cap");
+    public static final DeferredItem<Item> CONCEALMENT_CAP = cap("concealment_cap");
+    public static final DeferredItem<Item> WITHERING_CAP = cap("withering_cap");
+    /** Sceptres; numbers and ammo in the sceptre item data map, repair items in the repairs_sceptre_of_* tags. */
+    public static final DeferredItem<SceptreItem> SCEPTRE_OF_FIRE_CHARGING = sceptre("sceptre_of_fire_charging", SceptreItem.Kind.FIRE_CHARGING, 32);
+    public static final DeferredItem<SceptreItem> SCEPTRE_OF_LIGHTNING = sceptre("sceptre_of_lightning", SceptreItem.Kind.LIGHTNING, 128);
+    public static final DeferredItem<SceptreItem> SCEPTRE_OF_CONCEALMENT = sceptre("sceptre_of_concealment", SceptreItem.Kind.CONCEALMENT, 128);
+    public static final DeferredItem<SceptreItem> SCEPTRE_OF_WITHERING = sceptre("sceptre_of_withering", SceptreItem.Kind.WITHERING, 128);
+
+    private static DeferredItem<Item> cap(String name) {
+        return ITEMS.registerSimpleItem(name, p -> p.rarity(net.minecraft.world.item.Rarity.RARE)
+                .component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+    }
+
+    private static DeferredItem<SceptreItem> sceptre(String name, SceptreItem.Kind kind, int durability) {
+        return ITEMS.registerItem(name, p -> new SceptreItem(kind, p), p -> p.durability(durability)
+                .rarity(net.minecraft.world.item.Rarity.EPIC).enchantable(22)
+                .component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+                .repairable(TagKey.create(Registries.ITEM, GanysCollection.id("repairs_" + name))));
+    }
 
     /** Blaze golem: two blaze blocks and a pumpkin; it guards against monsters with small fireballs. Stats in the blaze_golem data map. */
     public static final Supplier<EntityType<BlazeGolem>> BLAZE_GOLEM = ENTITIES.registerEntityType("blaze_golem", BlazeGolem::new,

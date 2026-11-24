@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yxy",
+    "xzx",
+    "yxy"
+  ],
+  "key": {
+    "x": "minecraft:tnt",
+    "y": "#c:ingots/blaze",
+    "z": "minecraft:fire_charge"
+  },
+  "result": {
+    "id": "ganyscollection:fire_charging_cap",
+    "count": 1
+  }
+}

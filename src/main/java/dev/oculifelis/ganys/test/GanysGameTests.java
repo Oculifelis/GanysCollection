@@ -2,6 +2,7 @@ package dev.oculifelis.ganys.test;
 
 import dev.oculifelis.ganys.GanysCollection;
 import dev.oculifelis.ganys.GanysSurface;
+import dev.oculifelis.ganys.GanysTags;
 import dev.oculifelis.ganys.block.HorseArmourStandBlock;
 import dev.oculifelis.ganys.block.HorseArmourStandBlockEntity;
 import dev.oculifelis.ganys.entity.AnchoredEnderChestMinecart;
@@ -20,6 +21,14 @@ import net.minecraft.gametest.framework.TestData;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.cow.Cow;
+import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball;
+import net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ProjectileItem;
@@ -38,7 +47,11 @@ public final class GanysGameTests {
             "horse_armour_stand", GanysGameTests::horseArmourStand,
             "anchored_ender_chest_minecart", GanysGameTests::minecart,
             "thrown_poop", GanysGameTests::thrownPoop,
-            "lightning_ball", GanysGameTests::lightningBall);
+            "lightning_ball", GanysGameTests::lightningBall,
+            "sceptre_of_fire_charging", GanysGameTests::sceptreOfFireCharging,
+            "sceptre_of_lightning", GanysGameTests::sceptreOfLightning,
+            "sceptre_of_withering", GanysGameTests::sceptreOfWithering,
+            "sceptre_of_concealment", GanysGameTests::sceptreOfConcealment);
 
     private GanysGameTests() {
     }
@@ -112,6 +125,73 @@ public final class GanysGameTests {
     static void lightningBall(GameTestHelper helper) {
         LightningBall ball = helper.spawn(GanysSurface.LIGHTNING_BALL.get(), new Vec3(2.5, 3.0, 2.5));
         helper.assertTrue(ball.isAlive(), "lightning ball did not spawn");
+        helper.succeed();
+    }
+
+    /** A survival player standing in the test space, looking south, holding the sceptre. */
+    private static ServerPlayer holding(GameTestHelper helper, ItemStack sceptre) {
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        Vec3 at = helper.absoluteVec(new Vec3(3.5, 1.0, 1.5));
+        player.setPos(at.x, at.y, at.z);
+        player.setXRot(0.0F);
+        player.setYRot(0.0F);
+        player.setItemInHand(InteractionHand.MAIN_HAND, sceptre);
+        return player;
+    }
+
+    /** With a fire charge the sceptre spends the charge, not durability, and shoots a fireball. */
+    static void sceptreOfFireCharging(GameTestHelper helper) {
+        ItemStack sceptre = new ItemStack(GanysSurface.SCEPTRE_OF_FIRE_CHARGING.get());
+        ServerPlayer player = holding(helper, sceptre);
+        ItemStack charge = new ItemStack(Items.FIRE_CHARGE);
+        player.getInventory().setItem(9, charge);
+        sceptre.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(charge.isEmpty(), "fire charge not spent");
+        helper.assertTrue(sceptre.getDamageValue() == 0, "sceptre wore although a fire charge paid");
+        List<LargeFireball> shots = helper.getEntities(EntityType.FIREBALL);
+        helper.assertTrue(shots.size() == 1, "no fireball");
+        shots.forEach(Entity::discard);
+        helper.succeed();
+    }
+
+    /** The lightning sceptre shoots a lightning ball and wears by one. */
+    static void sceptreOfLightning(GameTestHelper helper) {
+        ItemStack sceptre = new ItemStack(GanysSurface.SCEPTRE_OF_LIGHTNING.get());
+        ServerPlayer player = holding(helper, sceptre);
+        sceptre.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(sceptre.getDamageValue() == 1, "sceptre did not wear");
+        List<LightningBall> shots = helper.getEntities(GanysSurface.LIGHTNING_BALL.get());
+        helper.assertTrue(shots.size() == 1, "no lightning ball");
+        shots.forEach(Entity::discard);
+        helper.succeed();
+    }
+
+    /** The withering sceptre shoots a blue (dangerous) wither skull and wears by one. */
+    static void sceptreOfWithering(GameTestHelper helper) {
+        ItemStack sceptre = new ItemStack(GanysSurface.SCEPTRE_OF_WITHERING.get());
+        ServerPlayer player = holding(helper, sceptre);
+        sceptre.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(sceptre.getDamageValue() == 1, "sceptre did not wear");
+        List<WitherSkull> shots = helper.getEntities(EntityType.WITHER_SKULL);
+        helper.assertTrue(shots.size() == 1 && shots.get(0).isDangerous(), "no blue wither skull");
+        shots.forEach(Entity::discard);
+        helper.succeed();
+    }
+
+    /** Hitting a cow takes an egg, removes the cow and drops a cow spawn egg; a wither cannot be concealed. */
+    static void sceptreOfConcealment(GameTestHelper helper) {
+        ItemStack sceptre = new ItemStack(GanysSurface.SCEPTRE_OF_CONCEALMENT.get());
+        ServerPlayer player = holding(helper, sceptre);
+        ItemStack egg = new ItemStack(Items.EGG);
+        player.getInventory().setItem(9, egg);
+        Cow cow = helper.spawn(EntityType.COW, new Vec3(3.5, 1.0, 3.5));
+        helper.assertTrue(sceptre.getItem().onLeftClickEntity(sceptre, player, cow), "cow not concealed");
+        helper.assertTrue(cow.isRemoved(), "cow still there");
+        helper.assertTrue(egg.isEmpty(), "egg not spent");
+        helper.assertTrue(sceptre.getDamageValue() == 1, "sceptre did not wear");
+        helper.assertItemEntityPresent(Items.COW_SPAWN_EGG);
+        helper.assertTrue(EntityType.WITHER.builtInRegistryHolder().is(GanysTags.CANNOT_BE_CONCEALED), "wither can be concealed");
         helper.succeed();
     }
 }

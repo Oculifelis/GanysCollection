@@ -48,6 +48,7 @@ public final class GanysEvents {
             e.register(SoulTnt.DATA_MAP);
             e.register(ClubKnockback.DATA_MAP);
             e.register(BlazeGolemStats.DATA_MAP);
+            e.register(SceptreStats.DATA_MAP);
         });
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) ->
                 e.put(GanysSurface.BLAZE_GOLEM.get(), dev.oculifelis.ganys.entity.BlazeGolem.createAttributes().build()));
