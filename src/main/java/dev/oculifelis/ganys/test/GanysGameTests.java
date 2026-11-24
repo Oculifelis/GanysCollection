@@ -36,6 +36,7 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -130,7 +131,9 @@ public final class GanysGameTests {
 
     /** A survival player standing in the test space, looking south, holding the sceptre. */
     private static ServerPlayer holding(GameTestHelper helper, ItemStack sceptre) {
-        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        // a fake player never joins the player list, so no mod tries to sync data to it
+        ServerPlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());
+        player.getInventory().clearContent();
         player.setGameMode(GameType.SURVIVAL);
         Vec3 at = helper.absoluteVec(new Vec3(3.5, 1.0, 1.5));
         player.setPos(at.x, at.y, at.z);
