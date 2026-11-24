@@ -14,7 +14,7 @@
       "item": "minecraft:nether_brick"
     },
     "z": {
-      "neoforge:ingredient_type": "neoforge:components",
+      "type": "neoforge:components",
       "items": "minecraft:enchanted_book",
       "strict": false,
       "components": {
