@@ -45,6 +45,8 @@ public class GanysCollection {
             DispenserBlock.registerBehavior(GanysItems.BOTTOMLESS_BUCKET.get(), BottomlessBucketItem.DISPENSE);
             DispenserBlock.registerBehavior(GanysItems.INFINITE_BUCKET.get(), InfiniteBucketItem.DISPENSE);
             DispenserBlock.registerBehavior(net.minecraft.world.item.Items.GHAST_TEAR, dev.oculifelis.ganys.block.WeepingPodBlock.DISPENSE);
+            DispenserBlock.registerProjectileBehavior(GanysSurface.POOP.get());
+            DispenserBlock.registerProjectileBehavior(GanysSurface.BAT_POOP.get());
         });
     }
 
