@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xxx"
+  ],
+  "key": {
+    "x": "minecraft:egg",
+    "y": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "ganyscollection:concealment_cap",
+    "count": 1
+  }
+}

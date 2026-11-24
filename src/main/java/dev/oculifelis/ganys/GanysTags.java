@@ -3,6 +3,7 @@ package dev.oculifelis.ganys;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -18,6 +19,9 @@ public final class GanysTags {
     public static final TagKey<Item> PLANTS_WEEPING_POD = TagKey.create(Registries.ITEM, GanysCollection.id("plants_weeping_pod"));
     /** Endium tools and bows that can be tagged to an inventory. */
     public static final TagKey<Item> INVENTORY_TAGGERS = TagKey.create(Registries.ITEM, GanysCollection.id("inventory_taggers"));
+
+    /** Mobs the sceptre of concealment cannot turn into spawn eggs. */
+    public static final TagKey<EntityType<?>> CANNOT_BE_CONCEALED = TagKey.create(Registries.ENTITY_TYPE, GanysCollection.id("cannot_be_concealed"));
 
     private static TagKey<Block> block(String name) {
         return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(GanysCollection.MOD_ID, name));

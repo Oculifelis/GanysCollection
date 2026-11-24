@@ -48,6 +48,9 @@ public class GanysCollection {
             DispenserBlock.registerBehavior(net.minecraft.world.item.Items.GHAST_TEAR, dev.oculifelis.ganys.block.WeepingPodBlock.DISPENSE);
             DispenserBlock.registerProjectileBehavior(GanysSurface.POOP.get());
             DispenserBlock.registerProjectileBehavior(GanysSurface.BAT_POOP.get());
+            DispenserBlock.registerBehavior(GanysSurface.SCEPTRE_OF_FIRE_CHARGING.get(), dev.oculifelis.ganys.item.SceptreItem.DISPENSE);
+            DispenserBlock.registerBehavior(GanysSurface.SCEPTRE_OF_LIGHTNING.get(), dev.oculifelis.ganys.item.SceptreItem.DISPENSE);
+            DispenserBlock.registerBehavior(GanysSurface.SCEPTRE_OF_WITHERING.get(), dev.oculifelis.ganys.item.SceptreItem.DISPENSE);
         });
     }
 

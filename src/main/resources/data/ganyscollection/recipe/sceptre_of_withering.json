@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  x",
+    " y ",
+    "z  "
+  ],
+  "key": {
+    "x": "ganyscollection:withering_cap",
+    "y": "minecraft:bone",
+    "z": "minecraft:nether_brick"
+  },
+  "result": {
+    "id": "ganyscollection:sceptre_of_withering",
+    "count": 1
+  }
+}
