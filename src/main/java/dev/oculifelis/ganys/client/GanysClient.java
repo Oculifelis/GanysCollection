@@ -18,6 +18,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
+import dev.oculifelis.ganys.GanysCollection;
 import net.neoforged.neoforge.common.NeoForge;
 
 public final class GanysClient {
@@ -25,15 +27,21 @@ public final class GanysClient {
         modBus.addListener(ConnectedGlassModel::register);
         modBus.addListener(GanysClient::tints);
         modBus.addListener(GanysClient::renderers);
+        modBus.addListener(GanysClient::specials);
         NeoForge.EVENT_BUS.addListener(GanysClient::fov);
     }
 
     private static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(GanysSurface.SOUL_CHEST_ENTITY.get(), SoulChestRenderer::new);
         event.registerBlockEntityRenderer(GanysSurface.ANCHORED_ENDER_CHEST_ENTITY.get(), AnchoredEnderChestRenderer::new);
+        event.registerBlockEntityRenderer(GanysSurface.HORSE_ARMOUR_STAND_ENTITY.get(), HorseArmourStandRenderer::new);
         event.registerEntityRenderer(GanysSurface.SOUL_TNT_ENTITY.get(), TntRenderer::new);
         event.registerEntityRenderer(GanysSurface.BLAZE_GOLEM.get(), BlazeGolemRenderer::new);
         event.registerEntityRenderer(GanysSurface.LIGHTNING_BALL.get(), LightningBallRenderer::new);
+    }
+
+    private static void specials(RegisterSpecialModelRendererEvent event) {
+        event.register(GanysCollection.id("horse_armour_stand"), HorseArmourStandRenderer.Item.Unbaked.MAP_CODEC);
     }
 
     /** Leaf walls take the tint of the leaf they are made from; coloured dust takes its dye colour, dimmed by power. */

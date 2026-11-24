@@ -14,6 +14,8 @@ import dev.oculifelis.ganys.block.SoulTntBlock;
 import dev.oculifelis.ganys.entity.SoulPrimedTnt;
 import dev.oculifelis.ganys.entity.BlazeGolem;
 import dev.oculifelis.ganys.entity.LightningBall;
+import dev.oculifelis.ganys.block.HorseArmourStandBlock;
+import dev.oculifelis.ganys.block.HorseArmourStandBlockEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import dev.oculifelis.ganys.block.SoulChestBlock;
@@ -299,6 +301,15 @@ public final class GanysSurface {
     /** Lightning ball: flies straight with no drop and calls a lightning bolt down where it hits. */
     public static final Supplier<EntityType<LightningBall>> LIGHTNING_BALL = ENTITIES.registerEntityType("lightning_ball",
             LightningBall::new, MobCategory.MISC, b -> b.sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
+
+    /** Horse armour stand: a wooden horse that shows one horse armour from the horse_armour_stand_armour item tag. */
+    public static final DeferredBlock<HorseArmourStandBlock> HORSE_ARMOUR_STAND = BLOCKS.registerBlock("horse_armour_stand",
+            HorseArmourStandBlock::new, () -> Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion()
+                    .pushReaction(PushReaction.BLOCK));
+    public static final DeferredItem<BlockItem> HORSE_ARMOUR_STAND_ITEM = ITEMS.registerSimpleBlockItem(HORSE_ARMOUR_STAND);
+    public static final Supplier<BlockEntityType<HorseArmourStandBlockEntity>> HORSE_ARMOUR_STAND_ENTITY = BLOCK_ENTITIES.register(
+            "horse_armour_stand", () -> new BlockEntityType<>(HorseArmourStandBlockEntity::new, HORSE_ARMOUR_STAND.get()));
+    public static final TagKey<Item> HORSE_ARMOUR_STAND_ARMOUR = TagKey.create(Registries.ITEM, GanysCollection.id("horse_armour_stand_armour"));
 
     private static Consumable.Builder tea() {
         return Consumables.defaultDrink().consumeSeconds(1.75F);

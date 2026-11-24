@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x  ",
+    "xxx",
+    "y y"
+  ],
+  "key": {
+    "x": "minecraft:smooth_stone_slab",
+    "y": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "ganyscollection:horse_armour_stand",
+    "count": 1
+  }
+}
