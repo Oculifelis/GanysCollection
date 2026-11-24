@@ -89,18 +89,16 @@ public final class GanysSurface {
     public static final DeferredItem<Item> MUG = ITEMS.registerSimpleItem("mug");
     /** Clears slowness, mining fatigue and weakness, then gives Speed IV for a minute. */
     public static final DeferredItem<TeaItem> CUP_OF_TEA = ITEMS.registerItem("cup_of_tea",
-            p -> new TeaItem(java.util.List.of(MobEffects.MOVEMENT_SLOWDOWN, MobEffects.DIG_SLOWDOWN, MobEffects.WEAKNESS), p),
-            new Item.Properties().stacksTo(1).food(new FoodProperties.Builder().nutrition(0).saturationModifier(0).alwaysEdible()
-                    .usingConvertsTo(MUG.get()).effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 3), 1.0F).build()));
+            p -> new TeaItem(java.util.List.of(MobEffects.MOVEMENT_SLOWDOWN, MobEffects.DIG_SLOWDOWN, MobEffects.WEAKNESS), p.stacksTo(1).food(new FoodProperties.Builder().nutrition(0).saturationModifier(0).alwaysEdible()
+                    .usingConvertsTo(MUG.get()).effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 3), 1.0F).build())));
     /** Tea made the wrong way round: clears speed, haste and jump boost and hands out the bad ones. */
     public static final DeferredItem<TeaItem> MANKY_CUP_OF_TEA = ITEMS.registerItem("manky_cup_of_tea",
-            p -> new TeaItem(java.util.List.of(MobEffects.MOVEMENT_SPEED, MobEffects.DIG_SPEED, MobEffects.JUMP), p),
-            new Item.Properties().stacksTo(1).food(new FoodProperties.Builder().nutrition(0).saturationModifier(0).alwaysEdible()
+            p -> new TeaItem(java.util.List.of(MobEffects.MOVEMENT_SPEED, MobEffects.DIG_SPEED, MobEffects.JUMP), p.stacksTo(1).food(new FoodProperties.Builder().nutrition(0).saturationModifier(0).alwaysEdible()
                     .usingConvertsTo(MUG.get())
                     .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 1200, 3), 1.0F)
                     .effect(() -> new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 1200), 1.0F)
                     .effect(() -> new MobEffectInstance(MobEffects.WEAKNESS, 1200, 3), 1.0F)
-                    .effect(() -> new MobEffectInstance(MobEffects.HUNGER, 900), 1.0F).build()));
+                    .effect(() -> new MobEffectInstance(MobEffects.HUNGER, 900), 1.0F).build())));
 
     // food (nutrition and saturation from the original)
     public static final DeferredItem<Item> PINE_CONE = ITEMS.registerSimpleItem("pine_cone");
