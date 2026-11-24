@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x",
+    "y"
+  ],
+  "key": {
+    "x": "ganyscollection:anchored_ender_chest",
+    "y": "minecraft:minecart"
+  },
+  "result": {
+    "id": "ganyscollection:anchored_ender_chest_minecart",
+    "count": 1
+  }
+}
