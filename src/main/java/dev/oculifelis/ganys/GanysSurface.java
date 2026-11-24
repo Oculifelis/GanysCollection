@@ -14,6 +14,8 @@ import dev.oculifelis.ganys.block.SoulTntBlock;
 import dev.oculifelis.ganys.entity.SoulPrimedTnt;
 import dev.oculifelis.ganys.entity.BlazeGolem;
 import dev.oculifelis.ganys.entity.LightningBall;
+import dev.oculifelis.ganys.entity.ThrownPoop;
+import dev.oculifelis.ganys.item.PoopItem;
 import dev.oculifelis.ganys.entity.AnchoredEnderChestMinecart;
 import dev.oculifelis.ganys.item.AnchoredEnderChestMinecartItem;
 import dev.oculifelis.ganys.block.HorseArmourStandBlock;
@@ -115,8 +117,8 @@ public final class GanysSurface {
     // fertiliser line: rot and fertiliser work as bone meal, as in the original
     public static final DeferredItem<BoneMealItem> ROT = ITEMS.registerItem("rot", BoneMealItem::new);
     public static final DeferredItem<BoneMealItem> FERTILISER = ITEMS.registerItem("fertiliser", BoneMealItem::new);
-    public static final DeferredItem<Item> POOP = ITEMS.registerSimpleItem("poop");
-    public static final DeferredItem<Item> BAT_POOP = ITEMS.registerSimpleItem("bat_poop");
+    public static final DeferredItem<PoopItem> POOP = ITEMS.registerItem("poop", PoopItem::new);
+    public static final DeferredItem<PoopItem> BAT_POOP = ITEMS.registerItem("bat_poop", PoopItem::new);
     public static final DeferredItem<BlockItem> BLOCK_OF_POOP_ITEM = ITEMS.registerSimpleBlockItem(BLOCK_OF_POOP);
     public static final DeferredItem<BlockItem> CHARCOAL_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(CHARCOAL_BLOCK);
 
@@ -319,6 +321,10 @@ public final class GanysSurface {
             b -> b.noLootTable().sized(0.98F, 0.7F).passengerAttachments(0.1875F).clientTrackingRange(8));
     public static final DeferredItem<AnchoredEnderChestMinecartItem> ANCHORED_ENDER_CHEST_MINECART_ITEM = ITEMS.registerItem(
             "anchored_ender_chest_minecart", AnchoredEnderChestMinecartItem::new, p -> p.stacksTo(1));
+
+    /** Thrown poop and bat poop share one entity; it carries the thrown stack and draws it. */
+    public static final Supplier<EntityType<ThrownPoop>> THROWN_POOP = ENTITIES.registerEntityType("poop", ThrownPoop::new,
+            MobCategory.MISC, b -> b.noLootTable().sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
 
     private static Consumable.Builder tea() {
         return Consumables.defaultDrink().consumeSeconds(1.75F);

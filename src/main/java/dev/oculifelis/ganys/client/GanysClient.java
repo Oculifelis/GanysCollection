@@ -23,6 +23,7 @@ import net.neoforged.neoforge.client.event.RegisterBlockModelsEvent;
 import net.minecraft.client.renderer.block.BuiltInBlockModels;
 import net.minecraft.client.renderer.special.ChestSpecialRenderer;
 import net.minecraft.client.renderer.entity.MinecartRenderer;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.model.geom.ModelLayers;
 import dev.oculifelis.ganys.GanysCollection;
 import net.neoforged.neoforge.common.NeoForge;
@@ -46,6 +47,7 @@ public final class GanysClient {
         event.registerEntityRenderer(GanysSurface.SOUL_TNT_ENTITY.get(), TntRenderer::new);
         event.registerEntityRenderer(GanysSurface.BLAZE_GOLEM.get(), BlazeGolemRenderer::new);
         event.registerEntityRenderer(GanysSurface.LIGHTNING_BALL.get(), LightningBallRenderer::new);
+        event.registerEntityRenderer(GanysSurface.THROWN_POOP.get(), ThrownItemRenderer::new);
     }
 
     /** The anchored ender chest gets the vanilla ender chest's built-in model, so it also shows when carried by a minecart. */
