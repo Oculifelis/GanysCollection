@@ -645,7 +645,7 @@ public final class GanysGameTests {
         helper.setBlock(new BlockPos(4, 1, 4), Blocks.STONE);
         Cow soft = helper.spawnWithNoFreeWill(EntityType.COW, new Vec3(2.5, 2.3, 2.5));
         Cow hard = helper.spawnWithNoFreeWill(EntityType.COW, new Vec3(4.5, 2.3, 4.5));
-        soft.fallDistance = 23;
+        soft.fallDistance = 22; // 1.21.1 adds the last drop before fallOn, so 23 lands at 3.4 blocks and hurts
         hard.fallDistance = 8;
         helper.succeedWhen(() -> {
             helper.assertTrue(soft.onGround() && hard.onGround(), "cows still falling");
