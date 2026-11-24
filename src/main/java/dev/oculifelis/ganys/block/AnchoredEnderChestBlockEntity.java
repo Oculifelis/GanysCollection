@@ -67,6 +67,14 @@ public class AnchoredEnderChestBlockEntity extends BlockEntity implements LidBlo
         chest.lid.tickLid();
     }
 
+    public @Nullable UUID getOwner() {
+        return owner;
+    }
+
+    public boolean hasOwner() {
+        return owner != null;
+    }
+
     public void setOwner(UUID owner) {
         this.owner = owner;
         setChanged();

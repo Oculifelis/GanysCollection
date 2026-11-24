@@ -86,7 +86,9 @@ public final class GanysGameTests {
             Map.entry("horse_armour_stand_use", GanysGameTests::horseArmourStandUse),
             Map.entry("minecart_owner_offline", GanysGameTests::minecartOwnerOffline),
             Map.entry("anchored_ender_chest_owner_offline", GanysGameTests::anchoredChestOwnerOffline),
+            Map.entry("anchored_ender_chest_claim", GanysGameTests::anchoredChestClaim),
             Map.entry("void_crate", GanysGameTests::voidCrate),
+            Map.entry("void_crate_comparator", GanysGameTests::voidCrateComparator),
             Map.entry("soul_chest", GanysGameTests::soulChest),
             Map.entry("soul_chest_pulls_items", GanysGameTests::soulChestPullsItems),
             Map.entry("dispense_infinite_bucket", GanysGameTests::dispenseInfiniteBucket),
@@ -323,6 +325,40 @@ public final class GanysGameTests {
         helper.assertTrue(level.getCapability(Capabilities.Item.BLOCK, pos, null) == null, "offline owner's chest offers an item handler");
         level.destroyBlock(pos, false);
         helper.assertTrue(level.getBlockState(pos).isAir(), "chest did not break");
+        helper.succeed();
+    }
+
+    /** A chest with no owner (command or structure) belongs to the first player who opens it; later players don't take it. */
+    static void anchoredChestClaim(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
+        level.setBlock(pos, GanysSurface.ANCHORED_ENDER_CHEST.get().defaultBlockState(), 3);
+        AnchoredEnderChestBlockEntity chest = (AnchoredEnderChestBlockEntity) level.getBlockEntity(pos);
+        helper.assertTrue(!chest.hasOwner(), "a set chest already has an owner");
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+        ServerPlayer first = FakePlayerFactory.getMinecraft(level);
+        level.getBlockState(pos).useWithoutItem(level, first, hit);
+        helper.assertTrue(first.getUUID().equals(chest.getOwner()), "the first player to open it did not claim it");
+        ServerPlayer second = FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(UUID.randomUUID(), "ganys_second"));
+        level.getBlockState(pos).useWithoutItem(level, second, hit);
+        helper.assertTrue(first.getUUID().equals(chest.getOwner()), "a second player took over an owned chest");
+        helper.succeed();
+    }
+
+    /** The comparator counts the 54 storage slots only: empty reads 0, full reads 15. */
+    static void voidCrateComparator(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
+        level.setBlock(pos, GanysSurface.VOID_CRATE.get().defaultBlockState(), 3);
+        VoidCrateBlockEntity crate = (VoidCrateBlockEntity) level.getBlockEntity(pos);
+        int empty = level.getBlockState(pos).getAnalogOutputSignal(level, pos, Direction.NORTH);
+        helper.assertTrue(empty == 0, "an empty crate reads " + empty);
+        for (int i = 0; i < VoidCrateBlockEntity.STORAGE; i++) crate.setItem(i, new ItemStack(Items.COBBLESTONE, 64));
+        int full = level.getBlockState(pos).getAnalogOutputSignal(level, pos, Direction.NORTH);
+        helper.assertTrue(full == 15, "a full crate reads " + full);
+        crate.setItem(0, new ItemStack(Items.COBBLESTONE, 1));
+        int one = level.getBlockState(pos).getAnalogOutputSignal(level, pos, Direction.NORTH);
+        helper.assertTrue(one > 0 && one < 15, "a nearly full crate reads " + one);
         helper.succeed();
     }
 

@@ -4,6 +4,7 @@ import dev.oculifelis.ganys.GanysSurface;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -87,5 +88,17 @@ public class VoidCrateBlockEntity extends BaseContainerBlockEntity {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         ContainerHelper.saveAllItems(output, items);
+    }
+
+    /** Comparator level from the storage slots only, so the hidden void slot never counts and a full crate reads 15. */
+    public int comparatorSignal() {
+        float fill = 0.0F;
+        boolean any = false;
+        for (ItemStack stack : items) {
+            if (stack.isEmpty()) continue;
+            fill += (float) stack.getCount() / Math.min(getMaxStackSize(), stack.getMaxStackSize());
+            any = true;
+        }
+        return any ? Mth.floor(fill / STORAGE * 14.0F) + 1 : 0;
     }
 }

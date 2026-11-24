@@ -21,7 +21,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
-/** An ender chest bound to its placer; it opens their ender inventory only while they are online. */
+/**
+ * An ender chest bound to its placer; it opens their ender inventory only while they are online. One with no owner
+ * (placed by a command or found in a structure) belongs to the first player who opens it.
+ */
 public class AnchoredEnderChestBlock extends EnderChestBlock {
     public static final MapCodec<AnchoredEnderChestBlock> CODEC = simpleCodec(AnchoredEnderChestBlock::new);
     private static final Component TITLE = Component.translatable("container.ganyscollection.anchored_ender_chest");
@@ -57,8 +60,10 @@ public class AnchoredEnderChestBlock extends EnderChestBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         BlockPos above = pos.above();
         if (level.getBlockState(above).isRedstoneConductor(level, above)) return InteractionResult.SUCCESS;
-        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof AnchoredEnderChestBlockEntity chest && chest.ender() != null)
-            player.openMenu(new SimpleMenuProvider((id, inv, p) -> ChestMenu.threeRows(id, inv, chest), TITLE));
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof AnchoredEnderChestBlockEntity chest) {
+            if (!chest.hasOwner()) chest.setOwner(player.getUUID());  // a chest placed by a command or found in a structure
+            if (chest.ender() != null) player.openMenu(new SimpleMenuProvider((id, inv, p) -> ChestMenu.threeRows(id, inv, chest), TITLE));
+        }
         return InteractionResult.SUCCESS;
     }
 
