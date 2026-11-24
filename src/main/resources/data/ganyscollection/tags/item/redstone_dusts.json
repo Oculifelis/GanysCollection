@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "#c:dusts/redstone",
     "ganyscollection:white_redstone",
     "ganyscollection:orange_redstone",
     "ganyscollection:magenta_redstone",
