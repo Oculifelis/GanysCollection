@@ -14,6 +14,8 @@ import dev.oculifelis.ganys.block.SoulTntBlock;
 import dev.oculifelis.ganys.entity.SoulPrimedTnt;
 import dev.oculifelis.ganys.entity.BlazeGolem;
 import dev.oculifelis.ganys.entity.LightningBall;
+import dev.oculifelis.ganys.entity.AnchoredEnderChestMinecart;
+import dev.oculifelis.ganys.item.AnchoredEnderChestMinecartItem;
 import dev.oculifelis.ganys.block.HorseArmourStandBlock;
 import dev.oculifelis.ganys.block.HorseArmourStandBlockEntity;
 import net.minecraft.world.entity.EntityType;
@@ -310,6 +312,13 @@ public final class GanysSurface {
     public static final Supplier<BlockEntityType<HorseArmourStandBlockEntity>> HORSE_ARMOUR_STAND_ENTITY = BLOCK_ENTITIES.register(
             "horse_armour_stand", () -> new BlockEntityType<>(HorseArmourStandBlockEntity::new, HORSE_ARMOUR_STAND.get()));
     public static final TagKey<Item> HORSE_ARMOUR_STAND_ARMOUR = TagKey.create(Registries.ITEM, GanysCollection.id("horse_armour_stand_armour"));
+
+    /** Anchored ender chest minecart: the owner's ender inventory on rails. */
+    public static final Supplier<EntityType<AnchoredEnderChestMinecart>> ANCHORED_ENDER_CHEST_MINECART = ENTITIES.registerEntityType(
+            "anchored_ender_chest_minecart", AnchoredEnderChestMinecart::new, MobCategory.MISC,
+            b -> b.noLootTable().sized(0.98F, 0.7F).passengerAttachments(0.1875F).clientTrackingRange(8));
+    public static final DeferredItem<AnchoredEnderChestMinecartItem> ANCHORED_ENDER_CHEST_MINECART_ITEM = ITEMS.registerItem(
+            "anchored_ender_chest_minecart", AnchoredEnderChestMinecartItem::new, p -> p.stacksTo(1));
 
     private static Consumable.Builder tea() {
         return Consumables.defaultDrink().consumeSeconds(1.75F);
