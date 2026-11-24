@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x",
+    "x"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:birch_leaves"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:birch_leaf_wall",
+    "count": 4
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yxy",
+    "xzx",
+    "yxy"
+  ],
+  "key": {
+    "x": {
+      "tag": "c:gems/quartz"
+    },
+    "y": {
+      "item": "minecraft:nether_wart"
+    },
+    "z": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:lightning_cap",
+    "count": 1
+  }
+}

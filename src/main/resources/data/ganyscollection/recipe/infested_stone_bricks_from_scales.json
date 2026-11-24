@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:silverfish_scale"
+    },
+    "y": {
+      "item": "minecraft:stone_bricks"
+    }
+  },
+  "result": {
+    "id": "minecraft:infested_stone_bricks",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ganyscollection:light_blue_dye_block"
+    }
+  ],
+  "result": {
+    "id": "minecraft:light_blue_dye",
+    "count": 9
+  }
+}

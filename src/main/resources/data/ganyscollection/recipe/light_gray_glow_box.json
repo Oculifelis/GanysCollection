@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "tag": "ganyscollection:glow_boxes"
+    },
+    "y": {
+      "tag": "c:dyes/light_gray"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:light_gray_glow_box",
+    "count": 8
+  }
+}

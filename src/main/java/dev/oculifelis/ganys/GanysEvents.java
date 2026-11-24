@@ -1,6 +1,9 @@
 package dev.oculifelis.ganys;
 
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import dev.oculifelis.ganys.item.EnderScytheItem;
+import dev.oculifelis.ganys.block.WeepingPodBlock;
 import java.util.Collection;
 import java.util.Iterator;
 import net.minecraft.core.BlockPos;
@@ -38,14 +41,42 @@ import org.jetbrains.annotations.Nullable;
 /** Gany's End game events: inventory tagging, head drops, scythe charging, the endium chestplate and ender flower bone meal. */
 public final class GanysEvents {
     public static void register(IEventBus modBus) {
-        modBus.addListener((RegisterDataMapTypesEvent e) -> e.register(MobHead.DATA_MAP));
+        modBus.addListener((RegisterDataMapTypesEvent e) -> {
+            e.register(MobHead.DATA_MAP);
+            e.register(CakeFood.DATA_MAP);
+            e.register(SoulTnt.DATA_MAP);
+            e.register(ClubKnockback.DATA_MAP);
+            e.register(BlazeGolemStats.DATA_MAP);
+            e.register(SceptreStats.DATA_MAP);
+        });
+        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) ->
+                e.put(GanysSurface.BLAZE_GOLEM.get(), dev.oculifelis.ganys.entity.BlazeGolem.createAttributes().build()));
+        modBus.addListener((RegisterCapabilitiesEvent e) -> {
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysSurface.SOUL_CHEST_ENTITY.get(), (be, side) -> new InvWrapper(be));
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysSurface.VOID_CRATE_ENTITY.get(), (be, side) -> new InvWrapper(be));
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysSurface.ANCHORED_ENDER_CHEST_ENTITY.get(),
+                    (be, side) -> be.ender() != null ? new InvWrapper(be) : null);
+        });
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener(GanysEvents::tag);
+        bus.addListener(GanysEvents::plantPod);
         bus.addListener(EventPriority.LOWEST, GanysEvents::livingDrops);
         bus.addListener(EventPriority.LOWEST, GanysEvents::blockDrops);
         bus.addListener(GanysEvents::lightning);
         bus.addListener(GanysEvents::bonemeal);
         bus.addListener(GanysEvents::fireproofChest);
+    }
+
+    /** Right-clicking the side of obsidian with a ghast tear plants a weeping pod there. */
+    private static void plantPod(PlayerInteractEvent.RightClickBlock event) {
+        ItemStack stack = event.getItemStack();
+        if (!stack.is(GanysTags.PLANTS_WEEPING_POD) || event.getFace() == null) return;
+        Level level = event.getLevel();
+        BlockPos pos = event.getPos().relative(event.getFace());
+        if (!WeepingPodBlock.plant(level, pos, event.getFace().getOpposite())) return;
+        if (!level.isClientSide()) stack.consume(1, event.getEntity());
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
     }
 
     /** Sneak + right-click an inventory with an endium tool or bow: its drops go there from now on. */

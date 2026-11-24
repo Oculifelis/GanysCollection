@@ -17,11 +17,12 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Gany's End endium and Gany's Nether blaze materials, with the original numbers. */
+/** Gany's End endium, Gany's Nether blaze and Gany's Surface wood materials, with the original numbers. */
 public final class GanysMaterials {
     public static final TagKey<Item> ENDIUM_TOOL_MATERIALS = item("endium_tool_materials");
     public static final TagKey<Item> REPAIRS_ENDIUM_ARMOR = item("repairs_endium_armor");
     public static final TagKey<Item> REPAIRS_BLAZE_ARMOR = item("repairs_blaze_armor");
+    public static final TagKey<Item> REPAIRS_WOODEN_ARMOR = item("repairs_wooden_armor");
 
     /** Diamond level, 131 uses, speed 12, +1.5 damage. Enchantability 0, as in the original. */
     public static final Tier ENDIUM = new EndiumTier(131);
@@ -30,6 +31,7 @@ public final class GanysMaterials {
     /** Armour durability multipliers: durability is ArmorItem.Type's base times this. */
     public static final int ENDIUM_DURABILITY = 10;
     public static final int BLAZE_DURABILITY = 3;
+    public static final int WOOD_DURABILITY = 8;
 
     public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, GanysCollection.MOD_ID);
 
@@ -39,6 +41,10 @@ public final class GanysMaterials {
     public static final Holder<ArmorMaterial> BLAZE_ARMOR = ARMOR_MATERIALS.register("blaze", () -> new ArmorMaterial(
             defense(2, 6, 5, 2), 25, SoundEvents.ARMOR_EQUIP_GOLD, () -> Ingredient.of(REPAIRS_BLAZE_ARMOR),
             List.of(new ArmorMaterial.Layer(GanysCollection.id("blaze"))), 0.0F, 0.0F));
+    /** Gany's Surface wooden armour: durability 8, defence 2/4/3/2, enchantability 9, mended with logs. */
+    public static final Holder<ArmorMaterial> WOOD_ARMOR = ARMOR_MATERIALS.register("wooden", () -> new ArmorMaterial(
+            defense(2, 4, 3, 2), 9, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(REPAIRS_WOODEN_ARMOR),
+            List.of(new ArmorMaterial.Layer(GanysCollection.id("wooden"))), 0.0F, 0.0F));
 
     public static final ResourceKey<Enchantment> IMPERVIOUSNESS = ResourceKey.create(Registries.ENCHANTMENT, GanysCollection.id("imperviousness"));
 

@@ -4,9 +4,12 @@ import java.util.List;
 import dev.oculifelis.ganys.item.EnderScytheItem;
 import dev.oculifelis.ganys.item.EndiumBowItem;
 import dev.oculifelis.ganys.item.EndiumToolItem;
+import dev.oculifelis.ganys.item.BottomlessBucketItem;
 import dev.oculifelis.ganys.item.GanysArmorItem;
+import dev.oculifelis.ganys.item.InfiniteBucketItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.AxeItem;
@@ -101,10 +104,25 @@ public final class GanysItems {
     public static final DeferredItem<GanysArmorItem> BLAZE_LEGGINGS = armor("blaze_leggings", GanysArmorItem.Kind.BLAZE, ArmorItem.Type.LEGGINGS);
     public static final DeferredItem<GanysArmorItem> BLAZE_BOOTS = armor("blaze_boots", GanysArmorItem.Kind.BLAZE, ArmorItem.Type.BOOTS);
 
+    // Gany's Surface wooden armour
+    public static final DeferredItem<GanysArmorItem> WOODEN_HELMET = armor("wooden_helmet", GanysArmorItem.Kind.WOOD, ArmorItem.Type.HELMET);
+    public static final DeferredItem<GanysArmorItem> WOODEN_CHESTPLATE = armor("wooden_chestplate", GanysArmorItem.Kind.WOOD, ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<GanysArmorItem> WOODEN_LEGGINGS = armor("wooden_leggings", GanysArmorItem.Kind.WOOD, ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<GanysArmorItem> WOODEN_BOOTS = armor("wooden_boots", GanysArmorItem.Kind.WOOD, ArmorItem.Type.BOOTS);
+
+    // Gany's Nether bottomless bucket and Gany's End infinite water bucket; both always shimmer, as in the originals
+    public static final DeferredItem<BottomlessBucketItem> BOTTOMLESS_BUCKET = ITEMS.registerItem("bottomless_bucket", BottomlessBucketItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+    public static final DeferredItem<InfiniteBucketItem> INFINITE_BUCKET = ITEMS.registerItem("infinite_bucket", InfiniteBucketItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.ganyscollection"))
             .icon(() -> new ItemStack(QUARTZ_BERRY.get()))
-            .displayItems((params, output) -> ITEMS.getEntries().forEach(e -> output.accept(e.get())))
+            .displayItems((params, output) -> {
+                ITEMS.getEntries().forEach(e -> output.accept(e.get()));
+                GanysSurface.ITEMS.getEntries().forEach(e -> output.accept(e.get()));
+            })
             .build());
 
     /** The seed each nether crop drops and is picked with. */
@@ -132,9 +150,21 @@ public final class GanysItems {
     }
 
     private static DeferredItem<GanysArmorItem> armor(String name, GanysArmorItem.Kind kind, ArmorItem.Type type) {
-        Holder<ArmorMaterial> mat = kind == GanysArmorItem.Kind.ENDIUM ? GanysMaterials.ENDIUM_ARMOR : GanysMaterials.BLAZE_ARMOR;
-        int durability = kind == GanysArmorItem.Kind.ENDIUM ? GanysMaterials.ENDIUM_DURABILITY : GanysMaterials.BLAZE_DURABILITY;
-        Rarity rarity = kind == GanysArmorItem.Kind.ENDIUM ? Rarity.EPIC : Rarity.UNCOMMON;
+        Holder<ArmorMaterial> mat = switch (kind) {
+            case ENDIUM -> GanysMaterials.ENDIUM_ARMOR;
+            case BLAZE -> GanysMaterials.BLAZE_ARMOR;
+            case WOOD -> GanysMaterials.WOOD_ARMOR;
+        };
+        int durability = switch (kind) {
+            case ENDIUM -> GanysMaterials.ENDIUM_DURABILITY;
+            case BLAZE -> GanysMaterials.BLAZE_DURABILITY;
+            case WOOD -> GanysMaterials.WOOD_DURABILITY;
+        };
+        Rarity rarity = switch (kind) {
+            case ENDIUM -> Rarity.EPIC;
+            case BLAZE -> Rarity.UNCOMMON;
+            case WOOD -> Rarity.COMMON;
+        };
         return ITEMS.register(name, () -> new GanysArmorItem(kind, mat, type,
                 new Item.Properties().durability(type.getDurability(durability)).rarity(rarity)));
     }
