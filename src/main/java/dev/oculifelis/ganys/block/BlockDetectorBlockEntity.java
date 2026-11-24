@@ -1,10 +1,10 @@
 package dev.oculifelis.ganys.block;
 
 import dev.oculifelis.ganys.GanysSurface;
+import dev.oculifelis.ganys.InteractionData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CocoaBlock;
@@ -12,8 +12,6 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.NetherWartBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
@@ -62,11 +60,8 @@ public class BlockDetectorBlockEntity extends BlockEntity {
             return false;
         }
         BlockState state = level.getBlockState(at);
-        if (filter.is(Items.WATER_BUCKET) || filter.is(Items.LAVA_BUCKET)) {
-            FluidState fluid = level.getFluidState(at);
-            return filter.is(Items.WATER_BUCKET) ? fluid.is(Fluids.WATER) || fluid.is(Fluids.FLOWING_WATER)
-                    : fluid.is(Fluids.LAVA) || fluid.is(Fluids.FLOWING_LAVA);
-        }
+        var fluids = filter.getItem().builtInRegistryHolder().getData(InteractionData.DETECTOR_FLUIDS);
+        if (fluids != null) return fluids.contains(level.getFluidState(at).typeHolder());
         if (state.isAir() || state.getBlock().asItem() != filter.getItem()) {
             return false;
         }

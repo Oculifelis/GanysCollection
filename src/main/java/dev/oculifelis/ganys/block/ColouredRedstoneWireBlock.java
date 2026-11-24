@@ -14,6 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Blocks;
+import dev.oculifelis.ganys.GanysTags;
 import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -46,7 +47,7 @@ public class ColouredRedstoneWireBlock extends RedStoneWireBlock {
 
     /** True for redstone that must stay apart from this colour: vanilla dust and blocks, and other colours. */
     public boolean foreign(BlockState state) {
-        if (state.is(Blocks.REDSTONE_WIRE) || state.is(Blocks.REDSTONE_BLOCK)) return true;
+        if (state.is(GanysTags.UNCOLOURED_REDSTONE)) return true;
         if (state.getBlock() instanceof ColouredRedstoneWireBlock w) return w.colour != colour;
         if (state.getBlock() instanceof ColouredRedstoneBlock b) return b.colour() != colour;
         return false;
@@ -54,7 +55,7 @@ public class ColouredRedstoneWireBlock extends RedStoneWireBlock {
 
     /** True for wire that must not link to the given colour (null = vanilla dust). */
     static boolean wireApart(BlockState state, @Nullable DyeColor colour) {
-        if (state.is(Blocks.REDSTONE_WIRE)) return colour != null;
+        if (state.is(GanysTags.UNCOLOURED_WIRE)) return colour != null;
         if (state.getBlock() instanceof ColouredRedstoneWireBlock w) return w.colour != colour;
         return false;
     }
@@ -130,7 +131,7 @@ public class ColouredRedstoneWireBlock extends RedStoneWireBlock {
 
     /** Sits on any sturdy top, a hopper or glowstone, as the original did. */
     private static boolean canSurviveOn(BlockGetter level, BlockPos pos, BlockState state) {
-        return state.isFaceSturdy(level, pos, Direction.UP) || state.is(Blocks.HOPPER) || state.is(Blocks.GLOWSTONE);
+        return state.isFaceSturdy(level, pos, Direction.UP) || state.is(GanysTags.WIRE_SUPPORTS);
     }
 
     @Override
