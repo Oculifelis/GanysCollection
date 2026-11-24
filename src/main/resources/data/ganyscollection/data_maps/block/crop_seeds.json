@@ -1,0 +1,8 @@
+{
+  "values": {
+    "ganyscollection:spectre_wheat": "ganyscollection:ghost_seeds",
+    "ganyscollection:quartz_berry_bush": "ganyscollection:quartz_berry_seeds",
+    "ganyscollection:hell_bush": "ganyscollection:hell_bush_seeds",
+    "ganyscollection:wither_shrub": "ganyscollection:wither_seeds"
+  }
+}

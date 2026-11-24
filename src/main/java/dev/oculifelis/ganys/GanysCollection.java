@@ -4,7 +4,6 @@ import dev.oculifelis.ganys.client.GanysClient;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -34,7 +33,7 @@ public class GanysCollection {
 
     /** A hoe turns netherrack with air above it into tilled netherrack, unless another mod already claimed it. */
     private static void till(BlockEvent.BlockToolModificationEvent event) {
-        if (event.getItemAbility() != ItemAbilities.HOE_TILL || !event.getState().is(Blocks.NETHERRACK)) return;
+        if (event.getItemAbility() != ItemAbilities.HOE_TILL || !event.getState().is(GanysTags.TILLABLE_NETHERRACK)) return;
         if (event.getFinalState() != event.getState()) return;
         UseOnContext context = event.getContext();
         if (context.getClickedFace() == Direction.DOWN) return;

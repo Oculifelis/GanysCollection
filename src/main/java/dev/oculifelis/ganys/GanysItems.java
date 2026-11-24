@@ -109,10 +109,8 @@ public final class GanysItems {
 
     /** The seed each nether crop drops and is picked with. */
     public static ItemLike seedOf(Block crop) {
-        if (crop == GanysBlocks.QUARTZ_BERRY_BUSH.get()) return QUARTZ_BERRY_SEEDS.get();
-        if (crop == GanysBlocks.HELL_BUSH.get()) return HELL_BUSH_SEEDS.get();
-        if (crop == GanysBlocks.WITHER_SHRUB.get()) return WITHER_SEEDS.get();
-        return GHOST_SEEDS.get();
+        Item seed = crop.builtInRegistryHolder().getData(InteractionData.CROP_SEEDS);
+        return seed == null ? GHOST_SEEDS.get() : seed;
     }
 
     /** kind: 0 pickaxe, 1 axe, 2 shovel, 3 sword. Endium takes no enchantments, as in the original. */
