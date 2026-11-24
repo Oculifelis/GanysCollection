@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "ganyscollection:item/horse_armour_stand",
+    "model": {
+      "type": "ganyscollection:horse_armour_stand"
+    }
+  }
+}
