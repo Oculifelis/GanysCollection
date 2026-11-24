@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_column",
   "textures": {
-    "all": "ganyscollection:block/void_crate"
+    "side": "ganyscollection:block/void_crate_side",
+    "end": "ganyscollection:block/void_crate_top"
   }
 }
