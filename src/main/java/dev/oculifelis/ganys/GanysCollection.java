@@ -37,6 +37,7 @@ public class GanysCollection {
         GanysEvents.register(modBus);
         NeoForge.EVENT_BUS.addListener(GanysCollection::till);
         modBus.addListener(GanysCollection::setup);
+        dev.oculifelis.ganys.test.GanysGameTests.register(modBus);
         if (FMLEnvironment.getDist() == Dist.CLIENT) GanysClient.init(modBus);
     }
 
