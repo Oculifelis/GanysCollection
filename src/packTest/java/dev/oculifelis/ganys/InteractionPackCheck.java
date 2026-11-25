@@ -35,6 +35,8 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
 public final class InteractionPackCheck {
     @SubscribeEvent
     public static void started(ServerStartedEvent event) throws Exception {
+        // only the ruleDefaults and ruleOverride runs set this; the GameTest server in the same build leaves it alone
+        if (System.getProperty("ganyscollection.packOverride") == null) return;
         MinecraftServer server = event.getServer();
         try {
             boolean override = Boolean.getBoolean("ganyscollection.packOverride");
