@@ -7,6 +7,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 public final class GanysTags {
+    public static final TagKey<Block> TILLABLE_NETHERRACK = block("tillable_netherrack");
+    public static final TagKey<Block> NETHER_CROP_SOIL = block("nether_crop_soil");
+    public static final TagKey<Block> WITHER_SHRUB_HARVEST = block("wither_shrub_harvest");
+    public static final TagKey<Item> FIREPROOF_CHEST_ARMOR = TagKey.create(Registries.ITEM, GanysCollection.id("fireproof_chest_armor"));
+    public static final TagKey<Item> POD_FERTILIZERS = TagKey.create(Registries.ITEM, GanysCollection.id("pod_fertilizers"));
     public static final TagKey<Block> NETHER_CROPS = block("nether_crops");
     public static final TagKey<Block> GLOWING_REED_SOIL = block("glowing_reed_soil");
     public static final TagKey<Block> ENDER_FLOWER_SOIL = block("ender_flower_soil");

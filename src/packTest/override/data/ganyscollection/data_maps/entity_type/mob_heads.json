@@ -1,0 +1,10 @@
+{
+  "values": {
+    "minecraft:cow": {
+      "item": "minecraft:paper",
+      "base_roll": 1,
+      "minimum_roll": 1,
+      "looting_reduction": 0
+    }
+  }
+}

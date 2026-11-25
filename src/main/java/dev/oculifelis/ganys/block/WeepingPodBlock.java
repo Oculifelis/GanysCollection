@@ -77,7 +77,7 @@ public class WeepingPodBlock extends CocoaBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(GanysSurface.LIVING_SOUL.get()) || state.getValue(AGE) >= MAX_AGE) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!stack.is(GanysTags.POD_FERTILIZERS) || state.getValue(AGE) >= MAX_AGE) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide()) {
             level.setBlock(pos, state.setValue(AGE, state.getValue(AGE) + 1), 2);
             stack.consume(1, player);

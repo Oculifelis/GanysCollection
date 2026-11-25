@@ -1,0 +1,7 @@
+{
+  "values": {
+    "minecraft:water": "minecraft:ice",
+    "minecraft:lava": "minecraft:obsidian",
+    "minecraft:flowing_lava": "minecraft:cobblestone"
+  }
+}
