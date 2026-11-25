@@ -3,7 +3,7 @@ package dev.oculifelis.ganys.block;
 import dev.oculifelis.ganys.GanysSurface;
 import dev.oculifelis.ganys.GanysTags;
 import dev.oculifelis.ganys.entity.BlazeGolem;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
