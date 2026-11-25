@@ -1,0 +1,6 @@
+{
+  "values": {
+    "minecraft:water": "minecraft:blue_ice",
+    "minecraft:flowing_water": "minecraft:packed_ice"
+  }
+}
