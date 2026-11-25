@@ -90,3 +90,7 @@ tasks.named('jar') {
         into 'META-INF'
     }
 }
+
+if (project.hasProperty('interactionTests')) {
+    apply from: 'gradle/interaction-tests.gradle'
+}

@@ -8,11 +8,16 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 public final class GanysTags {
+    public static final TagKey<Block> TILLABLE_NETHERRACK = block("tillable_netherrack");
+    public static final TagKey<Block> NETHER_CROP_SOIL = block("nether_crop_soil");
+    public static final TagKey<Block> WITHER_SHRUB_HARVEST = block("wither_shrub_harvest");
     public static final TagKey<Block> NETHER_CROPS = block("nether_crops");
     public static final TagKey<Block> GLOWING_REED_SOIL = block("glowing_reed_soil");
     public static final TagKey<Block> ENDER_FLOWER_SOIL = block("ender_flower_soil");
     public static final TagKey<Block> BLAZING_CACTOID_SOIL = block("blazing_cactoid_soil");
     public static final TagKey<Block> WEEPING_POD_SUPPORTS = block("weeping_pod_supports");
+    public static final TagKey<Item> FIREPROOF_CHEST_ARMOR = TagKey.create(Registries.ITEM, GanysCollection.id("fireproof_chest_armor"));
+    public static final TagKey<Item> POD_FERTILIZERS = TagKey.create(Registries.ITEM, GanysCollection.id("pod_fertilizers"));
     /** Heads that wake a blaze golem when set on two blaze blocks. */
     public static final TagKey<Block> BLAZE_GOLEM_HEADS = block("blaze_golem_heads");
     /** Items that plant a weeping pod on the side of a supporting block. */

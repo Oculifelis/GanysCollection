@@ -1,7 +1,7 @@
 package dev.oculifelis.ganys.block;
 
 import com.mojang.serialization.MapCodec;
-import dev.oculifelis.ganys.GanysBlocks;
+import dev.oculifelis.ganys.GanysTags;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -47,7 +47,7 @@ public class WitherShrubBlock extends NetherCropBlock {
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!level.getBlockState(pos.below()).is(GanysBlocks.TILLED_NETHERRACK.get()) || random.nextInt(40) != 0) return;
+        if (!level.getBlockState(pos.below()).is(GanysTags.NETHER_CROP_SOIL) || random.nextInt(40) != 0) return;
         int age = getAge(state);
         if (age < getMaxAge()) {
             level.setBlock(pos, getStateForAge(age + 1), 2);
@@ -68,7 +68,7 @@ public class WitherShrubBlock extends NetherCropBlock {
         for (Direction d : shuffled(level.getRandom())) {
             BlockPos at = pos.relative(d);
             BlockState there = level.getBlockState(at);
-            if (there.is(Blocks.WITHER_SKELETON_WALL_SKULL) || there.is(Blocks.WITHER_SKELETON_SKULL)) {
+            if (there.is(GanysTags.WITHER_SHRUB_HARVEST)) {
                 if (!level.isClientSide()) level.destroyBlock(at, true, player);
                 picked = true;
             }
