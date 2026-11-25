@@ -12,6 +12,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -85,12 +86,12 @@ public final class InteractionPackCheck {
             level.setBlock(pos, pod, 2);
             pod.useItemOn(new ItemStack(Items.FLINT), level, player, InteractionHand.MAIN_HAND, hit);
             check((level.getBlockState(pos).getValue(CocoaBlock.AGE) == 1) == override, "weeping pod fertilizer");
-            var mob = EntityType.COW.create(level, EntitySpawnReason.COMMAND);
+            var mob = EntityTypes.COW.create(level, EntitySpawnReason.COMMAND);
             var drops = new java.util.ArrayList<net.minecraft.world.entity.item.ItemEntity>();
             NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.living.LivingDropsEvent(
                     mob, level.damageSources().generic(), drops, false));
             check(drops.stream().anyMatch(drop -> drop.getItem().is(Items.PAPER)) == override, "head drop odds");
-            var zombieHead = MobHead.of(EntityType.ZOMBIE);
+            var zombieHead = MobHead.of(EntityTypes.ZOMBIE);
             check(zombieHead.rollBound(0) == 200 && zombieHead.rollBound(1) == 150
                     && zombieHead.rollBound(10) == 50, "legacy head drop odds");
             mob.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.LEATHER_CHESTPLATE));

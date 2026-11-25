@@ -4,6 +4,7 @@ import dev.oculifelis.ganys.GanysSurface;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
@@ -50,7 +51,7 @@ public class LightningBall extends ThrowableProjectile {
 
     /** Calls a lightning bolt down at a spot. */
     public static void strike(ServerLevel level, Vec3 at) {
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+        LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
         if (bolt == null) return;
         bolt.snapTo(at.x, at.y, at.z);
         level.addFreshEntity(bolt);

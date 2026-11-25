@@ -54,6 +54,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.cow.Cow;
 import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball;
 import net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull;
@@ -209,7 +210,7 @@ public final class GanysGameTests {
         sceptre.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         helper.assertTrue(charge.isEmpty(), "fire charge not spent");
         helper.assertTrue(sceptre.getDamageValue() == 0, "sceptre wore although a fire charge paid");
-        List<LargeFireball> shots = helper.getEntities(EntityType.FIREBALL);
+        List<LargeFireball> shots = helper.getEntities(EntityTypes.FIREBALL);
         helper.assertTrue(shots.size() == 1, "no fireball");
         shots.forEach(Entity::discard);
         helper.succeed();
@@ -233,7 +234,7 @@ public final class GanysGameTests {
         ServerPlayer player = holding(helper, sceptre);
         sceptre.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         helper.assertTrue(sceptre.getDamageValue() == 1, "sceptre did not wear");
-        List<WitherSkull> shots = helper.getEntities(EntityType.WITHER_SKULL);
+        List<WitherSkull> shots = helper.getEntities(EntityTypes.WITHER_SKULL);
         helper.assertTrue(shots.size() == 1 && shots.get(0).isDangerous(), "no blue wither skull");
         shots.forEach(Entity::discard);
         helper.succeed();
@@ -245,13 +246,13 @@ public final class GanysGameTests {
         ServerPlayer player = holding(helper, sceptre);
         ItemStack egg = new ItemStack(Items.EGG);
         player.getInventory().setItem(9, egg);
-        Cow cow = helper.spawn(EntityType.COW, new Vec3(3.5, 1.0, 3.5));
+        Cow cow = helper.spawn(EntityTypes.COW, new Vec3(3.5, 1.0, 3.5));
         helper.assertTrue(sceptre.getItem().onLeftClickEntity(sceptre, player, cow), "cow not concealed");
         helper.assertTrue(cow.isRemoved(), "cow still there");
         helper.assertTrue(egg.isEmpty(), "egg not spent");
         helper.assertTrue(sceptre.getDamageValue() == 1, "sceptre did not wear");
         helper.assertItemEntityPresent(Items.COW_SPAWN_EGG);
-        helper.assertTrue(EntityType.WITHER.builtInRegistryHolder().is(GanysTags.CANNOT_BE_CONCEALED), "wither can be concealed");
+        helper.assertTrue(EntityTypes.WITHER.builtInRegistryHolder().is(GanysTags.CANNOT_BE_CONCEALED), "wither can be concealed");
         helper.succeed();
     }
 
@@ -266,7 +267,7 @@ public final class GanysGameTests {
         ServerPlayer player = holding(helper, sceptre);
         sceptre.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         helper.assertTrue(sceptre.getDamageValue() == 1, "sceptre did not wear without ammo");
-        List<LargeFireball> shots = helper.getEntities(EntityType.FIREBALL);
+        List<LargeFireball> shots = helper.getEntities(EntityTypes.FIREBALL);
         helper.assertTrue(shots.size() == 1, "no fireball without ammo");
         shots.forEach(Entity::discard);
         helper.succeed();
@@ -459,7 +460,7 @@ public final class GanysGameTests {
     static void dispenseFireSceptre(GameTestHelper helper) {
         DispenserBlockEntity d = dispenser(helper, new ItemStack(GanysSurface.SCEPTRE_OF_FIRE_CHARGING.get()));
         helper.succeedWhen(() -> {
-            List<LargeFireball> shots = helper.getEntities(EntityType.FIREBALL);
+            List<LargeFireball> shots = helper.getEntities(EntityTypes.FIREBALL);
             shots.forEach(Entity::discard);
             helper.assertTrue(shots.size() == 1, "no fireball");
             helper.assertTrue(d.getItem(0).getDamageValue() == 1, "dispensed sceptre did not wear");
@@ -586,7 +587,7 @@ public final class GanysGameTests {
     /** The endium chestplate stops fire and lava damage, not other damage. */
     static void endiumChestplate(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new Vec3(2.5, 1.0, 2.5));
+        Zombie zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new Vec3(2.5, 1.0, 2.5));
         zombie.setItemSlot(EquipmentSlot.CHEST, new ItemStack(GanysItems.ENDIUM_CHESTPLATE.get()));
         float full = zombie.getHealth();
         zombie.hurtServer(level, level.damageSources().inFire(), 4.0F);
@@ -623,7 +624,7 @@ public final class GanysGameTests {
             helper.setBlock(new BlockPos(x, 1, 2), GanysSurface.SLOW_RAIL.get().defaultBlockState()
                     .setValue(PoweredRailBlock.SHAPE, RailShape.EAST_WEST));
         }
-        Entity cart = helper.spawn(EntityType.MINECART, new Vec3(1.5, 1.1, 2.5));
+        Entity cart = helper.spawn(EntityTypes.MINECART, new Vec3(1.5, 1.1, 2.5));
         cart.setDeltaMovement(0.6, 0.0, 0.0);
         helper.runAfterDelay(6, () -> {
             Vec3 v = cart.getDeltaMovement();
@@ -638,8 +639,8 @@ public final class GanysGameTests {
         helper.setBlock(new BlockPos(2, 0, 2), Blocks.STONE);
         helper.setBlock(new BlockPos(2, 1, 2), GanysSurface.CUSHION.get());
         helper.setBlock(new BlockPos(4, 1, 4), Blocks.STONE);
-        Cow soft = helper.spawnWithNoFreeWill(EntityType.COW, new Vec3(2.5, 2.3, 2.5));
-        Cow hard = helper.spawnWithNoFreeWill(EntityType.COW, new Vec3(4.5, 2.3, 4.5));
+        Cow soft = helper.spawnWithNoFreeWill(EntityTypes.COW, new Vec3(2.5, 2.3, 2.5));
+        Cow hard = helper.spawnWithNoFreeWill(EntityTypes.COW, new Vec3(4.5, 2.3, 4.5));
         soft.fallDistance = 23;
         hard.fallDistance = 8;
         helper.succeedWhen(() -> {
