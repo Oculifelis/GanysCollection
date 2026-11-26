@@ -34,6 +34,12 @@ public class GanysCollection {
         GanysSurface.ITEMS.register(modBus);
         GanysSurface.BLOCK_ENTITIES.register(modBus);
         GanysSurface.ENTITIES.register(modBus);
+        GanysWorks.BLOCKS.register(modBus);
+        GanysWorks.ITEMS.register(modBus);
+        GanysWorks.BLOCK_ENTITIES.register(modBus);
+        GanysWorks.MENUS.register(modBus);
+        GanysWorks.RECIPE_TYPES.register(modBus);
+        GanysWorks.RECIPE_SERIALIZERS.register(modBus);
         GanysItems.TABS.register(modBus);
         GanysComponents.COMPONENTS.register(modBus);
         GanysEvents.register(modBus);

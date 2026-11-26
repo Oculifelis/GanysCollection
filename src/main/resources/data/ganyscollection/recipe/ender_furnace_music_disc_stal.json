@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_furnace"
+    }
+  ],
+  "type": "ganyscollection:ender_furnace",
+  "ingredients": [
+    "minecraft:skeleton_skull",
+    "minecraft:redstone",
+    "minecraft:black_dye",
+    "minecraft:black_dye"
+  ],
+  "result": {
+    "id": "minecraft:music_disc_stal",
+    "count": 1
+  }
+}

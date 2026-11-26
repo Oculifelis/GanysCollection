@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_furnace"
+    }
+  ],
+  "type": "ganyscollection:ender_furnace",
+  "ingredients": [
+    "minecraft:stone_bricks"
+  ],
+  "result": {
+    "id": "minecraft:end_stone_bricks",
+    "count": 1
+  }
+}

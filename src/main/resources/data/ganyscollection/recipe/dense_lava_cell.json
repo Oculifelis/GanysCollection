@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "lava_cells"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yxy",
+    "xzx",
+    "yxy"
+  ],
+  "key": {
+    "x": "minecraft:lava_bucket",
+    "y": "minecraft:diamond",
+    "z": "minecraft:fire_charge"
+  },
+  "result": {
+    "id": "ganyscollection:dense_lava_cell",
+    "count": 1
+  }
+}

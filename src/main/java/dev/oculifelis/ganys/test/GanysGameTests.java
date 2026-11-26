@@ -1,6 +1,21 @@
 package dev.oculifelis.ganys.test;
 
 import dev.oculifelis.ganys.GanysCollection;
+import dev.oculifelis.ganys.EnderFurnaceFuel;
+import dev.oculifelis.ganys.GanysWorks;
+import dev.oculifelis.ganys.block.EnderFurnaceBlock;
+import dev.oculifelis.ganys.block.EnderFurnaceBlockEntity;
+import dev.oculifelis.ganys.block.FocusedLavaCellBlock;
+import dev.oculifelis.ganys.block.RainDetectorBlock;
+import dev.oculifelis.ganys.block.WorkTableBlockEntity;
+import dev.oculifelis.ganys.item.VillageFinderItem;
+import dev.oculifelis.ganys.menu.WorkTableMenu;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.level.block.Block;
 import dev.oculifelis.ganys.GanysBlocks;
 import dev.oculifelis.ganys.GanysComponents;
 import dev.oculifelis.ganys.GanysItems;
@@ -130,6 +145,14 @@ public final class GanysGameTests {
             Map.entry("chest_propellant", GanysGameTests::chestPropellant),
             Map.entry("endstone_tiles", GanysGameTests::endstoneTiles),
             Map.entry("storage_case", GanysGameTests::storageCase),
+            Map.entry("ender_furnace", GanysGameTests::enderFurnace),
+            Map.entry("work_tables", GanysGameTests::workTables),
+            Map.entry("portable_dual_work_table", GanysGameTests::portableWorkTable),
+            Map.entry("rain_detector", GanysGameTests::rainDetector),
+            Map.entry("fertilised_soil", GanysGameTests::fertilisedSoil),
+            Map.entry("lava_cells", GanysGameTests::lavaCells),
+            Map.entry("village_finder", GanysGameTests::villageFinder),
+            Map.entry("wither_seed_loot", GanysGameTests::witherSeedLoot),
             Map.entry("feature_toggle_drops_recipe", GanysGameTests::featureToggle));
 
     private GanysGameTests() {
@@ -803,6 +826,131 @@ public final class GanysGameTests {
         } finally {
             value.set(true);
         }
+        helper.succeed();
+    }
+
+    /** Netherrack cooks into stone on ender pearl fuel, and a four-input recipe matches in any order. */
+    static void enderFurnace(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlock(pos, GanysWorks.ENDER_FURNACE.get().defaultBlockState(), 3);
+        if (!(level.getBlockEntity(pos) instanceof EnderFurnaceBlockEntity furnace)) {
+            helper.fail("ender furnace has no block entity");
+            return;
+        }
+        helper.assertTrue(EnderFurnaceFuel.burnTime(new ItemStack(Items.ENDER_PEARL)) == 1600, "ender pearl fuel value wrong");
+        helper.assertTrue(EnderFurnaceFuel.burnTime(new ItemStack(Items.COAL)) == 0, "coal burns in the ender furnace");
+        furnace.setItem(EnderFurnaceBlockEntity.FUEL, new ItemStack(Items.ENDER_PEARL));
+        furnace.setItem(EnderFurnaceBlockEntity.FIRST_INPUT + 2, new ItemStack(Items.NETHERRACK));
+        for (int i = 0; i <= EnderFurnaceBlockEntity.COOK_TIME; i++)
+            EnderFurnaceBlockEntity.serverTick(level, pos, level.getBlockState(pos), furnace);
+        helper.assertTrue(furnace.getItem(EnderFurnaceBlockEntity.OUTPUT).is(Items.STONE), "netherrack did not cook into stone");
+        helper.assertTrue(furnace.getItem(EnderFurnaceBlockEntity.FUEL).isEmpty(), "fuel was not used");
+        helper.assertTrue(level.getBlockState(pos).getValue(EnderFurnaceBlock.LIT), "furnace not lit while burning");
+        ItemStack poison = PotionContents.createItemStack(Items.POTION, Potions.POISON);
+        var emerald = EnderFurnaceBlockEntity.recipeFor(level, List.of(poison, new ItemStack(Items.SKELETON_SKULL),
+                new ItemStack(Items.GOLD_INGOT), new ItemStack(Items.DIAMOND)));
+        helper.assertTrue(emerald.isPresent() && emerald.get().value().result().create().is(Items.EMERALD), "emerald recipe did not match");
+        var water = EnderFurnaceBlockEntity.recipeFor(level, List.of(PotionContents.createItemStack(Items.POTION, Potions.WATER),
+                new ItemStack(Items.SKELETON_SKULL), new ItemStack(Items.GOLD_INGOT), new ItemStack(Items.DIAMOND)));
+        helper.assertTrue(water.isEmpty(), "emerald recipe took the wrong potion");
+        helper.succeed();
+    }
+
+    /** Work tables keep their grids, drop them when broken, and the dual table holds two grids. */
+    static void workTables(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos single = new BlockPos(1, 1, 1);
+        BlockPos dual = new BlockPos(3, 1, 1);
+        helper.setBlock(single, GanysWorks.WORK_TABLE.get());
+        helper.setBlock(dual, GanysWorks.DUAL_WORK_TABLE.get());
+        if (!(level.getBlockEntity(helper.absolutePos(single)) instanceof WorkTableBlockEntity one)
+                || !(level.getBlockEntity(helper.absolutePos(dual)) instanceof WorkTableBlockEntity two)) {
+            helper.fail("work table has no block entity");
+            return;
+        }
+        helper.assertTrue(one.getContainerSize() == 9 && two.getContainerSize() == 18, "wrong grid sizes");
+        one.setItem(4, new ItemStack(Items.DIAMOND));
+        helper.destroyBlock(single);
+        helper.assertItemEntityPresent(Items.DIAMOND);
+        ItemStack out = craft(helper, CraftingInput.of(2, 1, List.of(new ItemStack(Items.CRAFTING_TABLE), new ItemStack(Items.CHEST))));
+        helper.assertTrue(out.is(GanysWorks.WORK_TABLE_ITEM.get()), "work table recipe missing");
+        helper.assertTrue(recipes(helper).byKey(recipeKey("dual_work_table")).isPresent(), "dual work table recipe missing");
+        helper.succeed();
+    }
+
+    /** The portable dual work table saves its grids into the item. */
+    static void portableWorkTable(GameTestHelper helper) {
+        ServerPlayer player = holding(helper, new ItemStack(GanysWorks.PORTABLE_DUAL_WORK_TABLE.get()));
+        int slot = player.getInventory().getSelectedSlot();
+        WorkTableMenu menu = WorkTableMenu.portableServer(1, player.getInventory(), slot);
+        helper.assertTrue(menu.portable() && menu.grids() == 2, "portable menu is not a dual table");
+        menu.getSlot(11).set(new ItemStack(Items.STICK, 3));
+        menu.removed(player);
+        ItemStack held = player.getInventory().getItem(slot);
+        List<ItemStack> saved = held.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).allItemsCopyStream().toList();
+        helper.assertTrue(saved.stream().anyMatch(s -> s.is(Items.STICK) && s.getCount() == 3), "grid was not saved into the item");
+        WorkTableMenu again = WorkTableMenu.portableServer(2, player.getInventory(), slot);
+        helper.assertTrue(again.getSlot(11).getItem().is(Items.STICK), "grid did not come back on reopening");
+        again.removed(player);
+        helper.succeed();
+    }
+
+    /** The rain detector follows the weather and powers redstone while powered. */
+    static void rainDetector(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        boolean raining = level.isRaining();
+        level.setBlock(pos, GanysWorks.RAIN_DETECTOR.get().defaultBlockState().setValue(RainDetectorBlock.POWERED, !raining), 3);
+        level.getBlockState(pos).tick(level, pos, level.getRandom());
+        BlockState state = level.getBlockState(pos);
+        helper.assertTrue(state.getValue(RainDetectorBlock.POWERED) == raining, "detector does not follow the weather");
+        helper.assertTrue(state.getSignal(level, pos, Direction.UP) == (raining ? 15 : 0), "wrong redstone signal");
+        helper.succeed();
+    }
+
+    /** Crops grow on fertilised soil, and it drops dirt without silk touch. */
+    static void fertilisedSoil(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos soil = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlock(soil, GanysWorks.FERTILISED_SOIL.get().defaultBlockState(), 3);
+        helper.assertTrue(Blocks.WHEAT.defaultBlockState().canSurvive(level, soil.above()), "wheat cannot grow on fertilised soil");
+        List<ItemStack> drops = Block.getDrops(level.getBlockState(soil), level, soil, null);
+        helper.assertTrue(drops.size() == 1 && drops.get(0).is(Items.DIRT), "fertilised soil did not drop dirt");
+        helper.succeed();
+    }
+
+    /** A dense lava cell sets an entity alight; focused cells are counted around a block. */
+    static void lavaCells(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos cell = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlock(cell, GanysWorks.DENSE_LAVA_CELL.get().defaultBlockState(), 3);
+        Cow cow = helper.spawn(EntityType.COW, new Vec3(1.5, 2.0, 1.5));
+        level.getBlockState(cell).entityInside(level, cell, cow, InsideBlockEffectApplier.NOOP, true);
+        helper.assertTrue(cow.isOnFire(), "dense lava cell did not set the cow alight");
+        BlockPos middle = helper.absolutePos(new BlockPos(3, 2, 3));
+        level.setBlock(middle.east(), GanysWorks.FOCUSED_LAVA_CELL.get().defaultBlockState(), 3);
+        level.setBlock(middle.above(), GanysWorks.FOCUSED_LAVA_CELL.get().defaultBlockState(), 3);
+        level.setBlock(middle.west(), GanysWorks.DENSE_LAVA_CELL.get().defaultBlockState(), 3);
+        helper.assertTrue(FocusedLavaCellBlock.getCellCount(level, middle) == 2, "focused cell count wrong");
+        helper.succeed();
+    }
+
+    /** The village finder exists with its recipe; using it only searches, so the test world stays as it is. */
+    static void villageFinder(GameTestHelper helper) {
+        ItemStack finder = new ItemStack(GanysWorks.VILLAGE_FINDER.get());
+        helper.assertTrue(finder.getItem() instanceof VillageFinderItem, "village finder has the wrong item class");
+        helper.assertTrue(recipes(helper).byKey(recipeKey("village_finder")).isPresent(), "village finder recipe missing");
+        helper.succeed();
+    }
+
+    /** Wither seeds are added to nether fortress chests. */
+    static void witherSeedLoot(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        helper.assertTrue(server.getResourceManager().getResource(GanysCollection.id("loot_modifiers/wither_seeds_from_fortress.json")).isPresent(),
+                "fortress loot modifier missing");
+        var table = server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, GanysCollection.id("chests/wither_seeds")));
+        helper.assertTrue(table != net.minecraft.world.level.storage.loot.LootTable.EMPTY, "wither seed table missing");
         helper.succeed();
     }
 }

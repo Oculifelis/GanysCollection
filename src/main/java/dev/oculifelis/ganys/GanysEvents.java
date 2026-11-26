@@ -51,12 +51,15 @@ public final class GanysEvents {
             e.register(ClubKnockback.DATA_MAP);
             e.register(BlazeGolemStats.DATA_MAP);
             e.register(SceptreStats.DATA_MAP);
+            e.register(EnderFurnaceFuel.DATA_MAP);
         });
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) ->
                 e.put(GanysSurface.BLAZE_GOLEM.get(), dev.oculifelis.ganys.entity.BlazeGolem.createAttributes().build()));
         modBus.addListener((RegisterCapabilitiesEvent e) -> {
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysSurface.SOUL_CHEST_ENTITY.get(), (be, side) -> VanillaContainerWrapper.of(be));
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysSurface.VOID_CRATE_ENTITY.get(), (be, side) -> VanillaContainerWrapper.of(be));
+            e.registerBlockEntity(Capabilities.Item.BLOCK, GanysWorks.ENDER_FURNACE_ENTITY.get(), (be, side) -> side == null ? VanillaContainerWrapper.of(be) : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(be, side));
+            e.registerBlockEntity(Capabilities.Item.BLOCK, GanysWorks.WORK_TABLE_ENTITY.get(), (be, side) -> VanillaContainerWrapper.of(be));
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysSurface.ANCHORED_ENDER_CHEST_ENTITY.get(),
                     (be, side) -> be.ender() != null ? VanillaContainerWrapper.of(be) : null);
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysSurface.CHEST_PROPELLANT_ENTITY.get(), (be, side) -> {

@@ -28,6 +28,7 @@ public final class GanysClient {
         modBus.addListener(GanysClient::renderers);
         modBus.addListener(GanysClient::specials);
         modBus.addListener(GanysClient::blockModels);
+        modBus.addListener(GanysClient::screens);
         NeoForge.EVENT_BUS.addListener(GanysClient::fov);
     }
 
@@ -71,6 +72,13 @@ public final class GanysClient {
             fov *= 1.0F - f * f * 0.15F;
         }
         event.setNewFovModifier(fov);
+    }
+
+    private static void screens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
+        event.register(dev.oculifelis.ganys.GanysWorks.ENDER_FURNACE_MENU.get(), EnderFurnaceScreen::new);
+        event.register(dev.oculifelis.ganys.GanysWorks.WORK_TABLE_MENU.get(), WorkTableScreen::new);
+        event.register(dev.oculifelis.ganys.GanysWorks.DUAL_WORK_TABLE_MENU.get(), WorkTableScreen::new);
+        event.register(dev.oculifelis.ganys.GanysWorks.PORTABLE_DUAL_WORK_TABLE_MENU.get(), WorkTableScreen::new);
     }
 
     private GanysClient() {

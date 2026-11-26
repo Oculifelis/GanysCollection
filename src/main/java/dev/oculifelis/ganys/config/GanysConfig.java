@@ -17,10 +17,11 @@ public final class GanysConfig {
                 "inverted_lamp", "cushion", "slow_rail", "icy_pickaxe", "wooden_wrench", "dye_blocks", "block_detector",
                 "disguised_trapdoors", "leaf_walls", "wooden_armour", "buckets", "charcoal_block", "soul_chest", "soul_tnt",
                 "weeping_pod", "glow_boxes", "ender_bag", "anchored_ender_chest", "anchored_ender_chest_minecart", "void_crate",
-                "nether_club", "sceptres", "horse_armour_stand", "blaze_golem", "item_display", "chest_propellant", "storage_case"));
+                "nether_club", "sceptres", "horse_armour_stand", "blaze_golem", "item_display", "chest_propellant", "storage_case",
+                "village_finder", "work_tables", "rain_detector", "fertilised_soil"));
         SECTIONS.put("nether", List.of("quartz_berries", "lava_berries", "glowing_reed", "spectre_wheat", "wither_shrub",
-                "tilled_netherrack", "soul_glass", "coloured_quartz", "blaze_metal", "blazing_cactoid", "living_soul", "nether_core"));
-        SECTIONS.put("end", List.of("endium", "ender_scythe", "ender_pearl_blocks", "ender_flower", "endstone_tiles"));
+                "tilled_netherrack", "soul_glass", "coloured_quartz", "blaze_metal", "blazing_cactoid", "living_soul", "nether_core", "lava_cells"));
+        SECTIONS.put("end", List.of("endium", "ender_scythe", "ender_pearl_blocks", "ender_flower", "endstone_tiles", "ender_furnace"));
     }
 
     private static final Map<String, ModConfigSpec.BooleanValue> VALUES = new LinkedHashMap<>();
