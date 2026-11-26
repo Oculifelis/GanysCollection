@@ -35,6 +35,8 @@ public final class GanysClient {
         event.registerBlockEntityRenderer(GanysSurface.SOUL_CHEST_ENTITY.get(), SoulChestRenderer::new);
         event.registerBlockEntityRenderer(GanysSurface.ANCHORED_ENDER_CHEST_ENTITY.get(), AnchoredEnderChestRenderer::new);
         event.registerBlockEntityRenderer(GanysSurface.HORSE_ARMOUR_STAND_ENTITY.get(), HorseArmourStandRenderer::new);
+        event.registerBlockEntityRenderer(GanysSurface.ITEM_DISPLAY_ENTITY.get(), ItemDisplayRenderer::new);
+        event.registerBlockEntityRenderer(GanysSurface.CHEST_PROPELLANT_ENTITY.get(), ChestPropellantRenderer::new);
         event.registerEntityRenderer(GanysSurface.ANCHORED_ENDER_CHEST_MINECART.get(),
                 context -> new MinecartRenderer(context, ModelLayers.CHEST_MINECART));
         event.registerEntityRenderer(GanysSurface.SOUL_TNT_ENTITY.get(), TntRenderer::new);

@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "endstone_tiles"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x  ",
+    "xx ",
+    "xxx"
+  ],
+  "key": {
+    "x": "ganyscollection:endstone_tiles"
+  },
+  "result": {
+    "id": "ganyscollection:endstone_tile_stairs",
+    "count": 4
+  }
+}

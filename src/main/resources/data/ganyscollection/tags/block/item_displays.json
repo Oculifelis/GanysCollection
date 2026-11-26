@@ -1,0 +1,20 @@
+{
+  "values": [
+    "ganyscollection:white_item_display",
+    "ganyscollection:orange_item_display",
+    "ganyscollection:magenta_item_display",
+    "ganyscollection:light_blue_item_display",
+    "ganyscollection:yellow_item_display",
+    "ganyscollection:lime_item_display",
+    "ganyscollection:pink_item_display",
+    "ganyscollection:gray_item_display",
+    "ganyscollection:light_gray_item_display",
+    "ganyscollection:cyan_item_display",
+    "ganyscollection:purple_item_display",
+    "ganyscollection:blue_item_display",
+    "ganyscollection:brown_item_display",
+    "ganyscollection:green_item_display",
+    "ganyscollection:red_item_display",
+    "ganyscollection:black_item_display"
+  ]
+}

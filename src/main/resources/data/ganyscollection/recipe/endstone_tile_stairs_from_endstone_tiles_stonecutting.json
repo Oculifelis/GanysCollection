@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "endstone_tiles"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": "ganyscollection:endstone_tiles",
+  "result": {
+    "id": "ganyscollection:endstone_tile_stairs",
+    "count": 1
+  }
+}

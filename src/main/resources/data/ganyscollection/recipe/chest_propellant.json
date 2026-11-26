@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "chest_propellant"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ywy",
+    "xzx",
+    "xyx"
+  ],
+  "key": {
+    "x": "#c:ingots/iron",
+    "y": "#c:nuggets/gold",
+    "z": "minecraft:cut_sandstone",
+    "w": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "ganyscollection:chest_propellant",
+    "count": 1
+  }
+}

@@ -59,6 +59,12 @@ public final class GanysEvents {
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysSurface.VOID_CRATE_ENTITY.get(), (be, side) -> VanillaContainerWrapper.of(be));
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysSurface.ANCHORED_ENDER_CHEST_ENTITY.get(),
                     (be, side) -> be.ender() != null ? VanillaContainerWrapper.of(be) : null);
+            e.registerBlockEntity(Capabilities.Item.BLOCK, GanysSurface.CHEST_PROPELLANT_ENTITY.get(), (be, side) -> {
+                net.minecraft.world.level.Level level = be.getLevel();
+                if (level == null) return null;
+                net.minecraft.core.BlockPos target = dev.oculifelis.ganys.block.ChestPropellantBlock.target(level, be.getBlockPos());
+                return target == null ? null : level.getCapability(Capabilities.Item.BLOCK, target, side);
+            });
         });
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener(GanysEvents::tag);
@@ -72,6 +78,7 @@ public final class GanysEvents {
 
     /** Right-clicking the side of obsidian with a ghast tear plants a weeping pod there. */
     private static void plantPod(PlayerInteractEvent.RightClickBlock event) {
+        if (!dev.oculifelis.ganys.config.GanysConfig.enabled("weeping_pod")) return;
         ItemStack stack = event.getItemStack();
         if (!stack.is(GanysTags.PLANTS_WEEPING_POD) || event.getFace() == null) return;
         Level level = event.getLevel();
@@ -127,7 +134,7 @@ public final class GanysEvents {
         LivingEntity victim = event.getEntity();
         if (!(victim.level() instanceof ServerLevel level)) return;
         ItemStack weapon = event.getSource().getEntity() instanceof Player p ? p.getMainHandItem() : ItemStack.EMPTY;
-        MobHead head = MobHead.of(victim.getType());
+        MobHead head = dev.oculifelis.ganys.config.GanysConfig.enabled("mob_heads") ? MobHead.of(victim.getType()) : null;
         if (head != null) {
             int looting = weapon.isEmpty() ? 0 : level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
                     .get(Enchantments.LOOTING).map(h -> EnchantmentHelper.getItemEnchantmentLevel(h, weapon)).orElse(0);
@@ -172,6 +179,7 @@ public final class GanysEvents {
     private static void bonemeal(BonemealEvent event) {
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
+        if (!dev.oculifelis.ganys.config.GanysConfig.enabled("ender_flower")) return;
         if (level.dimension() != Level.END || !event.getState().is(GanysTags.ENDER_FLOWER_SOIL) || !level.getBlockState(pos.above()).isAir()) return;
         if (!level.isClientSide()) {
             level.setBlockAndUpdate(pos.above(), GanysBlocks.ENDER_FLOWER.get().defaultBlockState());

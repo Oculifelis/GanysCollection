@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "mob_drops"
+    }
+  ],
   "type": "neoforge:add_table",
   "table": "ganyscollection:drops/silverfish_scale",
   "conditions": [
