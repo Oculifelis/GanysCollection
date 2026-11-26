@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " x ",
+    "xyx",
+    " x "
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:redstone_torch"
+    },
+    "y": {
+      "item": "minecraft:glowstone"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:inverted_redstone_lamp",
+    "count": 1
+  }
+}

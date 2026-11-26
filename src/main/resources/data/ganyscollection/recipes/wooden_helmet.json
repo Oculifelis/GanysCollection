@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "x x"
+  ],
+  "key": {
+    "x": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:wooden_helmet",
+    "count": 1
+  }
+}

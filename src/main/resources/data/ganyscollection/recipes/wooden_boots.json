@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x x",
+    "x x"
+  ],
+  "key": {
+    "x": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:wooden_boots",
+    "count": 1
+  }
+}

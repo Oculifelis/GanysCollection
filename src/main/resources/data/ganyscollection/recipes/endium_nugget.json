@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ganyscollection:endium_ingot"
+    }
+  ],
+  "result": {
+    "item": "ganyscollection:endium_nugget",
+    "count": 9
+  }
+}

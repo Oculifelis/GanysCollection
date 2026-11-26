@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:crimson_planks"
+    },
+    {
+      "tag": "minecraft:wooden_trapdoors"
+    }
+  ],
+  "result": {
+    "item": "ganyscollection:crimson_disguised_trapdoor",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "ganyscollection:coloured_chiseled_quartz_blocks"
+    }
+  ],
+  "result": {
+    "item": "minecraft:chiseled_quartz_block",
+    "count": 1
+  }
+}

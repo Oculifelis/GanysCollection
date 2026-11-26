@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,11 +19,9 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.common.util.TriState;
 
 /** Netherrack worked with a hoe. Lava nearby or rain keeps it moist, and it can't be trampled. */
 public class TilledNetherrackBlock extends Block {
-    public static final MapCodec<TilledNetherrackBlock> CODEC = simpleCodec(TilledNetherrackBlock::new);
     public static final IntegerProperty MOISTURE = BlockStateProperties.MOISTURE;
     private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 15.0, 16.0);
 
@@ -33,28 +30,24 @@ public class TilledNetherrackBlock extends Block {
         registerDefaultState(stateDefinition.any().setValue(MOISTURE, 0));
     }
 
-    @Override
-    public MapCodec<TilledNetherrackBlock> codec() {
-        return CODEC;
-    }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(MOISTURE);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 
     @Override
-    protected boolean useShapeForLightOcclusion(BlockState state) {
+    public boolean useShapeForLightOcclusion(BlockState state) {
         return true;
     }
 
     @Override
-    protected boolean isPathfindable(BlockState state, PathComputationType type) {
+    public boolean isPathfindable(BlockState state, net.minecraft.world.level.BlockGetter pathLevel, BlockPos pathPos, PathComputationType type) {
         return false;
     }
 
@@ -65,24 +58,24 @@ public class TilledNetherrackBlock extends Block {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState, LevelAccessor level,
                                      BlockPos pos, BlockPos neighbourPos) {
         if (direction == Direction.UP && !state.canSurvive(level, pos)) level.scheduleTick(pos, this, 1);
         return super.updateShape(state, direction, neighbourState, level, pos, neighbourPos);
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         return !level.getBlockState(pos.above()).isSolid();
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!state.canSurvive(level, pos)) toNetherrack(state, level, pos);
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int moisture = state.getValue(MOISTURE);
         if (nearLava(level, pos) || level.isRainingAt(pos.above())) {
             if (moisture < 7) level.setBlock(pos, state.setValue(MOISTURE, 7), 2);
@@ -110,7 +103,8 @@ public class TilledNetherrackBlock extends Block {
     }
 
     @Override
-    public TriState canSustainPlant(BlockState state, BlockGetter level, BlockPos soilPosition, Direction facing, BlockState plant) {
-        return facing == Direction.UP && plant.is(GanysTags.NETHER_CROPS) ? TriState.TRUE : TriState.DEFAULT;
+    public boolean canSustainPlant(BlockState state, BlockGetter level, BlockPos soilPosition, Direction facing, net.minecraftforge.common.IPlantable plantable) {
+        if (facing == Direction.UP && plantable.getPlant(level, soilPosition.relative(facing)).is(GanysTags.NETHER_CROPS)) return true;
+        return super.canSustainPlant(state, level, soilPosition, facing, plantable);
     }
 }

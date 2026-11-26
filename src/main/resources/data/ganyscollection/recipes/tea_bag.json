@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " y ",
+    "yxy",
+    " y "
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:tea_leaves"
+    },
+    "y": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:tea_bag",
+    "count": 1
+  }
+}

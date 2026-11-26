@@ -26,16 +26,16 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.IDynamicBakedModel;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
+import net.minecraftforge.client.ChunkRenderTypeSet;
+import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.model.IDynamicBakedModel;
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelProperty;
+import net.minecraftforge.client.model.geometry.IGeometryBakingContext;
+import net.minecraftforge.client.model.geometry.IGeometryLoader;
+import net.minecraftforge.client.model.geometry.IUnbakedGeometry;
 import org.joml.Vector3f;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 /**
  * Connected glass, a block model with {@code "loader": "ganyscollection:connected"} and the five sprites of
@@ -43,7 +43,7 @@ import org.jetbrains.annotations.Nullable;
  * n x n blocks. Every quadrant of every face is baked once per sprite; drawing a block only picks from them.
  */
 public final class ConnectedGlassModel {
-    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(GanysCollection.MOD_ID, "connected");
+    public static final ResourceLocation ID = new ResourceLocation(GanysCollection.MOD_ID, "connected");
 
     /** Per face and quadrant, the index into that quadrant's baked quads. */
     static final ModelProperty<int[]> PICKS = new ModelProperty<>();
@@ -52,7 +52,7 @@ public final class ConnectedGlassModel {
     }
 
     public static void register(ModelEvent.RegisterGeometryLoaders event) {
-        event.register(ID, Loader.INSTANCE);
+        event.register(ID.getPath(), Loader.INSTANCE);
     }
 
     enum Loader implements IGeometryLoader<Unbaked> {
@@ -67,7 +67,7 @@ public final class ConnectedGlassModel {
     record Unbaked(int pattern) implements IUnbakedGeometry<Unbaked> {
         @Override
         public BakedModel bake(IGeometryBakingContext context, ModelBaker baker, Function<Material, TextureAtlasSprite> sprites,
-                               ModelState state, ItemOverrides overrides) {
+                               ModelState state, ItemOverrides overrides, ResourceLocation modelLocation) {
             TextureAtlasSprite[] mats = new TextureAtlasSprite[ConnectedGlass.VARIANTS.length];
             for (int i = 0; i < mats.length; i++) {
                 mats[i] = sprites.apply(context.getMaterial(ConnectedGlass.VARIANTS[i]));
@@ -86,7 +86,7 @@ public final class ConnectedGlassModel {
                                 BlockElementFace ef = new BlockElementFace(face, -1, "", new BlockFaceUV(uv.clone(), 0));
                                 quads[face.get3DDataValue()][ConnectedGlass.quadrant(su, sv)][s + mats.length * t] = bakery.bakeQuad(
                                         new Vector3f(b[0], b[1], b[2]), new Vector3f(b[3], b[4], b[5]), ef, mats[s], face,
-                                        BlockModelRotation.X0_Y0, null, true);
+                                        BlockModelRotation.X0_Y0, null, true, modelLocation);
                             }
                         }
                     }

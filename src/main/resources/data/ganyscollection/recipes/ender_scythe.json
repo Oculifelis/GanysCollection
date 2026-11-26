@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxy",
+    " y ",
+    "y  "
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:endium_ingot"
+    },
+    "y": {
+      "item": "ganyscollection:endstone_rod"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:ender_scythe",
+    "count": 1
+  }
+}

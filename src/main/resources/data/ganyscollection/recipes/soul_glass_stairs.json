@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x  ",
+    "xx ",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:soul_glass"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:soul_glass_stairs",
+    "count": 4
+  }
+}

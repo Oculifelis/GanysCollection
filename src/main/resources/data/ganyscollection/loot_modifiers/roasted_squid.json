@@ -1,9 +1,9 @@
 {
-  "type": "neoforge:add_table",
+  "type": "ganyscollection:add_table",
   "table": "ganyscollection:drops/roasted_squid",
   "conditions": [
     {
-      "condition": "neoforge:loot_table_id",
+      "condition": "forge:loot_table_id",
       "loot_table_id": "minecraft:entities/squid"
     }
   ]

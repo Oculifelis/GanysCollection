@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xzx"
+  ],
+  "key": {
+    "x": {
+      "tag": "forge:storage_blocks/gold"
+    },
+    "y": {
+      "item": "minecraft:ender_chest"
+    },
+    "z": {
+      "item": "minecraft:anvil"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:anchored_ender_chest",
+    "count": 1
+  }
+}

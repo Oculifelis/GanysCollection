@@ -1,9 +1,9 @@
 {
-  "type": "neoforge:add_table",
+  "type": "ganyscollection:add_table",
   "table": "ganyscollection:drops/bat_poop",
   "conditions": [
     {
-      "condition": "neoforge:loot_table_id",
+      "condition": "forge:loot_table_id",
       "loot_table_id": "minecraft:entities/bat"
     }
   ]

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yxy",
+    "xzx",
+    "yxy"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    "y": {
+      "item": "minecraft:coal"
+    },
+    "z": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:withering_cap",
+    "count": 1
+  }
+}

@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import dev.oculifelis.ganys.GanysSurface;
 import net.minecraft.core.BlockPos;
@@ -20,7 +19,7 @@ import net.minecraft.world.level.block.entity.ChestLidController;
 import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.entity.LidBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import java.util.UUID;
 
@@ -32,17 +31,17 @@ public class AnchoredEnderChestBlockEntity extends BlockEntity implements LidBlo
     private final ChestLidController lid = new ChestLidController();
     private final ContainerOpenersCounter openers = new ContainerOpenersCounter() {
         @Override
-        protected void onOpen(Level level, BlockPos pos, BlockState state) {
+        public void onOpen(Level level, BlockPos pos, BlockState state) {
             sound(level, pos, true);
         }
 
         @Override
-        protected void onClose(Level level, BlockPos pos, BlockState state) {
+        public void onClose(Level level, BlockPos pos, BlockState state) {
             sound(level, pos, false);
         }
 
         @Override
-        protected void openerCountChanged(Level level, BlockPos pos, BlockState state, int before, int now) {
+        public void openerCountChanged(Level level, BlockPos pos, BlockState state, int before, int now) {
             level.blockEvent(pos, state.getBlock(), 1, now);
         }
 
@@ -88,14 +87,14 @@ public class AnchoredEnderChestBlockEntity extends BlockEntity implements LidBlo
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         owner = tag.hasUUID("owner") ? tag.getUUID("owner") : null;
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    public void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         if (owner != null) tag.putUUID("owner", owner);
     }
 

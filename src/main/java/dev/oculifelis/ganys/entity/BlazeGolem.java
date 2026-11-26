@@ -26,7 +26,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 /**
  * Gany's Nether blaze golem: a snow golem made of blaze blocks. It wanders, guards against monsters and hurts in water and
@@ -41,6 +41,12 @@ public class BlazeGolem extends AbstractGolem implements RangedAttackMob {
 
     public BlazeGolem(EntityType<? extends BlazeGolem> type, Level level) {
         super(type, level);
+    }
+
+    /** Eyes at 3.1 of its 3.9 height, as the newer entity type sets it. */
+    @Override
+    protected float getStandingEyeHeight(net.minecraft.world.entity.Pose pose, net.minecraft.world.entity.EntityDimensions size) {
+        return 3.1F;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -74,9 +80,9 @@ public class BlazeGolem extends AbstractGolem implements RangedAttackMob {
 
     @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason,
-            @Nullable SpawnGroupData data) {
+            @Nullable SpawnGroupData data, @Nullable net.minecraft.nbt.CompoundTag tag) {
         applyStats();
-        return super.finalizeSpawn(level, difficulty, reason, data);
+        return super.finalizeSpawn(level, difficulty, reason, data, tag);
     }
 
     @Override

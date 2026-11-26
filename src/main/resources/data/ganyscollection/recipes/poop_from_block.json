@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ganyscollection:block_of_poop"
+    }
+  ],
+  "result": {
+    "item": "ganyscollection:poop",
+    "count": 9
+  }
+}

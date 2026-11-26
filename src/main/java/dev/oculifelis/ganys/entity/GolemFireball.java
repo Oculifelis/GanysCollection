@@ -9,7 +9,7 @@ import net.minecraft.world.phys.Vec3;
 /** A blaze golem's small fireball: it burns what it hits but never sets blocks alight. */
 public class GolemFireball extends SmallFireball {
     public GolemFireball(Level level, LivingEntity owner, Vec3 movement) {
-        super(level, owner, movement);
+        super(level, owner, movement.x, movement.y, movement.z);
     }
 
     @Override

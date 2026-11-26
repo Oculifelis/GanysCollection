@@ -1,6 +1,6 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
+import net.minecraft.world.InteractionHand;
 import dev.oculifelis.ganys.GanysSurface;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -19,24 +19,17 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 /**
  * An ender chest bound to its placer; it opens their ender inventory only while they are online. One with no owner
  * (placed by a command or found in a structure) belongs to the first player who opens it.
  */
 public class AnchoredEnderChestBlock extends EnderChestBlock {
-    public static final MapCodec<AnchoredEnderChestBlock> CODEC = simpleCodec(AnchoredEnderChestBlock::new);
     private static final Component TITLE = Component.translatable("container.ganyscollection.anchored_ender_chest");
 
     public AnchoredEnderChestBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    public MapCodec<EnderChestBlock> codec() {
-        return (MapCodec) CODEC;
     }
 
     @Override
@@ -56,8 +49,7 @@ public class AnchoredEnderChestBlock extends EnderChestBlock {
             chest.setOwner(player.getUUID());
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         BlockPos above = pos.above();
         if (level.getBlockState(above).isRedstoneConductor(level, above)) return InteractionResult.SUCCESS;
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof AnchoredEnderChestBlockEntity chest) {
@@ -68,7 +60,13 @@ public class AnchoredEnderChestBlock extends EnderChestBlock {
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (level.getBlockEntity(pos) instanceof AnchoredEnderChestBlockEntity chest) chest.recheckOpen();
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        return useWithoutItem(state, level, pos, player, hit);
     }
 }

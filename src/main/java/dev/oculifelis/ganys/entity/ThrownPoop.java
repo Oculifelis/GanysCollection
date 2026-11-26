@@ -1,7 +1,6 @@
 package dev.oculifelis.ganys.entity;
 
 import dev.oculifelis.ganys.GanysSurface;
-import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,7 +16,7 @@ import net.minecraft.world.phys.HitResult;
 
 /** Thrown poop or bat poop: harmless, it splats into item bits and a green puff where it lands. */
 public class ThrownPoop extends ThrowableItemProjectile {
-    private static final ParticleOptions PUFF = ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, 45 / 255F, 104 / 255F, 20 / 255F);
+    private static final ParticleOptions PUFF = ParticleTypes.ENTITY_EFFECT;
 
     public ThrownPoop(EntityType<? extends ThrownPoop> type, Level level) {
         super(type, level);
@@ -46,7 +45,7 @@ public class ThrownPoop extends ThrowableItemProjectile {
         for (int i = 0; i < 8; i++) {
             level().addParticle(bits, getX(), getY(), getZ(), (random.nextFloat() - 0.5) * 0.4, (random.nextFloat() - 0.5) * 0.4,
                     (random.nextFloat() - 0.5) * 0.4);
-            level().addParticle(PUFF, getX(), getY(), getZ(), 0.0, 0.0, 0.0);
+            level().addParticle(PUFF, getX(), getY(), getZ(), 45 / 255.0, 104 / 255.0, 20 / 255.0);
         }
     }
 

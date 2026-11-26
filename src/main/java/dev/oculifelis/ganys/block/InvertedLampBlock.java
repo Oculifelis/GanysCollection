@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -14,7 +13,6 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 /** A redstone lamp that is lit with no signal and goes dark while powered. Turning back on waits 4 ticks, like the lamp. */
 public class InvertedLampBlock extends Block {
-    public static final MapCodec<InvertedLampBlock> CODEC = simpleCodec(InvertedLampBlock::new);
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
     public InvertedLampBlock(Properties properties) {
@@ -22,10 +20,6 @@ public class InvertedLampBlock extends Block {
         registerDefaultState(defaultBlockState().setValue(LIT, true));
     }
 
-    @Override
-    protected MapCodec<? extends InvertedLampBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
@@ -33,7 +27,7 @@ public class InvertedLampBlock extends Block {
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos orientation, boolean moved) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos orientation, boolean moved) {
         if (level.isClientSide()) {
             return;
         }
@@ -47,14 +41,14 @@ public class InvertedLampBlock extends Block {
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!state.getValue(LIT) && !level.hasNeighborSignal(pos)) {
             level.setBlock(pos, state.setValue(LIT, true), Block.UPDATE_CLIENTS);
         }
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(LIT);
     }
 }

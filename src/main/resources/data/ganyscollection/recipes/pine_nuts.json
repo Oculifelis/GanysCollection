@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ganyscollection:pine_cone"
+    }
+  ],
+  "result": {
+    "item": "ganyscollection:pine_nuts",
+    "count": 1
+  }
+}

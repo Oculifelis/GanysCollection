@@ -4,7 +4,7 @@ tasks.withType(Jar).configureEach { exclude '**/InteractionPackCheck*' }
 ['defaults', 'override'].each { mode ->
     def runName = 'rule' + mode.capitalize()
     def testDir = layout.buildDirectory.dir('interaction-tests/' + mode).get().asFile
-    neoForge.runs.create(runName) {
+    legacyForge.runs.create(runName) {
         server()
         gameDirectory = testDir
         programArgument '--nogui'

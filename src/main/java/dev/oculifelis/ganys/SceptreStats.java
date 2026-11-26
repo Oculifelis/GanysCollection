@@ -6,7 +6,7 @@ import java.util.Optional;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
+import dev.oculifelis.ganys.data.DataMapType;
 
 /**
  * Sceptre numbers, item data map {@code ganyscollection:sceptre}. {@code ammo} is an item tag a use takes one of: with
@@ -28,7 +28,7 @@ public record SceptreStats(Optional<TagKey<Item>> ammo, boolean ammoSavesDurabil
 
     @SuppressWarnings("deprecation")
     public static SceptreStats of(Item item) {
-        SceptreStats s = item.builtInRegistryHolder().getData(DATA_MAP);
+        SceptreStats s = DATA_MAP.get(item);
         return s == null ? DEFAULT : s;
     }
 }

@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import net.minecraft.world.ItemInteractionResult;
 import dev.oculifelis.ganys.CakeFood;
 import net.minecraft.core.BlockPos;
 import net.minecraft.stats.Stats;
@@ -26,13 +25,11 @@ public class ChocolateCakeBlock extends CakeBlock {
         super(properties);
     }
 
-    @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) {
             return player.canEat(false) ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }
@@ -40,7 +37,7 @@ public class ChocolateCakeBlock extends CakeBlock {
     }
 
     @Override
-    protected void attack(BlockState state, Level level, BlockPos pos, Player player) {
+    public void attack(BlockState state, Level level, BlockPos pos, Player player) {
         if (!level.isClientSide()) eatSlice(level, pos, state, player);
     }
 
@@ -59,5 +56,13 @@ public class ChocolateCakeBlock extends CakeBlock {
             level.gameEvent(player, GameEvent.BLOCK_DESTROY, pos);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        ItemInteractionResult r = useItemOn(player.getItemInHand(hand), state, level, pos, player, hand, hit);
+        if (r != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return r.result();
+        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        return useWithoutItem(state, level, pos, player, hit);
     }
 }

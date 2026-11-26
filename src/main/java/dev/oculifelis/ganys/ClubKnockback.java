@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
+import dev.oculifelis.ganys.data.DataMapType;
 
 /**
  * Club knockback, item data map {@code ganyscollection:club_knockback}: on a hit the target's motion is multiplied by
@@ -21,7 +21,7 @@ public record ClubKnockback(float keep, float horizontal, float vertical) {
             GanysCollection.id("club_knockback"), Registries.ITEM, CODEC).synced(CODEC, true).build();
 
     public static ClubKnockback of(Item item) {
-        ClubKnockback k = item.builtInRegistryHolder().getData(DATA_MAP);
+        ClubKnockback k = DATA_MAP.get(item);
         return k == null ? DEFAULT : k;
     }
 }

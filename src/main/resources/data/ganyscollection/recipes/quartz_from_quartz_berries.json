@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "yyy",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:quartz_berry"
+    },
+    "y": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "item": "minecraft:quartz",
+    "count": 6
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x",
+    "x",
+    "x"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:raw_blaze_ingot",
+    "count": 1
+  }
+}

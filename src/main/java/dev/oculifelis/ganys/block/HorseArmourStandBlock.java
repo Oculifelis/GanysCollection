@@ -1,7 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import net.minecraft.world.ItemInteractionResult;
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysSurface;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,14 +26,13 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 /**
  * A wooden horse on a stone plinth that shows one horse armour. It takes four spaces: one wide, two long and two high.
  * Part 0 is the front bottom and holds the block entity; bit 1 marks the back half, bit 2 the top half.
  */
 public class HorseArmourStandBlock extends HorizontalDirectionalBlock implements EntityBlock {
-    public static final MapCodec<HorseArmourStandBlock> CODEC = simpleCodec(HorseArmourStandBlock::new);
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, 3);
     private static final VoxelShape BOTTOM = Block.box(0, 0, 0, 16, 16, 16);
     private static final VoxelShape TOP = Block.box(3, 0, 3, 13, 12, 13);
@@ -45,13 +42,9 @@ public class HorseArmourStandBlock extends HorizontalDirectionalBlock implements
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PART, 0));
     }
 
-    @Override
-    protected MapCodec<HorseArmourStandBlock> codec() {
-        return CODEC;
-    }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, PART);
     }
 
@@ -97,7 +90,7 @@ public class HorseArmourStandBlock extends HorizontalDirectionalBlock implements
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction dir, BlockState neighbourState, LevelAccessor level, BlockPos pos,
+    public BlockState updateShape(BlockState state, Direction dir, BlockState neighbourState, LevelAccessor level, BlockPos pos,
                                      BlockPos neighbourPos) {
         int part = state.getValue(PART);
         Direction facing = state.getValue(FACING);
@@ -110,7 +103,7 @@ public class HorseArmourStandBlock extends HorizontalDirectionalBlock implements
     }
 
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (!level.isClientSide() && player.isCreative() && state.getValue(PART) != 0) {
             BlockPos main = mainPos(pos, state);
             BlockState mainState = level.getBlockState(main);
@@ -119,20 +112,18 @@ public class HorseArmourStandBlock extends HorizontalDirectionalBlock implements
                 level.levelEvent(player, 2001, main, Block.getId(mainState));
             }
         }
-        return super.playerWillDestroy(level, pos, state, player);
+        super.playerWillDestroy(level, pos, state, player);
     }
 
-    @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+        protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(mainPos(pos, state)) instanceof HorseArmourStandBlockEntity stand) || !stand.getArmour().isEmpty()
                 || !stack.is(GanysSurface.HORSE_ARMOUR_STAND_ARMOUR)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (!level.isClientSide()) stand.setArmour(player.hasInfiniteMaterials() ? stack.copyWithCount(1) : stack.split(1));
+        if (!level.isClientSide()) stand.setArmour(player.getAbilities().instabuild ? stack.copyWithCount(1) : stack.split(1));
         return ItemInteractionResult.SUCCESS;
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(mainPos(pos, state)) instanceof HorseArmourStandBlockEntity stand) || stand.getArmour().isEmpty())
             return InteractionResult.PASS;
         if (!level.isClientSide()) {
@@ -144,12 +135,12 @@ public class HorseArmourStandBlock extends HorizontalDirectionalBlock implements
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return top(state.getValue(PART)) ? TOP : BOTTOM;
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.INVISIBLE;
     }
 
@@ -159,9 +150,17 @@ public class HorseArmourStandBlock extends HorizontalDirectionalBlock implements
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof HorseArmourStandBlockEntity stand)
             stand.dropArmour(pos);
         super.onRemove(state, level, pos, newState, moved);
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        ItemInteractionResult r = useItemOn(player.getItemInHand(hand), state, level, pos, player, hand, hit);
+        if (r != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return r.result();
+        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        return useWithoutItem(state, level, pos, player, hit);
     }
 }

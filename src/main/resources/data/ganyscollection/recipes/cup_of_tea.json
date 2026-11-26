@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " x ",
+    "yaz",
+    " b "
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:milk_bucket"
+    },
+    "y": {
+      "item": "minecraft:potion"
+    },
+    "z": {
+      "item": "minecraft:sugar"
+    },
+    "a": {
+      "item": "ganyscollection:tea_bag"
+    },
+    "b": {
+      "item": "ganyscollection:mug"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:cup_of_tea",
+    "count": 1
+  }
+}

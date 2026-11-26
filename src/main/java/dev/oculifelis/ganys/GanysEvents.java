@@ -1,15 +1,27 @@
 package dev.oculifelis.ganys;
 
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import dev.oculifelis.ganys.block.AnchoredEnderChestBlockEntity;
+import dev.oculifelis.ganys.block.SoulChestBlockEntity;
+import dev.oculifelis.ganys.block.VoidCrateBlockEntity;
+import dev.oculifelis.ganys.data.DataMaps;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.world.Container;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.capabilities.ICapabilityProvider;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.items.wrapper.InvWrapper;
 import dev.oculifelis.ganys.item.EnderScytheItem;
 import dev.oculifelis.ganys.block.WeepingPodBlock;
 import java.util.Collection;
 import java.util.Iterator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionResult;
@@ -18,52 +30,34 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.EntityStruckByLightningEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.BonemealEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.BlockDropsEvent;
-import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import org.jetbrains.annotations.Nullable;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.EntityStruckByLightningEvent;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.player.BonemealEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.ItemHandlerHelper;
+import javax.annotation.Nullable;
 
 /** Gany's End game events: inventory tagging, head drops, scythe charging, the endium chestplate and ender flower bone meal. */
 public final class GanysEvents {
     public static void register(IEventBus modBus) {
-        modBus.addListener((RegisterDataMapTypesEvent e) -> {
-            e.register(InteractionData.CROP_SEEDS);
-            e.register(InteractionData.FREEZING);
-            e.register(InteractionData.DETECTOR_FLUIDS);
-            e.register(MobHead.DATA_MAP);
-            e.register(CakeFood.DATA_MAP);
-            e.register(SoulTnt.DATA_MAP);
-            e.register(ClubKnockback.DATA_MAP);
-            e.register(BlazeGolemStats.DATA_MAP);
-            e.register(SceptreStats.DATA_MAP);
-        });
-        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) ->
+        DataMaps.register(InteractionData.CROP_SEEDS, InteractionData.FREEZING, InteractionData.DETECTOR_FLUIDS, MobHead.DATA_MAP,
+                CakeFood.DATA_MAP, SoulTnt.DATA_MAP, ClubKnockback.DATA_MAP, BlazeGolemStats.DATA_MAP, SceptreStats.DATA_MAP);
+        DataMaps.init();
+        modBus.addListener((net.minecraftforge.event.entity.EntityAttributeCreationEvent e) ->
                 e.put(GanysSurface.BLAZE_GOLEM.get(), dev.oculifelis.ganys.entity.BlazeGolem.createAttributes().build()));
-        modBus.addListener((RegisterCapabilitiesEvent e) -> {
-            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysSurface.SOUL_CHEST_ENTITY.get(), (be, side) -> new InvWrapper(be));
-            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysSurface.VOID_CRATE_ENTITY.get(), (be, side) -> new InvWrapper(be));
-            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysSurface.ANCHORED_ENDER_CHEST_ENTITY.get(),
-                    (be, side) -> be.ender() != null ? new InvWrapper(be) : null);
-        });
-        IEventBus bus = NeoForge.EVENT_BUS;
+        IEventBus bus = MinecraftForge.EVENT_BUS;
+        bus.addGenericListener(BlockEntity.class, GanysEvents::attachCapabilities);
         bus.addListener(GanysEvents::tag);
         bus.addListener(GanysEvents::plantPod);
         bus.addListener(EventPriority.LOWEST, GanysEvents::livingDrops);
-        bus.addListener(EventPriority.LOWEST, GanysEvents::blockDrops);
         bus.addListener(GanysEvents::lightning);
         bus.addListener(GanysEvents::bonemeal);
         bus.addListener(GanysEvents::fireproofChest);
@@ -76,7 +70,7 @@ public final class GanysEvents {
         Level level = event.getLevel();
         BlockPos pos = event.getPos().relative(event.getFace());
         if (!WeepingPodBlock.plant(level, pos, event.getFace().getOpposite())) return;
-        if (!level.isClientSide()) stack.consume(1, event.getEntity());
+        if (!level.isClientSide() && !event.getEntity().getAbilities().instabuild) stack.shrink(1);
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
     }
@@ -94,8 +88,8 @@ public final class GanysEvents {
             event.setCancellationResult(InteractionResult.SUCCESS);
             return;
         }
-        if (level.getCapability(Capabilities.ItemHandler.BLOCK, event.getPos(), null) == null) return;
-        stack.set(GanysComponents.TAGGED_INVENTORY.get(), GlobalPos.of(level.dimension(), event.getPos().immutable()));
+        if (itemHandler(level, event.getPos(), null) == null) return;
+        GanysComponents.setTaggedInventory(stack, GlobalPos.of(level.dimension(), event.getPos().immutable()));
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
     }
@@ -103,9 +97,29 @@ public final class GanysEvents {
     /** The handler a tagged item points at, when it is loaded and in this dimension. */
     public static @Nullable IItemHandler taggedHandler(ItemStack stack, ServerLevel level) {
         if (!stack.is(GanysTags.INVENTORY_TAGGERS)) return null;
-        GlobalPos tag = stack.get(GanysComponents.TAGGED_INVENTORY.get());
+        GlobalPos tag = GanysComponents.taggedInventory(stack);
         if (tag == null || tag.dimension() != level.dimension() || !level.isLoaded(tag.pos())) return null;
-        return level.getCapability(Capabilities.ItemHandler.BLOCK, tag.pos(), null);
+        return itemHandler(level, tag.pos(), null);
+    }
+
+    /** The item handler a block entity offers on a side, or null. */
+    public static @Nullable IItemHandler itemHandler(Level level, BlockPos pos, @Nullable Direction side) {
+        BlockEntity be = level.getBlockEntity(pos);
+        return be == null ? null : be.getCapability(ForgeCapabilities.ITEM_HANDLER, side).resolve().orElse(null);
+    }
+
+    /** Soul chests and void crates always offer their slots; an anchored ender chest only while its owner is online. */
+    private static void attachCapabilities(AttachCapabilitiesEvent<BlockEntity> event) {
+        BlockEntity be = event.getObject();
+        if (!(be instanceof SoulChestBlockEntity || be instanceof VoidCrateBlockEntity || be instanceof AnchoredEnderChestBlockEntity)) return;
+        event.addCapability(GanysCollection.id("items"), new ICapabilityProvider() {
+            @Override
+            public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
+                if (cap != ForgeCapabilities.ITEM_HANDLER) return LazyOptional.empty();
+                if (be instanceof AnchoredEnderChestBlockEntity chest && chest.ender() == null) return LazyOptional.empty();
+                return LazyOptional.of(() -> new InvWrapper((Container) be)).cast();
+            }
+        });
     }
 
     /** Moves each drop into the handler; drops that fit whole are removed, the rest keep what is left over. */
@@ -128,8 +142,7 @@ public final class GanysEvents {
         ItemStack weapon = event.getSource().getEntity() instanceof Player p ? p.getMainHandItem() : ItemStack.EMPTY;
         MobHead head = MobHead.of(victim.getType());
         if (head != null) {
-            int looting = weapon.isEmpty() ? 0 : level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
-                    .get(Enchantments.LOOTING).map(h -> EnchantmentHelper.getItemEnchantmentLevel(h, weapon)).orElse(0);
+            int looting = weapon.isEmpty() ? 0 : EnchantmentHelper.getItemEnchantmentLevel(Enchantments.MOB_LOOTING, weapon);
             if (head.random() && victim.getRandom().nextInt(head.rollBound(looting)) == 0) {
                 addHead(event, victim, head);
             }
@@ -147,15 +160,10 @@ public final class GanysEvents {
 
     private static void addHead(LivingDropsEvent event, LivingEntity victim, MobHead head) {
         ItemStack stack = new ItemStack(head.item());
-        if (victim instanceof Player killed) stack.set(DataComponents.PROFILE, new ResolvableProfile(killed.getGameProfile()));
+        if (victim instanceof Player killed) stack.getOrCreateTag().put("SkullOwner", NbtUtils.writeGameProfile(new CompoundTag(), killed.getGameProfile()));
         ItemEntity entity = new ItemEntity(victim.level(), victim.getX(), victim.getY(), victim.getZ(), stack);
         entity.setDefaultPickUpDelay();
         event.getDrops().add(entity);
-    }
-
-    private static void blockDrops(BlockDropsEvent event) {
-        IItemHandler handler = taggedHandler(event.getTool(), event.getLevel());
-        if (handler != null) insert(handler, event.getDrops());
     }
 
     /** Each strike has a 50 % chance to add a charge to every ender scythe the player carries. */
@@ -172,16 +180,16 @@ public final class GanysEvents {
     private static void bonemeal(BonemealEvent event) {
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
-        if (level.dimension() != Level.END || !event.getState().is(GanysTags.ENDER_FLOWER_SOIL) || !level.getBlockState(pos.above()).isAir()) return;
+        if (level.dimension() != Level.END || !event.getBlock().is(GanysTags.ENDER_FLOWER_SOIL) || !level.getBlockState(pos.above()).isAir()) return;
         if (!level.isClientSide()) {
             level.setBlockAndUpdate(pos.above(), GanysBlocks.ENDER_FLOWER.get().defaultBlockState());
-            event.getStack().shrink(1);
         }
-        event.setSuccessful(true);
+        // Forge takes the bone meal itself on ALLOW
+        event.setResult(Event.Result.ALLOW);
     }
 
     /** The endium chestplate keeps out fire and lava damage. */
-    private static void fireproofChest(LivingIncomingDamageEvent event) {
+    private static void fireproofChest(LivingAttackEvent event) {
         if (event.getSource().is(DamageTypeTags.IS_FIRE)
                 && event.getEntity().getItemBySlot(EquipmentSlot.CHEST).is(GanysTags.FIREPROOF_CHEST_ARMOR)) {
             event.setCanceled(true);

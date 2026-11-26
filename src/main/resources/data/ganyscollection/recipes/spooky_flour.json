@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ganyscollection:spectre_wheat"
+    }
+  ],
+  "result": {
+    "item": "ganyscollection:spooky_flour",
+    "count": 1
+  }
+}

@@ -13,7 +13,7 @@ public class SoulChestBlockEntity extends ChestBlockEntity {
     }
 
     @Override
-    protected Component getDefaultName() {
+    public Component getDefaultName() {
         return Component.translatable("container.ganyscollection.soul_chest");
     }
 }

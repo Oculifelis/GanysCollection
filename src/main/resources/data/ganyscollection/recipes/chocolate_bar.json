@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:cocoa_beans"
+    },
+    "y": {
+      "item": "minecraft:milk_bucket"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:chocolate_bar",
+    "count": 4
+  }
+}

@@ -1,7 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import net.minecraft.world.ItemInteractionResult;
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysSurface;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,24 +21,19 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import net.minecraftforge.items.ItemHandlerHelper;
+import net.minecraftforge.items.wrapper.InvWrapper;
 
 /**
  * A single chest of soul sand. Items that touch it are pulled inside, anything else on it is slowed, and
  * right-clicking it with an item puts that stack in; it opens when nothing fits or the hand is empty.
  */
 public class SoulChestBlock extends ChestBlock {
-    public static final MapCodec<SoulChestBlock> CODEC = simpleCodec(SoulChestBlock::new);
 
     public SoulChestBlock(Properties properties) {
         super(properties, () -> GanysSurface.SOUL_CHEST_ENTITY.get());
     }
 
-    @Override
-    public MapCodec<SoulChestBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
@@ -49,7 +42,7 @@ public class SoulChestBlock extends ChestBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState, LevelAccessor level, BlockPos pos,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState, LevelAccessor level, BlockPos pos,
                                      BlockPos neighbourPos) {
         return super.updateShape(state, direction, neighbourState, level, pos, neighbourPos).setValue(TYPE, ChestType.SINGLE);
     }
@@ -59,8 +52,7 @@ public class SoulChestBlock extends ChestBlock {
         return new SoulChestBlockEntity(pos, state);
     }
 
-    @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
         if (level.getBlockEntity(pos) instanceof SoulChestBlockEntity chest) {
@@ -74,7 +66,7 @@ public class SoulChestBlock extends ChestBlock {
     }
 
     @Override
-    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (entity instanceof ItemEntity item) {
             if (level.isClientSide() || !item.isAlive() || item.getItem().isEmpty()) return;
             if (level.getBlockEntity(pos) instanceof SoulChestBlockEntity chest) {
@@ -85,5 +77,13 @@ public class SoulChestBlock extends ChestBlock {
         } else {
             entity.setDeltaMovement(entity.getDeltaMovement().multiply(0.4, 1.0, 0.4));
         }
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        ItemInteractionResult r = useItemOn(player.getItemInHand(hand), state, level, pos, player, hand, hit);
+        if (r != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return r.result();
+        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        return super.use(state, level, pos, player, hand, hit);
     }
 }

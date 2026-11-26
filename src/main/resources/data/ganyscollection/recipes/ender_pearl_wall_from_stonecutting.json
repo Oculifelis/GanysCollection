@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "ganyscollection:ender_pearl_block"
+  },
+  "result": "ganyscollection:ender_pearl_wall",
+  "count": 1
+}

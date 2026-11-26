@@ -21,8 +21,8 @@ import net.minecraft.world.level.material.FluidState;
  * obsidian, flowing lava to cobblestone), one durability per block. It slowly mends in cold biomes and wears in hot ones.
  */
 public class IcyPickaxeItem extends PickaxeItem {
-    public IcyPickaxeItem(Tier tier, Properties properties) {
-        super(tier, properties);
+    public IcyPickaxeItem(Tier tier, int damage, float speed, Properties properties) {
+        super(tier, damage, speed, properties);
     }
 
     @Override
@@ -38,7 +38,7 @@ public class IcyPickaxeItem extends PickaxeItem {
                 continue;
             }
             FluidState fluid = level.getFluidState(p);
-            Block result = fluid.getType().builtInRegistryHolder().getData(InteractionData.FREEZING);
+            Block result = InteractionData.FREEZING.get(fluid.getType());
             if (result != null) {
                 BlockState into = result.defaultBlockState();
                 BlockPos at = p.immutable();
@@ -51,7 +51,7 @@ public class IcyPickaxeItem extends PickaxeItem {
             return InteractionResult.PASS;
         }
         if (ctx.getPlayer() != null) {
-            ctx.getItemInHand().hurtAndBreak(frozen, ctx.getPlayer(), LivingEntity.getSlotForHand(ctx.getHand()));
+            ctx.getItemInHand().hurtAndBreak(frozen, ctx.getPlayer(), e -> e.broadcastBreakEvent(ctx.getHand()));
         }
         return InteractionResult.CONSUME;
     }

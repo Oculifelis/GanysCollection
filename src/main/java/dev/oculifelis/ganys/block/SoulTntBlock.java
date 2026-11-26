@@ -13,7 +13,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.TntBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 /** TNT that primes into {@link SoulPrimedTnt}; every vanilla way of lighting TNT goes through {@link #onCaughtFire}. */
 public class SoulTntBlock extends TntBlock {
