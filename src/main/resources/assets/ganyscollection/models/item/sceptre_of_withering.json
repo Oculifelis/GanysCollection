@@ -13,5 +13,8 @@
     "fixed": {
       "parent": "ganyscollection:item/sceptre_of_withering_icon"
     }
+  },
+  "textures": {
+    "particle": "ganyscollection:item/sceptre_of_withering"
   }
 }

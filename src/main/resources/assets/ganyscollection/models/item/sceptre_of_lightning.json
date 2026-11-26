@@ -13,5 +13,8 @@
     "fixed": {
       "parent": "ganyscollection:item/sceptre_of_lightning_icon"
     }
+  },
+  "textures": {
+    "particle": "ganyscollection:item/sceptre_of_lightning"
   }
 }
