@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "ganyscollection:coloured_quartz_pillars"
+    }
+  ],
+  "result": {
+    "item": "minecraft:quartz_pillar",
+    "count": 1
+  }
+}

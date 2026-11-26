@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "tag": "ganyscollection:glow_boxes"
+    },
+    "y": {
+      "tag": "forge:dyes/blue"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:blue_glow_box",
+    "count": 8
+  }
+}

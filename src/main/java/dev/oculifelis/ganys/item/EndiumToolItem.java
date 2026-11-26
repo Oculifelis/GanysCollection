@@ -19,12 +19,12 @@ public final class EndiumToolItem {
     }
 
     public static boolean tagged(ItemStack stack) {
-        return stack.has(GanysComponents.TAGGED_INVENTORY.get());
+        return GanysComponents.hasTaggedInventory(stack);
     }
 
     /** The original's "dim : x, y, z" line, or "not tagged". */
     public static void taggedTooltip(ItemStack stack, List<Component> tooltip) {
-        GlobalPos tag = stack.get(GanysComponents.TAGGED_INVENTORY.get());
+        GlobalPos tag = GanysComponents.taggedInventory(stack);
         if (tag == null) {
             tooltip.add(Component.translatable("tooltip.ganyscollection.not_tagged").withStyle(ChatFormatting.GRAY));
         } else {
@@ -34,8 +34,8 @@ public final class EndiumToolItem {
     }
 
     public static class Pickaxe extends PickaxeItem {
-        public Pickaxe(Tier tier, Properties properties) {
-            super(tier, properties);
+        public Pickaxe(Tier tier, int damage, float speed, Properties properties) {
+            super(tier, damage, speed, properties);
         }
 
         @Override
@@ -44,7 +44,7 @@ public final class EndiumToolItem {
         }
 
         @Override
-        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        public void appendHoverText(ItemStack stack, @javax.annotation.Nullable net.minecraft.world.level.Level level, List<Component> tooltip, TooltipFlag flag) {
             taggedTooltip(stack, tooltip);
         }
 
@@ -60,8 +60,8 @@ public final class EndiumToolItem {
     }
 
     public static class Axe extends AxeItem {
-        public Axe(Tier tier, Properties properties) {
-            super(tier, properties);
+        public Axe(Tier tier, float damage, float speed, Properties properties) {
+            super(tier, damage, speed, properties);
         }
 
         @Override
@@ -70,7 +70,7 @@ public final class EndiumToolItem {
         }
 
         @Override
-        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        public void appendHoverText(ItemStack stack, @javax.annotation.Nullable net.minecraft.world.level.Level level, List<Component> tooltip, TooltipFlag flag) {
             taggedTooltip(stack, tooltip);
         }
 
@@ -86,8 +86,8 @@ public final class EndiumToolItem {
     }
 
     public static class Shovel extends ShovelItem {
-        public Shovel(Tier tier, Properties properties) {
-            super(tier, properties);
+        public Shovel(Tier tier, float damage, float speed, Properties properties) {
+            super(tier, damage, speed, properties);
         }
 
         @Override
@@ -96,7 +96,7 @@ public final class EndiumToolItem {
         }
 
         @Override
-        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        public void appendHoverText(ItemStack stack, @javax.annotation.Nullable net.minecraft.world.level.Level level, List<Component> tooltip, TooltipFlag flag) {
             taggedTooltip(stack, tooltip);
         }
 
@@ -112,8 +112,8 @@ public final class EndiumToolItem {
     }
 
     public static class Sword extends SwordItem {
-        public Sword(Tier tier, Properties properties) {
-            super(tier, properties);
+        public Sword(Tier tier, int damage, float speed, Properties properties) {
+            super(tier, damage, speed, properties);
         }
 
         @Override
@@ -122,7 +122,7 @@ public final class EndiumToolItem {
         }
 
         @Override
-        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        public void appendHoverText(ItemStack stack, @javax.annotation.Nullable net.minecraft.world.level.Level level, List<Component> tooltip, TooltipFlag flag) {
             taggedTooltip(stack, tooltip);
         }
 

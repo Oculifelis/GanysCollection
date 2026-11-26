@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "yyy",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:spooky_flour"
+    },
+    "y": {
+      "item": "minecraft:sand"
+    }
+  },
+  "result": {
+    "item": "minecraft:soul_sand",
+    "count": 6
+  }
+}

@@ -15,37 +15,37 @@ import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.GlassBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import dev.oculifelis.ganys.reg.DeferredBlock;
+import dev.oculifelis.ganys.reg.DeferredRegister;
 
 public final class GanysBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(GanysCollection.MOD_ID);
 
     public static final DeferredBlock<TilledNetherrackBlock> TILLED_NETHERRACK = BLOCKS.registerBlock("tilled_netherrack",
-            TilledNetherrackBlock::new, Properties.ofFullCopy(Blocks.NETHERRACK).strength(0.5F).sound(SoundType.GRAVEL).randomTicks());
+            TilledNetherrackBlock::new, Properties.copy(Blocks.NETHERRACK).strength(0.5F).sound(SoundType.GRAVEL).randomTicks());
 
     public static final DeferredBlock<NetherCropBlock> SPECTRE_WHEAT = BLOCKS.registerBlock("spectre_wheat",
-            NetherCropBlock::new, Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.COLOR_LIGHT_BLUE));
+            NetherCropBlock::new, Properties.copy(Blocks.WHEAT).mapColor(MapColor.COLOR_LIGHT_BLUE));
     public static final DeferredBlock<BerryBushBlock> QUARTZ_BERRY_BUSH = BLOCKS.registerBlock("quartz_berry_bush",
-            BerryBushBlock::new, Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.QUARTZ));
+            BerryBushBlock::new, Properties.copy(Blocks.WHEAT).mapColor(MapColor.QUARTZ));
     public static final DeferredBlock<BerryBushBlock> HELL_BUSH = BLOCKS.registerBlock("hell_bush",
-            BerryBushBlock::new, Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.NETHER));
+            BerryBushBlock::new, Properties.copy(Blocks.WHEAT).mapColor(MapColor.NETHER));
     public static final DeferredBlock<WitherShrubBlock> WITHER_SHRUB = BLOCKS.registerBlock("wither_shrub",
-            WitherShrubBlock::new, Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.COLOR_BLACK));
+            WitherShrubBlock::new, Properties.copy(Blocks.WHEAT).mapColor(MapColor.COLOR_BLACK));
     public static final DeferredBlock<GlowingReedBlock> GLOWING_REED = BLOCKS.registerBlock("glowing_reed",
-            GlowingReedBlock::new, Properties.ofFullCopy(Blocks.SUGAR_CANE).mapColor(MapColor.COLOR_YELLOW).lightLevel(s -> 7));
+            GlowingReedBlock::new, Properties.copy(Blocks.SUGAR_CANE).mapColor(MapColor.COLOR_YELLOW).lightLevel(s -> 7));
 
-    public static final DeferredBlock<TransparentBlock> SOUL_GLASS = BLOCKS.registerBlock("soul_glass",
-            TransparentBlock::new, Properties.ofFullCopy(Blocks.GLASS).mapColor(MapColor.COLOR_BROWN).strength(0.3F).lightLevel(s -> 4));
+    public static final DeferredBlock<GlassBlock> SOUL_GLASS = BLOCKS.registerBlock("soul_glass",
+            GlassBlock::new, Properties.copy(Blocks.GLASS).mapColor(MapColor.COLOR_BROWN).strength(0.3F).lightLevel(s -> 4));
     public static final DeferredBlock<IronBarsBlock> SOUL_GLASS_PANE = BLOCKS.registerBlock("soul_glass_pane",
-            IronBarsBlock::new, Properties.ofFullCopy(Blocks.GLASS_PANE).mapColor(MapColor.COLOR_BROWN).strength(0.3F).lightLevel(s -> 4));
+            IronBarsBlock::new, Properties.copy(Blocks.GLASS_PANE).mapColor(MapColor.COLOR_BROWN).strength(0.3F).lightLevel(s -> 4));
     public static final DeferredBlock<StairBlock> SOUL_GLASS_STAIRS = BLOCKS.registerBlock("soul_glass_stairs",
-            p -> new StairBlock(SOUL_GLASS.get().defaultBlockState(), p), Properties.ofFullCopy(Blocks.GLASS).mapColor(MapColor.COLOR_BROWN).strength(0.3F).lightLevel(s -> 4));
+            p -> new StairBlock(SOUL_GLASS.get().defaultBlockState(), p), Properties.copy(Blocks.GLASS).mapColor(MapColor.COLOR_BROWN).strength(0.3F).lightLevel(s -> 4));
 
     /** Every coloured quartz block, chiseled block, pillar and stair, dye order. */
     public static final List<DeferredBlock<? extends Block>> QUARTZ = new ArrayList<>();
@@ -53,11 +53,11 @@ public final class GanysBlocks {
     static {
         for (DyeColor dye : DyeColor.values()) {
             String d = dye.getSerializedName();
-            DeferredBlock<Block> block = BLOCKS.registerBlock(d + "_quartz_block", Block::new, Properties.ofFullCopy(Blocks.QUARTZ_BLOCK).mapColor(dye));
+            DeferredBlock<Block> block = BLOCKS.registerBlock(d + "_quartz_block", Block::new, Properties.copy(Blocks.QUARTZ_BLOCK).mapColor(dye));
             QUARTZ.add(block);
-            QUARTZ.add(BLOCKS.registerBlock(d + "_chiseled_quartz_block", Block::new, Properties.ofFullCopy(Blocks.CHISELED_QUARTZ_BLOCK).mapColor(dye)));
-            QUARTZ.add(BLOCKS.registerBlock(d + "_quartz_pillar", RotatedPillarBlock::new, Properties.ofFullCopy(Blocks.QUARTZ_PILLAR).mapColor(dye)));
-            QUARTZ.add(BLOCKS.registerBlock(d + "_quartz_stairs", p -> new StairBlock(block.get().defaultBlockState(), p), Properties.ofFullCopy(Blocks.QUARTZ_STAIRS).mapColor(dye)));
+            QUARTZ.add(BLOCKS.registerBlock(d + "_chiseled_quartz_block", Block::new, Properties.copy(Blocks.CHISELED_QUARTZ_BLOCK).mapColor(dye)));
+            QUARTZ.add(BLOCKS.registerBlock(d + "_quartz_pillar", RotatedPillarBlock::new, Properties.copy(Blocks.QUARTZ_PILLAR).mapColor(dye)));
+            QUARTZ.add(BLOCKS.registerBlock(d + "_quartz_stairs", p -> new StairBlock(block.get().defaultBlockState(), p), Properties.copy(Blocks.QUARTZ_STAIRS).mapColor(dye)));
         }
     }
 
@@ -68,7 +68,7 @@ public final class GanysBlocks {
     public static final DeferredBlock<StairBlock> ENDER_PEARL_STAIRS = BLOCKS.registerBlock("ender_pearl_stairs",
             p -> new StairBlock(ENDER_PEARL_BLOCK.get().defaultBlockState(), p), pearl());
     public static final DeferredBlock<WallBlock> ENDER_PEARL_WALL = BLOCKS.registerBlock("ender_pearl_wall", WallBlock::new, pearl().forceSolidOn());
-    public static final DeferredBlock<EnderFlowerBlock> ENDER_FLOWER = BLOCKS.registerBlock("ender_flower", EnderFlowerBlock::new, Properties.ofFullCopy(Blocks.DANDELION).mapColor(MapColor.COLOR_PURPLE).lightLevel(s -> 4));
+    public static final DeferredBlock<EnderFlowerBlock> ENDER_FLOWER = BLOCKS.registerBlock("ender_flower", EnderFlowerBlock::new, Properties.copy(Blocks.DANDELION).mapColor(MapColor.COLOR_PURPLE).lightLevel(s -> 4));
     public static final DeferredBlock<dev.oculifelis.ganys.block.BlazeBlock> BLAZE_BLOCK = BLOCKS.registerBlock("blaze_block", dev.oculifelis.ganys.block.BlazeBlock::new, Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(5.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
 
     private static Properties pearl() {

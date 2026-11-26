@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ganyscollection:red_dye_block"
+    }
+  ],
+  "result": {
+    "item": "minecraft:red_dye",
+    "count": 9
+  }
+}

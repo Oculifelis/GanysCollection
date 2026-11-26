@@ -11,20 +11,16 @@ import net.minecraft.world.item.TooltipFlag;
 
 /** Ender scythe: lightning charges it, and each charged kill drops the victim's head. */
 public class EnderScytheItem extends SwordItem {
-    public EnderScytheItem(Tier tier, Properties properties) {
-        super(tier, properties);
+    public EnderScytheItem(Tier tier, int damage, float speed, Properties properties) {
+        super(tier, damage, speed, properties);
     }
 
     public static int charges(ItemStack stack) {
-        return stack.getOrDefault(GanysComponents.SCYTHE_CHARGES.get(), 0);
+        return GanysComponents.scytheCharges(stack);
     }
 
     public static void setCharges(ItemStack stack, int charges) {
-        if (charges <= 0) {
-            stack.remove(GanysComponents.SCYTHE_CHARGES.get());
-        } else {
-            stack.set(GanysComponents.SCYTHE_CHARGES.get(), charges);
-        }
+        GanysComponents.setScytheCharges(stack, charges);
     }
 
     @Override
@@ -33,7 +29,7 @@ public class EnderScytheItem extends SwordItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, @javax.annotation.Nullable net.minecraft.world.level.Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("tooltip.ganyscollection.charges", charges(stack)).withStyle(ChatFormatting.GRAY));
     }
 

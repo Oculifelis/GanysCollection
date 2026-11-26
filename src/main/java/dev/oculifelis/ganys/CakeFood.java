@@ -4,8 +4,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
-import org.jetbrains.annotations.Nullable;
+import dev.oculifelis.ganys.data.DataMapType;
+import javax.annotation.Nullable;
 
 /** What one slice of a cake block feeds, block data map {@code ganyscollection:cake_food}. */
 public record CakeFood(int nutrition, float saturation) {
@@ -16,6 +16,6 @@ public record CakeFood(int nutrition, float saturation) {
             GanysCollection.id("cake_food"), Registries.BLOCK, CODEC).synced(CODEC, true).build();
 
     public static @Nullable CakeFood of(Block block) {
-        return block.builtInRegistryHolder().getData(DATA_MAP);
+        return DATA_MAP.get(block);
     }
 }

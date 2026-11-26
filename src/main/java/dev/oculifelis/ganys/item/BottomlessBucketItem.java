@@ -2,7 +2,7 @@ package dev.oculifelis.ganys.item;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.core.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -21,10 +21,16 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 /** A bucket with no floor: it deletes the water or lava block it is used on and never fills. Dispensers use it too. */
 public class BottomlessBucketItem extends Item {
+    /** Always shimmers, as in the original. */
+    @Override
+    public boolean isFoil(net.minecraft.world.item.ItemStack stack) {
+        return true;
+    }
+
     public BottomlessBucketItem(Properties properties) {
         super(properties);
     }
@@ -55,8 +61,8 @@ public class BottomlessBucketItem extends Item {
     public static final DefaultDispenseItemBehavior DISPENSE = new DefaultDispenseItemBehavior() {
         @Override
         public ItemStack execute(BlockSource source, ItemStack dispensed) {
-            Direction facing = source.state().getValue(DispenserBlock.FACING);
-            drain(source.level(), source.pos().relative(facing), null);
+            Direction facing = source.getBlockState().getValue(DispenserBlock.FACING);
+            drain(source.getLevel(), source.getPos().relative(facing), null);
             return dispensed;
         }
     };

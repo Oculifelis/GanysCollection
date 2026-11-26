@@ -28,11 +28,12 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import dev.oculifelis.ganys.GanysEvents;
+import dev.oculifelis.ganys.item.PoopItem;
+import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraft.gametest.framework.GameTest;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import dev.oculifelis.ganys.GanysBlocks;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -58,11 +59,10 @@ import net.minecraft.world.entity.projectile.WitherSkull;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.minecraftforge.common.util.FakePlayerFactory;
 
 /** Smoke tests run by the GameTest server: each new block or entity places, spawns and keeps its data. */
 @GameTestHolder(GanysCollection.MOD_ID)
@@ -141,11 +141,11 @@ public final class GanysGameTests {
         ServerLevel level = helper.getLevel();
         Vec3 at = helper.absoluteVec(new Vec3(2.5, 2.0, 2.5));
         for (var item : List.of(GanysSurface.POOP.get(), GanysSurface.BAT_POOP.get())) {
-            if (!(item instanceof ProjectileItem thrower)) {
+            if (!(item instanceof PoopItem)) {
                 helper.fail(item + " is not throwable");
                 return;
             }
-            Projectile shot = thrower.asProjectile(level, at, new ItemStack(item), Direction.UP);
+            Projectile shot = PoopItem.projectile(level, at, new ItemStack(item));
             helper.assertTrue(shot instanceof ThrownPoop poop && poop.getItem().is(item), "projectile lost the thrown item");
             helper.assertTrue(level.addFreshEntity(shot), "projectile did not spawn");
         }
@@ -158,6 +158,13 @@ public final class GanysGameTests {
         LightningBall ball = helper.spawn(GanysSurface.LIGHTNING_BALL.get(), new Vec3(2.5, 3.0, 2.5));
         helper.assertTrue(ball.isAlive(), "lightning ball did not spawn");
         helper.succeed();
+    }
+
+    /** The middle of the small test space; item and entity checks look within a few blocks of it. */
+    private static final BlockPos CENTRE = new BlockPos(2, 1, 2);
+
+    private static <T extends net.minecraft.world.entity.Entity> List<T> near(GameTestHelper helper, EntityType<T> type) {
+        return helper.getEntities(type, CENTRE, 8.0);
     }
 
     /** A survival player standing in the test space, looking south, holding the sceptre. */
@@ -184,7 +191,7 @@ public final class GanysGameTests {
         sceptre.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         helper.assertTrue(charge.isEmpty(), "fire charge not spent");
         helper.assertTrue(sceptre.getDamageValue() == 0, "sceptre wore although a fire charge paid");
-        List<LargeFireball> shots = helper.getEntities(EntityType.FIREBALL);
+        List<LargeFireball> shots = near(helper, EntityType.FIREBALL);
         helper.assertTrue(shots.size() == 1, "no fireball");
         shots.forEach(Entity::discard);
         helper.succeed();
@@ -197,7 +204,7 @@ public final class GanysGameTests {
         ServerPlayer player = holding(helper, sceptre);
         sceptre.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         helper.assertTrue(sceptre.getDamageValue() == 1, "sceptre did not wear");
-        List<LightningBall> shots = helper.getEntities(GanysSurface.LIGHTNING_BALL.get());
+        List<LightningBall> shots = near(helper, GanysSurface.LIGHTNING_BALL.get());
         helper.assertTrue(shots.size() == 1, "no lightning ball");
         shots.forEach(Entity::discard);
         helper.succeed();
@@ -210,7 +217,7 @@ public final class GanysGameTests {
         ServerPlayer player = holding(helper, sceptre);
         sceptre.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         helper.assertTrue(sceptre.getDamageValue() == 1, "sceptre did not wear");
-        List<WitherSkull> shots = helper.getEntities(EntityType.WITHER_SKULL);
+        List<WitherSkull> shots = near(helper, EntityType.WITHER_SKULL);
         helper.assertTrue(shots.size() == 1 && shots.get(0).isDangerous(), "no blue wither skull");
         shots.forEach(Entity::discard);
         helper.succeed();
@@ -228,7 +235,7 @@ public final class GanysGameTests {
         helper.assertTrue(cow.isRemoved(), "cow still there");
         helper.assertTrue(egg.isEmpty(), "egg not spent");
         helper.assertTrue(sceptre.getDamageValue() == 1, "sceptre did not wear");
-        helper.assertItemEntityPresent(Items.COW_SPAWN_EGG);
+        helper.assertItemEntityPresent(Items.COW_SPAWN_EGG, CENTRE, 6.0);
         helper.assertTrue(EntityType.WITHER.builtInRegistryHolder().is(GanysTags.CANNOT_BE_CONCEALED), "wither can be concealed");
         helper.succeed();
     }
@@ -245,7 +252,7 @@ public final class GanysGameTests {
         ServerPlayer player = holding(helper, sceptre);
         sceptre.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         helper.assertTrue(sceptre.getDamageValue() == 1, "sceptre did not wear without ammo");
-        List<LargeFireball> shots = helper.getEntities(EntityType.FIREBALL);
+        List<LargeFireball> shots = near(helper, EntityType.FIREBALL);
         helper.assertTrue(shots.size() == 1, "no fireball without ammo");
         shots.forEach(Entity::discard);
         helper.succeed();
@@ -263,22 +270,24 @@ public final class GanysGameTests {
         HorseArmourStandBlockEntity stand = (HorseArmourStandBlockEntity) level.getBlockEntity(main);
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(main), Direction.NORTH, main, false);
         ServerPlayer player = holding(helper, new ItemStack(Items.SADDLE));
-        var r = level.getBlockState(main).useItemOn(player.getMainHandItem(), level, player, InteractionHand.MAIN_HAND, hit);
+        var r = level.getBlockState(main).use(level, player, InteractionHand.MAIN_HAND, hit);
         helper.assertFalse(r.consumesAction(), "stand took a saddle");
         helper.assertTrue(stand.getArmour().isEmpty() && player.getMainHandItem().is(Items.SADDLE), "saddle went on the stand");
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GOLDEN_HORSE_ARMOR, 2));
-        r = level.getBlockState(main).useItemOn(player.getMainHandItem(), level, player, InteractionHand.MAIN_HAND, hit);
+        r = level.getBlockState(main).use(level, player, InteractionHand.MAIN_HAND, hit);
         helper.assertTrue(r.consumesAction() && stand.getArmour().is(Items.GOLDEN_HORSE_ARMOR), "stand refused golden armour");
         helper.assertTrue(player.getMainHandItem().getCount() == 1, "stand took more than one armour");
-        r = level.getBlockState(main).useItemOn(player.getMainHandItem(), level, player, InteractionHand.MAIN_HAND, hit);
-        helper.assertFalse(r.consumesAction(), "a full stand took a second armour");
+        // the off hand tries only the item use, so a full stand's own take-back on the main hand doesn't run
+        player.setItemInHand(InteractionHand.OFF_HAND, player.getMainHandItem().copy());
+        r = level.getBlockState(main).use(level, player, InteractionHand.OFF_HAND, hit);
+        helper.assertFalse(r.consumesAction() || !stand.getArmour().is(Items.GOLDEN_HORSE_ARMOR), "a full stand took a second armour");
         player.getInventory().clearContent();
-        level.getBlockState(main).useWithoutItem(level, player, hit);
+        level.getBlockState(main).use(level, player, InteractionHand.MAIN_HAND, hit);
         helper.assertTrue(stand.getArmour().isEmpty() && player.getInventory().countItem(Items.GOLDEN_HORSE_ARMOR) == 1,
                 "empty hand did not take the armour back");
         stand.setArmour(new ItemStack(Items.IRON_HORSE_ARMOR));
         level.destroyBlock(main, true);
-        helper.assertItemEntityPresent(Items.IRON_HORSE_ARMOR);
+        helper.assertItemEntityPresent(Items.IRON_HORSE_ARMOR, CENTRE, 6.0);
         helper.succeed();
     }
 
@@ -304,7 +313,7 @@ public final class GanysGameTests {
         AnchoredEnderChestBlockEntity chest = (AnchoredEnderChestBlockEntity) level.getBlockEntity(pos);
         chest.setOwner(UUID.randomUUID());
         helper.assertTrue(chest.ender() == null && chest.getContainerSize() == 0, "offline owner's chest has an inventory");
-        helper.assertTrue(level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) == null, "offline owner's chest offers an item handler");
+        helper.assertTrue(GanysEvents.itemHandler(level, pos, null) == null, "offline owner's chest offers an item handler");
         level.destroyBlock(pos, false);
         helper.assertTrue(level.getBlockState(pos).isAir(), "chest did not break");
         helper.succeed();
@@ -320,10 +329,10 @@ public final class GanysGameTests {
         helper.assertTrue(!chest.hasOwner(), "a set chest already has an owner");
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
         ServerPlayer first = FakePlayerFactory.getMinecraft(level);
-        level.getBlockState(pos).useWithoutItem(level, first, hit);
+        level.getBlockState(pos).use(level, first, InteractionHand.MAIN_HAND, hit);
         helper.assertTrue(first.getUUID().equals(chest.getOwner()), "the first player to open it did not claim it");
         ServerPlayer second = FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(UUID.randomUUID(), "ganys_second"));
-        level.getBlockState(pos).useWithoutItem(level, second, hit);
+        level.getBlockState(pos).use(level, second, InteractionHand.MAIN_HAND, hit);
         helper.assertTrue(first.getUUID().equals(chest.getOwner()), "a second player took over an owned chest");
         helper.succeed();
     }
@@ -353,7 +362,7 @@ public final class GanysGameTests {
         BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
         level.setBlock(pos, GanysSurface.VOID_CRATE.get().defaultBlockState(), 3);
         VoidCrateBlockEntity crate = (VoidCrateBlockEntity) level.getBlockEntity(pos);
-        var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null);
+        var handler = GanysEvents.itemHandler(level, pos, null);
         helper.assertTrue(handler != null, "crate has no item handler");
         for (int i = 0; i < VoidCrateBlockEntity.STORAGE; i++) crate.setItem(i, new ItemStack(Items.COBBLESTONE, 64));
         ItemStack left = ItemHandlerHelper.insertItemStacked(handler, new ItemStack(Items.DIRT, 64), false);
@@ -361,8 +370,8 @@ public final class GanysGameTests {
         helper.assertTrue(crate.getItem(VoidCrateBlockEntity.STORAGE).isEmpty() && crate.countItem(Items.DIRT) == 0, "the void slot kept an item");
         crate.setItem(0, new ItemStack(Items.APPLE));
         level.destroyBlock(pos, true);
-        helper.assertItemEntityPresent(Items.APPLE);
-        helper.assertItemEntityNotPresent(Items.DIRT);
+        helper.assertItemEntityPresent(Items.APPLE, CENTRE, 6.0);
+        helper.assertItemEntityNotPresent(Items.DIRT, CENTRE, 6.0);
         helper.succeed();
     }
 
@@ -374,12 +383,12 @@ public final class GanysGameTests {
         level.setBlock(pos, GanysSurface.SOUL_CHEST.get().defaultBlockState(), 3);
         SoulChestBlockEntity chest = (SoulChestBlockEntity) level.getBlockEntity(pos);
         ServerPlayer player = holding(helper, new ItemStack(Items.STONE, 10));
-        level.getBlockState(pos).useItemOn(player.getMainHandItem(), level, player, InteractionHand.MAIN_HAND,
+        level.getBlockState(pos).use(level, player, InteractionHand.MAIN_HAND,
                 new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
         helper.assertTrue(player.getMainHandItem().isEmpty(), "held stack not stored");
         helper.assertTrue(chest.countItem(Items.STONE) == 10, "chest does not hold the stack");
         level.destroyBlock(pos, true);
-        helper.assertItemEntityPresent(Items.STONE);
+        helper.assertItemEntityPresent(Items.STONE, CENTRE, 6.0);
         helper.succeed();
     }
 
@@ -388,7 +397,7 @@ public final class GanysGameTests {
     public static void soulChestPullsItems(GameTestHelper helper) {
         BlockPos rel = new BlockPos(2, 1, 2);
         helper.setBlock(rel, GanysSurface.SOUL_CHEST.get());
-        helper.spawnItem(Items.APPLE, new Vec3(2.5, 1.9, 2.5));
+        helper.spawnItem(Items.APPLE, 2.5F, 1.9F, 2.5F);
         helper.succeedWhen(() -> helper.assertTrue(
                 ((SoulChestBlockEntity) helper.getBlockEntity(rel)).countItem(Items.APPLE) == 1, "apple not pulled in"));
     }
@@ -451,7 +460,7 @@ public final class GanysGameTests {
     public static void dispenseFireSceptre(GameTestHelper helper) {
         DispenserBlockEntity d = dispenser(helper, new ItemStack(GanysSurface.SCEPTRE_OF_FIRE_CHARGING.get()));
         helper.succeedWhen(() -> {
-            List<LargeFireball> shots = helper.getEntities(EntityType.FIREBALL);
+            List<LargeFireball> shots = near(helper, EntityType.FIREBALL);
             shots.forEach(Entity::discard);
             helper.assertTrue(shots.size() == 1, "no fireball");
             helper.assertTrue(d.getItem(0).getDamageValue() == 1, "dispensed sceptre did not wear");
@@ -465,7 +474,7 @@ public final class GanysGameTests {
         sceptre.setDamageValue(sceptre.getMaxDamage() - 1);
         DispenserBlockEntity d = dispenser(helper, sceptre);
         helper.succeedWhen(() -> {
-            List<LightningBall> shots = helper.getEntities(GanysSurface.LIGHTNING_BALL.get());
+            List<LightningBall> shots = near(helper, GanysSurface.LIGHTNING_BALL.get());
             shots.forEach(Entity::discard);
             helper.assertTrue(shots.size() == 1, "no lightning ball");
             helper.assertTrue(d.getItem(0).isEmpty(), "worn out sceptre did not break");
@@ -547,7 +556,7 @@ public final class GanysGameTests {
         BlockPos at = helper.absolutePos(rel);
         for (int i = 0; i < 6; i++) {
             helper.assertBlockPresent(GanysSurface.CHOCOLATE_CAKE.get(), rel);
-            level.getBlockState(at).useWithoutItem(level, player, hit(helper, rel, Direction.UP));
+            level.getBlockState(at).use(level, player, InteractionHand.MAIN_HAND, hit(helper, rel, Direction.UP));
         }
         helper.assertTrue(level.getBlockState(at).isAir(), "cake left after six slices");
         helper.assertTrue(player.getFoodData().getFoodLevel() > 0, "cake did not feed");
@@ -576,11 +585,11 @@ public final class GanysGameTests {
         helper.assertFalse(WeepingPodBlock.plant(level, helper.absolutePos(new BlockPos(2, 1, 4)), Direction.EAST), "pod planted on air");
         ItemStack soul = new ItemStack(GanysSurface.LIVING_SOUL.get(), 2);
         ServerPlayer player = holding(helper, soul);
-        level.getBlockState(at).useItemOn(soul, level, player, InteractionHand.MAIN_HAND,
+        level.getBlockState(at).use(level, player, InteractionHand.MAIN_HAND,
                 new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
         helper.assertBlockProperty(new BlockPos(2, 1, 2), WeepingPodBlock.AGE, 1);
         helper.assertTrue(soul.getCount() == 1, "living soul not spent");
-        helper.assertFalse(GanysSurface.WEEPING_POD.get().isValidBonemealTarget(level, at, level.getBlockState(at)), "bone meal grows the pod");
+        helper.assertFalse(GanysSurface.WEEPING_POD.get().isValidBonemealTarget(level, at, level.getBlockState(at), false), "bone meal grows the pod");
         helper.succeed();
     }
 
@@ -609,13 +618,13 @@ public final class GanysGameTests {
         helper.setBlock(chest, Blocks.CHEST);
         helper.setBlock(stone, Blocks.STONE);
         ItemStack pick = new ItemStack(GanysItems.ENDIUM_PICKAXE.get());
-        pick.set(GanysComponents.TAGGED_INVENTORY.get(), GlobalPos.of(level.dimension(), helper.absolutePos(chest)));
+        GanysComponents.setTaggedInventory(pick, GlobalPos.of(level.dimension(), helper.absolutePos(chest)));
         ServerPlayer player = holding(helper, pick);
         player.gameMode.destroyBlock(helper.absolutePos(stone));
         helper.assertBlockNotPresent(Blocks.STONE, stone);
         ChestBlockEntity box = ((ChestBlockEntity) helper.getBlockEntity(chest));
         helper.assertTrue(box.countItem(Items.COBBLESTONE) == 1, "drop did not go to the tagged chest");
-        helper.assertItemEntityNotPresent(Items.COBBLESTONE);
+        helper.assertItemEntityNotPresent(Items.COBBLESTONE, CENTRE, 6.0);
         helper.succeed();
     }
 

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "zxz",
+    "xyx",
+    "zxz"
+  ],
+  "key": {
+    "x": {
+      "tag": "minecraft:wool"
+    },
+    "y": {
+      "item": "minecraft:purple_dye"
+    },
+    "z": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:cushion",
+    "count": 1
+  }
+}

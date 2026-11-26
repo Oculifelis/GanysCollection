@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "yzy",
+    "www"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:milk_bucket"
+    },
+    "y": {
+      "item": "ganyscollection:chocolate_bar"
+    },
+    "z": {
+      "tag": "forge:eggs"
+    },
+    "w": {
+      "tag": "forge:crops/wheat"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:chocolate_cake",
+    "count": 1
+  }
+}

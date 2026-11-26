@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x  ",
+    "xx ",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:orange_quartz_block"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:orange_quartz_stairs",
+    "count": 4
+  }
+}

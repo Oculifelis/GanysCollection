@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x",
+    "x"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:azalea_leaves"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:azalea_leaf_wall",
+    "count": 4
+  }
+}

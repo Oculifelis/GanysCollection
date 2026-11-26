@@ -1,11 +1,10 @@
 package dev.oculifelis.ganys.block;
 
-import net.minecraft.world.ItemInteractionResult;
 import dev.oculifelis.ganys.GanysSurface;
 import dev.oculifelis.ganys.GanysTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.core.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -23,7 +22,7 @@ import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.common.CommonHooks;
+import net.minecraftforge.common.ForgeHooks;
 
 /**
  * A cocoa-like pod that grows on the side of obsidian (block tag {@code weeping_pod_supports}) and drops ghast tears.
@@ -33,10 +32,10 @@ public class WeepingPodBlock extends CocoaBlock {
     /** Dispensing a ghast tear at an empty spot in front of obsidian plants a pod; otherwise it is thrown out as usual. */
     public static final DefaultDispenseItemBehavior DISPENSE = new DefaultDispenseItemBehavior() {
         @Override
-        protected ItemStack execute(BlockSource source, ItemStack stack) {
-            Direction facing = source.state().getValue(DispenserBlock.FACING);
-            BlockPos pos = source.pos().relative(facing);
-            if (plant(source.level(), pos, facing)) {
+        public ItemStack execute(BlockSource source, ItemStack stack) {
+            Direction facing = source.getBlockState().getValue(DispenserBlock.FACING);
+            BlockPos pos = source.getPos().relative(facing);
+            if (plant(source.getLevel(), pos, facing)) {
                 stack.shrink(1);
                 return stack;
             }
@@ -62,36 +61,43 @@ public class WeepingPodBlock extends CocoaBlock {
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         return level.getBlockState(pos.relative(state.getValue(FACING))).is(GanysTags.WEEPING_POD_SUPPORTS);
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int age = state.getValue(AGE);
-        if (age < MAX_AGE && CommonHooks.canCropGrow(level, pos, state, random.nextInt(10) == 0)) {
+        if (age < MAX_AGE && ForgeHooks.onCropsGrowPre(level, pos, state, random.nextInt(10) == 0)) {
             level.setBlock(pos, state.setValue(AGE, age + 1), 2);
-            CommonHooks.fireCropGrowPost(level, pos, state);
+            ForgeHooks.onCropsGrowPost(level, pos, state);
         }
     }
 
-    @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!stack.is(GanysTags.POD_FERTILIZERS) || state.getValue(AGE) >= MAX_AGE) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide()) {
             level.setBlock(pos, state.setValue(AGE, state.getValue(AGE) + 1), 2);
-            stack.consume(1, player);
+            if (!player.getAbilities().instabuild) stack.shrink(1);
         }
         return ItemInteractionResult.SUCCESS;
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, boolean client) {
         return false;
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state) {
         return new ItemStack(Items.GHAST_TEAR);
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        ItemInteractionResult r = useItemOn(player.getItemInHand(hand), state, level, pos, player, hand, hit);
+        if (r != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return r.result();
+        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        return super.use(state, level, pos, player, hand, hit);
     }
 }

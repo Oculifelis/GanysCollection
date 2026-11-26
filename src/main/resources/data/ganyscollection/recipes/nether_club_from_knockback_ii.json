@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " zx",
+    " y ",
+    "y  "
+  ],
+  "key": {
+    "x": {
+      "tag": "forge:gems/diamond"
+    },
+    "y": {
+      "item": "minecraft:nether_brick"
+    },
+    "z": {
+      "type": "forge:partial_nbt",
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"minecraft:knockback\",lvl:2s}]}"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:nether_club",
+    "count": 1
+  }
+}

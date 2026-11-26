@@ -22,14 +22,14 @@ import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
-import net.neoforged.neoforge.event.entity.player.BonemealEvent;
-import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.util.FakePlayerFactory;
+import net.minecraftforge.event.entity.player.BonemealEvent;
+import net.minecraftforge.event.server.ServerStartedEvent;
 
-@EventBusSubscriber(modid = "ganyscollection")
+@Mod.EventBusSubscriber(modid = "ganyscollection")
 public final class InteractionPackCheck {
     @SubscribeEvent
     public static void started(ServerStartedEvent event) throws Exception {
@@ -70,23 +70,25 @@ public final class InteractionPackCheck {
             for (int n = 0; n < 500 && level.getBlockState(pos).equals(shrub); n++) shrub.randomTick(level, pos, random);
             check(!level.getBlockState(pos).equals(shrub) == override, "wither shrub growth soil");
             level.setBlock(pos.east(), Blocks.GOLD_BLOCK.defaultBlockState(), 2);
-            shrub.useWithoutItem(level, player, hit);
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            shrub.use(level, player, InteractionHand.MAIN_HAND, hit);
             check(level.getBlockState(pos.east()).isAir() == override, "wither shrub harvest");
 
             level.setBlock(pos, Blocks.GOLD_BLOCK.defaultBlockState(), 2);
             level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), 2);
-            NeoForge.EVENT_BUS.post(new BonemealEvent(player, level, pos, level.getBlockState(pos), new ItemStack(Items.BONE_MEAL)));
+            MinecraftForge.EVENT_BUS.post(new BonemealEvent(player, level, pos, level.getBlockState(pos), new ItemStack(Items.BONE_MEAL)));
             check(level.getBlockState(pos.above()).is(GanysBlocks.ENDER_FLOWER.get()) == override, "ender flower bone meal");
 
             var pod = GanysSurface.WEEPING_POD.get().defaultBlockState().setValue(CocoaBlock.AGE, 0);
             level.setBlock(pos.relative(pod.getValue(CocoaBlock.FACING)), Blocks.OBSIDIAN.defaultBlockState(), 2);
             level.setBlock(pos, pod, 2);
-            pod.useItemOn(new ItemStack(Items.FLINT), level, player, InteractionHand.MAIN_HAND, hit);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.FLINT));
+            pod.use(level, player, InteractionHand.MAIN_HAND, hit);
             check((level.getBlockState(pos).getValue(CocoaBlock.AGE) == 1) == override, "weeping pod fertilizer");
             var mob = EntityType.COW.create(level);
             var drops = new java.util.ArrayList<net.minecraft.world.entity.item.ItemEntity>();
-            NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.living.LivingDropsEvent(
-                    mob, level.damageSources().generic(), drops, false));
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingDropsEvent(
+                    mob, level.damageSources().generic(), drops, 0, false));
             check(drops.stream().anyMatch(drop -> drop.getItem().is(Items.PAPER)) == override, "head drop odds");
             var zombieHead = MobHead.of(EntityType.ZOMBIE);
             check(zombieHead.rollBound(0) == 200 && zombieHead.rollBound(1) == 150

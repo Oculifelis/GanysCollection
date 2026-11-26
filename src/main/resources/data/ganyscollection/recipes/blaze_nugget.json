@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ganyscollection:blaze_ingot"
+    }
+  ],
+  "result": {
+    "item": "ganyscollection:blaze_nugget",
+    "count": 9
+  }
+}

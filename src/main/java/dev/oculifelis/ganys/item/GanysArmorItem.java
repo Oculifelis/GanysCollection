@@ -2,8 +2,6 @@ package dev.oculifelis.ganys.item;
 
 import dev.oculifelis.ganys.GanysMaterials;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -26,7 +24,7 @@ public class GanysArmorItem extends ArmorItem {
 
     private final Kind kind;
 
-    public GanysArmorItem(Kind kind, Holder<ArmorMaterial> material, Type type, Properties properties) {
+    public GanysArmorItem(Kind kind, ArmorMaterial material, Type type, Properties properties) {
         super(material, type, properties);
         this.kind = kind;
     }
@@ -41,22 +39,21 @@ public class GanysArmorItem extends ArmorItem {
             case ENDIUM -> endium(stack, level, player, slot, impervious);
             case BLAZE -> blaze(stack, level, player, slot, impervious);
             case WOOD -> {
-                if (player.isOnFire()) stack.hurtAndBreak(1, player, slot);
+                if (player.isOnFire()) stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(slot));
             }
         }
     }
 
     public static boolean impervious(ItemStack stack, ServerLevel level) {
-        return level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(GanysMaterials.IMPERVIOUSNESS)
-                .map(h -> EnchantmentHelper.getItemEnchantmentLevel(h, stack) > 0).orElse(false);
+        return EnchantmentHelper.getItemEnchantmentLevel(GanysMaterials.IMPERVIOUSNESS.get(), stack) > 0;
     }
 
     private static void endium(ItemStack stack, ServerLevel level, Player player, EquipmentSlot slot, boolean impervious) {
         if (!impervious && level.getGameTime() % 10 == 0 && level.isRainingAt(BlockPos.containing(player.getX(), player.getY() + 1, player.getZ()))) {
-            stack.hurtAndBreak(1, player, slot);
+            stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(slot));
         }
         if (!impervious && player.isInWater()) {
-            stack.hurtAndBreak(1, player, slot);
+            stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(slot));
             player.hurt(level.damageSources().generic(), 1.0F);
             if (slot == EquipmentSlot.HEAD) player.removeEffect(MobEffects.NIGHT_VISION);
             return;
@@ -81,7 +78,7 @@ public class GanysArmorItem extends ArmorItem {
     private static void blaze(ItemStack stack, ServerLevel level, Player player, EquipmentSlot slot, boolean impervious) {
         if (level.getGameTime() % 160 == 0) repair(stack, 1);
         if (impervious) return;
-        if (player.isInWater()) stack.hurtAndBreak(1, player, slot);
+        if (player.isInWater()) stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(slot));
         else if (player.isInLava() || player.isOnFire()) repair(stack, 2);
     }
 

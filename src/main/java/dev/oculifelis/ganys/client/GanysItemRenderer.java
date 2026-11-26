@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
 /** Draws the soul chest, anchored ender chest and horse armour stand items with their block entity models. */
 public class GanysItemRenderer extends BlockEntityWithoutLevelRenderer {
@@ -30,7 +30,7 @@ public class GanysItemRenderer extends BlockEntityWithoutLevelRenderer {
         return instance;
     }
 
-    static final IClientItemExtensions EXTENSIONS = new IClientItemExtensions() {
+    public static final IClientItemExtensions EXTENSIONS = new IClientItemExtensions() {
         @Override
         public BlockEntityWithoutLevelRenderer getCustomRenderer() {
             return get();

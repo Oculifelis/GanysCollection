@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
+import dev.oculifelis.ganys.data.DataMapType;
 
 /**
  * Blaze golem numbers, entity type data map {@code ganyscollection:blaze_golem}: health, walking speed, ticks between
@@ -24,7 +24,7 @@ public record BlazeGolemStats(float health, float speed, int attackInterval, flo
 
     @SuppressWarnings("deprecation")
     public static BlazeGolemStats of(EntityType<?> type) {
-        BlazeGolemStats s = type.builtInRegistryHolder().getData(DATA_MAP);
+        BlazeGolemStats s = DATA_MAP.get(type);
         return s == null ? DEFAULT : s;
     }
 }

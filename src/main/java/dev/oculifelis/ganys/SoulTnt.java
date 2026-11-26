@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
+import dev.oculifelis.ganys.data.DataMapType;
 
 /**
  * Soul TNT numbers, block data map {@code ganyscollection:soul_tnt}: fuse ticks, blast power, whether it sets fires,
@@ -24,7 +24,7 @@ public record SoulTnt(int fuse, float power, boolean fire, float slowRange, int 
             GanysCollection.id("soul_tnt"), Registries.BLOCK, CODEC).synced(CODEC, true).build();
 
     public static SoulTnt of(Block block) {
-        SoulTnt t = block.builtInRegistryHolder().getData(DATA_MAP);
+        SoulTnt t = DATA_MAP.get(block);
         return t == null ? DEFAULT : t;
     }
 }

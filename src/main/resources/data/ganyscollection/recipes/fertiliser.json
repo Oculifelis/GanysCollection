@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:poop"
+    },
+    "y": {
+      "item": "minecraft:dirt"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:fertiliser",
+    "count": 4
+  }
+}

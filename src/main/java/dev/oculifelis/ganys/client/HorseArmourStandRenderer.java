@@ -20,7 +20,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.AnimalArmorItem;
+import net.minecraft.world.item.HorseArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 
@@ -93,14 +93,9 @@ public class HorseArmourStandRenderer implements BlockEntityRenderer<HorseArmour
         toModel(pose);
         wood.render(pose, buffers.getBuffer(RenderType.entityCutout(TEXTURE)), light, OverlayTexture.NO_OVERLAY);
         ItemStack stack = stand.getArmour();
-        if (stack.getItem() instanceof AnimalArmorItem item && item.getBodyType() == AnimalArmorItem.BodyType.EQUESTRIAN)
+        if (stack.getItem() instanceof HorseArmorItem item)
             armour.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(item.getTexture())), light, OverlayTexture.NO_OVERLAY);
         pose.popPose();
-    }
-
-    @Override
-    public AABB getRenderBoundingBox(HorseArmourStandBlockEntity stand) {
-        return new AABB(stand.getBlockPos()).inflate(1.5);
     }
 
     /** The item: the same horse and plinth, shrunk to fit one block. */

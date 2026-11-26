@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:ender_pearl_block"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:ender_pearl_wall",
+    "count": 6
+  }
+}

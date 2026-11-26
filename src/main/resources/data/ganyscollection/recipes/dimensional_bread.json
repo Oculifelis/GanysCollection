@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "ganyscollection:spooky_flour"
+  },
+  "result": "ganyscollection:dimensional_bread",
+  "experience": 0.0,
+  "cookingtime": 200
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ganyscollection:glowing_reed"
+    }
+  ],
+  "result": {
+    "item": "minecraft:glowstone_dust",
+    "count": 2
+  }
+}

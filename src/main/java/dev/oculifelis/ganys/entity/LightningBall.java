@@ -29,8 +29,8 @@ public class LightningBall extends ThrowableProjectile {
     }
 
     @Override
-    protected double getDefaultGravity() {
-        return 0.0;
+    protected float getGravity() {
+        return 0.0F;
     }
 
     @Override
@@ -57,6 +57,6 @@ public class LightningBall extends ThrowableProjectile {
     }
 
     @Override
-    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+    protected void defineSynchedData() {
     }
 }

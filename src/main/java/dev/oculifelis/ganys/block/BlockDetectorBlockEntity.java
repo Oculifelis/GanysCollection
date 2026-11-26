@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import dev.oculifelis.ganys.GanysSurface;
 import dev.oculifelis.ganys.InteractionData;
@@ -60,7 +59,7 @@ public class BlockDetectorBlockEntity extends BlockEntity {
             return false;
         }
         BlockState state = level.getBlockState(at);
-        var fluids = filter.getItem().builtInRegistryHolder().getData(InteractionData.DETECTOR_FLUIDS);
+        var fluids = InteractionData.DETECTOR_FLUIDS.get(filter.getItem());
         if (fluids != null) return fluids.contains(level.getFluidState(at).getType().builtInRegistryHolder());
         if (state.isAir() || state.getBlock().asItem() != filter.getItem()) {
             return false;
@@ -79,14 +78,14 @@ public class BlockDetectorBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        if (!filter.isEmpty()) tag.put("filter", filter.save(registries));
+    public void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        if (!filter.isEmpty()) tag.put("filter", filter.save(new CompoundTag()));
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        filter = tag.contains("filter") ? ItemStack.parseOptional(registries, tag.getCompound("filter")) : ItemStack.EMPTY;
+    public void load(CompoundTag tag) {
+        super.load(tag);
+        filter = tag.contains("filter") ? ItemStack.of(tag.getCompound("filter")) : ItemStack.EMPTY;
     }
 }

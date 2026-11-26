@@ -29,12 +29,8 @@ public class NetherClubItem extends Item {
         target.hurtMarked = true;
         target.level().playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.PLAYER_ATTACK_KNOCKBACK,
                 attacker.getSoundSource(), 1.5F, target.getRandom().nextFloat() * 0.1F + 0.9F);
+        // one durability per hit, as a sword
+        stack.hurtAndBreak(1, attacker, e -> e.broadcastBreakEvent(net.minecraft.world.entity.EquipmentSlot.MAINHAND));
         return true;
-    }
-
-    /** One durability per hit, as a sword. */
-    @Override
-    public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        stack.hurtAndBreak(1, attacker, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
     }
 }

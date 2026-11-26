@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xyx",
+    "xzx",
+    "xwx"
+  ],
+  "key": {
+    "x": {
+      "tag": "minecraft:logs"
+    },
+    "y": {
+      "tag": "forge:chests/wooden"
+    },
+    "z": {
+      "item": "minecraft:ender_pearl"
+    },
+    "w": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:void_crate",
+    "count": 1
+  }
+}

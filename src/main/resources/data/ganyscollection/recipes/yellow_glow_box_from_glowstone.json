@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " y ",
+    "yxy",
+    " y "
+  ],
+  "key": {
+    "x": {
+      "tag": "forge:dusts/glowstone"
+    },
+    "y": {
+      "tag": "forge:glass_panes"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:yellow_glow_box",
+    "count": 4
+  }
+}

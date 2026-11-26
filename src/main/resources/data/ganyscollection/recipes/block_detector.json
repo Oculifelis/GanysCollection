@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xyx",
+    "yzy",
+    "xyx"
+  ],
+  "key": {
+    "x": {
+      "tag": "forge:dusts/redstone"
+    },
+    "y": {
+      "item": "minecraft:smooth_stone_slab"
+    },
+    "z": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:block_detector",
+    "count": 1
+  }
+}

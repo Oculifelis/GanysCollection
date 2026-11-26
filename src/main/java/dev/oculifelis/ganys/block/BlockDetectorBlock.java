@@ -1,7 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import net.minecraft.world.ItemInteractionResult;
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysSurface;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,7 +27,6 @@ import net.minecraft.world.phys.BlockHitResult;
  * filter (the item is not used up); right-click with an empty hand to see it, and sneak with an empty hand to clear it.
  */
 public class BlockDetectorBlock extends BaseEntityBlock {
-    public static final MapCodec<BlockDetectorBlock> CODEC = simpleCodec(BlockDetectorBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     public BlockDetectorBlock(Properties properties) {
@@ -37,18 +34,14 @@ public class BlockDetectorBlock extends BaseEntityBlock {
         registerDefaultState(defaultBlockState().setValue(POWERED, false));
     }
 
-    @Override
-    protected MapCodec<? extends BlockDetectorBlock> codec() {
-        return CODEC;
-    }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(POWERED);
     }
 
@@ -62,8 +55,7 @@ public class BlockDetectorBlock extends BaseEntityBlock {
         return level.isClientSide() ? null : createTickerHelper(type, GanysSurface.BLOCK_DETECTOR_ENTITY.get(), BlockDetectorBlockEntity::serverTick);
     }
 
-    @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (stack.isEmpty()) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
@@ -74,8 +66,7 @@ public class BlockDetectorBlock extends BaseEntityBlock {
         return ItemInteractionResult.SUCCESS;
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof BlockDetectorBlockEntity be) {
             if (player.isShiftKeyDown()) {
                 be.setFilter(ItemStack.EMPTY);
@@ -90,12 +81,20 @@ public class BlockDetectorBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected boolean isSignalSource(BlockState state) {
+    public boolean isSignalSource(BlockState state) {
         return true;
     }
 
     @Override
-    protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+    public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         return state.getValue(POWERED) ? 15 : 0;
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        ItemInteractionResult r = useItemOn(player.getItemInHand(hand), state, level, pos, player, hand, hit);
+        if (r != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return r.result();
+        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        return useWithoutItem(state, level, pos, player, hit);
     }
 }

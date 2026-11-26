@@ -5,7 +5,7 @@ import dev.oculifelis.ganys.SceptreStats;
 import dev.oculifelis.ganys.entity.LightningBall;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
-import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.core.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
@@ -28,7 +28,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.minecraftforge.common.util.FakePlayerFactory;
 
 /**
  * The four sceptres. Fire charging shoots a ghast fireball (spending a fire charge instead of durability when it has one),
@@ -57,6 +57,11 @@ public class SceptreItem extends Item {
         return repair.is(repairs);
     }
 
+    @Override
+    public boolean isFoil(ItemStack stack) {
+        return true;
+    }
+
     public Kind kind() {
         return kind;
     }
@@ -71,13 +76,13 @@ public class SceptreItem extends Item {
             Vec3 look = player.getLookAngle();
             switch (kind) {
                 case FIRE_CHARGING -> {
-                    LargeFireball ball = new LargeFireball(server, player, look, stats.explosionPower());
+                    LargeFireball ball = new LargeFireball(server, player, look.x, look.y, look.z, stats.explosionPower());
                     aim(ball, player, look, stats.speed());
                     server.addFreshEntity(ball);
                     server.levelEvent(null, LevelEvent.SOUND_GHAST_FIREBALL, player.blockPosition(), 0);
                 }
                 case WITHERING -> {
-                    WitherSkull skull = new WitherSkull(server, player, look);
+                    WitherSkull skull = new WitherSkull(server, player, look.x, look.y, look.z);
                     skull.setDangerous(true);
                     aim(skull, player, look, stats.speed());
                     server.addFreshEntity(skull);
@@ -89,7 +94,7 @@ public class SceptreItem extends Item {
                     server.addFreshEntity(ball);
                 }
             }
-            if (!paid) stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+            if (!paid) stack.hurtAndBreak(1, player, e -> e.broadcastBreakEvent(hand));
         }
         if (stats.cooldown() > 0) player.getCooldowns().addCooldown(this, stats.cooldown());
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
@@ -104,10 +109,10 @@ public class SceptreItem extends Item {
         if (!takeAmmo(player, stats)) return false;
         SpawnEggItem egg = SpawnEggItem.byId(target.getType());
         if (egg != null) target.spawnAtLocation(new ItemStack(egg), 1.0F);
-        server.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.BREEZE_INHALE, player.getSoundSource(),
+        server.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.ILLUSIONER_MIRROR_MOVE, player.getSoundSource(),
                 1.5F, server.getRandom().nextFloat() * 0.1F + 0.9F);
         target.discard();
-        stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+        stack.hurtAndBreak(1, player, e -> e.broadcastBreakEvent(EquipmentSlot.MAINHAND));
         return true;
     }
 
@@ -141,7 +146,16 @@ public class SceptreItem extends Item {
     /** As in the original: one block along the look, a block above the feet, flying at the set acceleration. */
     private static void aim(AbstractHurtingProjectile shot, Entity from, Vec3 look, float speed) {
         shot.setPos(from.getX() + look.x, from.getY() + look.y + 1.0, from.getZ() + look.z);
-        shot.accelerationPower = speed;
+        accelerate(shot, look, speed);
+    }
+
+    /** The push per tick: the shot's direction scaled to the set speed, as acceleration power did on newer versions. */
+    private static void accelerate(AbstractHurtingProjectile shot, Vec3 dir, float speed) {
+        double len = dir.length();
+        if (len == 0.0) return;
+        shot.xPower = dir.x / len * speed;
+        shot.yPower = dir.y / len * speed;
+        shot.zPower = dir.z / len * speed;
     }
 
     /** Dispensers fire the projectile sceptres straight out of their face and wear them as a use would. */
@@ -149,8 +163,8 @@ public class SceptreItem extends Item {
         @Override
         protected ItemStack execute(BlockSource source, ItemStack stack) {
             if (!(stack.getItem() instanceof SceptreItem sceptre) || sceptre.kind == Kind.CONCEALMENT) return super.execute(source, stack);
-            ServerLevel level = source.level();
-            Direction face = source.state().getValue(DispenserBlock.FACING);
+            ServerLevel level = source.getLevel();
+            Direction face = source.getBlockState().getValue(DispenserBlock.FACING);
             Position at = DispenserBlock.getDispensePosition(source);
             Vec3 dir = new Vec3(face.getStepX(), face.getStepY(), face.getStepZ());
             SceptreStats stats = SceptreStats.of(sceptre);
@@ -162,22 +176,22 @@ public class SceptreItem extends Item {
             } else {
                 var fake = FakePlayerFactory.getMinecraft(level);
                 AbstractHurtingProjectile p = sceptre.kind == Kind.FIRE_CHARGING
-                        ? new LargeFireball(level, fake, dir, stats.explosionPower()) : witherSkull(level, fake, dir);
+                        ? new LargeFireball(level, fake, dir.x, dir.y, dir.z, stats.explosionPower()) : witherSkull(level, fake, dir);
                 p.setOwner(null);
                 p.setPos(at.x() + dir.x * 0.3, at.y() + dir.y * 0.3, at.z() + dir.z * 0.3);
-                p.accelerationPower = stats.speed();
+                accelerate(p, dir, stats.speed());
                 shot = p;
                 level.levelEvent(sceptre.kind == Kind.FIRE_CHARGING ? LevelEvent.SOUND_GHAST_FIREBALL : LevelEvent.SOUND_WITHER_BOSS_SHOOT,
-                        source.pos(), 0);
+                        source.getPos(), 0);
             }
             level.addFreshEntity(shot);
-            stack.hurtAndBreak(1, level, null, item -> { });
+            if (stack.hurt(1, level.getRandom(), null)) stack.shrink(1);
             return stack;
         }
     };
 
     private static WitherSkull witherSkull(ServerLevel level, LivingEntity owner, Vec3 dir) {
-        WitherSkull skull = new WitherSkull(level, owner, dir);
+        WitherSkull skull = new WitherSkull(level, owner, dir.x, dir.y, dir.z);
         skull.setDangerous(true);
         return skull;
     }

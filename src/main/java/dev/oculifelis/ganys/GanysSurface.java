@@ -47,7 +47,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.neoforged.neoforge.common.SimpleTier;
+import net.minecraftforge.common.ForgeTier;
 import dev.oculifelis.ganys.item.TeaItem;
 import java.util.EnumMap;
 import java.util.Map;
@@ -63,9 +63,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import dev.oculifelis.ganys.reg.DeferredBlock;
+import dev.oculifelis.ganys.reg.DeferredItem;
+import dev.oculifelis.ganys.reg.DeferredRegister;
 
 /** Phase 3: Gany's Surface food, the tea line, fertiliser and simple storage blocks, plus Gany's Nether mob drops. */
 public final class GanysSurface {
@@ -74,9 +74,9 @@ public final class GanysSurface {
 
     // blocks
     public static final DeferredBlock<CamelliaCropBlock> CAMELLIA = BLOCKS.registerBlock("camellia",
-            CamelliaCropBlock::new, Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT));
+            CamelliaCropBlock::new, Properties.copy(Blocks.WHEAT).mapColor(MapColor.PLANT));
     public static final DeferredBlock<Block> CHARCOAL_BLOCK = BLOCKS.registerBlock("charcoal_block", Block::new,
-            Properties.ofFullCopy(Blocks.COAL_BLOCK).mapColor(MapColor.COLOR_GRAY));
+            Properties.copy(Blocks.COAL_BLOCK).mapColor(MapColor.COLOR_GRAY));
     public static final DeferredBlock<Block> BLOCK_OF_POOP = BLOCKS.registerBlock("block_of_poop", Block::new,
             Properties.of().mapColor(MapColor.DIRT).strength(0.5F).sound(SoundType.MUD));
 
@@ -89,12 +89,11 @@ public final class GanysSurface {
     public static final DeferredItem<Item> MUG = ITEMS.registerSimpleItem("mug");
     /** Clears slowness, mining fatigue and weakness, then gives Speed IV for a minute. */
     public static final DeferredItem<TeaItem> CUP_OF_TEA = ITEMS.registerItem("cup_of_tea",
-            p -> new TeaItem(java.util.List.of(MobEffects.MOVEMENT_SLOWDOWN, MobEffects.DIG_SLOWDOWN, MobEffects.WEAKNESS), p.stacksTo(1).food(new FoodProperties.Builder().nutrition(0).saturationModifier(0).alwaysEdible()
-                    .usingConvertsTo(MUG.get()).effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 3), 1.0F).build())));
+            p -> new TeaItem(MUG, java.util.List.of(MobEffects.MOVEMENT_SLOWDOWN, MobEffects.DIG_SLOWDOWN, MobEffects.WEAKNESS), p.stacksTo(1).food(new FoodProperties.Builder().nutrition(0).saturationMod(0).alwaysEat()
+                    .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 3), 1.0F).build())));
     /** Tea made the wrong way round: clears speed, haste and jump boost and hands out the bad ones. */
     public static final DeferredItem<TeaItem> MANKY_CUP_OF_TEA = ITEMS.registerItem("manky_cup_of_tea",
-            p -> new TeaItem(java.util.List.of(MobEffects.MOVEMENT_SPEED, MobEffects.DIG_SPEED, MobEffects.JUMP), p.stacksTo(1).food(new FoodProperties.Builder().nutrition(0).saturationModifier(0).alwaysEdible()
-                    .usingConvertsTo(MUG.get())
+            p -> new TeaItem(MUG, java.util.List.of(MobEffects.MOVEMENT_SPEED, MobEffects.DIG_SPEED, MobEffects.JUMP), p.stacksTo(1).food(new FoodProperties.Builder().nutrition(0).saturationMod(0).alwaysEat()
                     .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 1200, 3), 1.0F)
                     .effect(() -> new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 1200), 1.0F)
                     .effect(() -> new MobEffectInstance(MobEffects.WEAKNESS, 1200, 3), 1.0F)
@@ -105,10 +104,11 @@ public final class GanysSurface {
     public static final DeferredItem<Item> PINE_NUTS = food("pine_nuts", 4, 0.3F);
     public static final DeferredItem<Item> CHOCOLATE_BAR = food("chocolate_bar", 3, 1.2F);
     public static final DeferredItem<Item> COOKED_EGG = ITEMS.registerSimpleItem("cooked_egg", new Item.Properties().stacksTo(16)
-            .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build()));
+            .food(new FoodProperties.Builder().nutrition(5).saturationMod(0.6F).build()));
     public static final DeferredItem<Item> ROASTED_SQUID = food("roasted_squid", 6, 0.5F);
-    public static final DeferredItem<Item> BAT_STEW = ITEMS.registerSimpleItem("bat_stew", new Item.Properties().stacksTo(1)
-            .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F).usingConvertsTo(Items.BOWL).build()));
+    public static final DeferredItem<net.minecraft.world.item.BowlFoodItem> BAT_STEW = ITEMS.registerItem("bat_stew",
+            net.minecraft.world.item.BowlFoodItem::new, new Item.Properties().stacksTo(1)
+            .food(new FoodProperties.Builder().nutrition(8).saturationMod(0.6F).build()));
 
     // fertiliser line: rot and fertiliser work as bone meal, as in the original
     public static final DeferredItem<BoneMealItem> ROT = ITEMS.registerItem("rot", BoneMealItem::new);
@@ -128,21 +128,21 @@ public final class GanysSurface {
 
     // redstone, rails and tools
     public static final DeferredBlock<InvertedLampBlock> INVERTED_REDSTONE_LAMP = BLOCKS.registerBlock("inverted_redstone_lamp",
-            InvertedLampBlock::new, Properties.ofFullCopy(Blocks.REDSTONE_LAMP)
+            InvertedLampBlock::new, Properties.copy(Blocks.REDSTONE_LAMP)
                     .lightLevel(s -> s.getValue(InvertedLampBlock.LIT) ? 15 : 0));
     public static final DeferredBlock<CushionBlock> CUSHION = BLOCKS.registerBlock("cushion", CushionBlock::new,
             Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(0.2F).sound(SoundType.WOOL));
     public static final DeferredBlock<SlowRailBlock> SLOW_RAIL = BLOCKS.registerBlock("slow_rail", SlowRailBlock::new,
-            Properties.ofFullCopy(Blocks.POWERED_RAIL));
+            Properties.copy(Blocks.POWERED_RAIL));
     public static final DeferredItem<BlockItem> INVERTED_REDSTONE_LAMP_ITEM = ITEMS.registerSimpleBlockItem(INVERTED_REDSTONE_LAMP);
     public static final DeferredItem<BlockItem> CUSHION_ITEM = ITEMS.registerSimpleBlockItem(CUSHION);
     public static final DeferredItem<BlockItem> SLOW_RAIL_ITEM = ITEMS.registerSimpleBlockItem(SLOW_RAIL);
 
     /** Iron-tier ice: 512 uses, speed 6, enchantability 14, mended with ice (values from the original). */
     public static final TagKey<Item> ICE_TOOL_MATERIALS = TagKey.create(Registries.ITEM, GanysCollection.id("ice_tool_materials"));
-    public static final Tier ICE = new SimpleTier(BlockTags.INCORRECT_FOR_IRON_TOOL, 512, 6.0F, 2.0F, 14, () -> Ingredient.of(ICE_TOOL_MATERIALS));
-    public static final DeferredItem<IcyPickaxeItem> ICY_PICKAXE = ITEMS.registerItem("icy_pickaxe", p -> new IcyPickaxeItem(ICE, p),
-            new Item.Properties().attributes(PickaxeItem.createAttributes(ICE, 1.0F, -2.8F)));
+    public static final Tier ICE = new ForgeTier(2, 512, 6.0F, 2.0F, 14, BlockTags.NEEDS_IRON_TOOL, () -> Ingredient.of(ICE_TOOL_MATERIALS));
+    public static final DeferredItem<IcyPickaxeItem> ICY_PICKAXE = ITEMS.registerItem("icy_pickaxe", p -> new IcyPickaxeItem(ICE, 1, -2.8F, p),
+            new Item.Properties());
     public static final DeferredItem<WoodenWrenchItem> WOODEN_WRENCH = ITEMS.registerItem("wooden_wrench", WoodenWrenchItem::new,
             new Item.Properties().stacksTo(1));
 
@@ -180,8 +180,8 @@ public final class GanysSurface {
         for (Object[] w : woods) {
             BlockSetType type = (BlockSetType) w[1];
             Block kin = (Block) w[2];
-            DeferredBlock<TrapDoorBlock> b = BLOCKS.registerBlock(w[0] + "_disguised_trapdoor", p -> new TrapDoorBlock(type, p),
-                    Properties.ofFullCopy(kin));
+            DeferredBlock<TrapDoorBlock> b = BLOCKS.registerBlock(w[0] + "_disguised_trapdoor", p -> new TrapDoorBlock(p, type),
+                    Properties.copy(kin));
             DISGUISED_TRAPDOORS.put((String) w[0], b);
             ITEMS.registerSimpleBlockItem(b);
         }
@@ -215,14 +215,15 @@ public final class GanysSurface {
 
     /** Six slices, eaten with either mouse button; what a slice feeds is the block data map ganyscollection:cake_food. */
     public static final DeferredBlock<ChocolateCakeBlock> CHOCOLATE_CAKE = BLOCKS.registerBlock("chocolate_cake", ChocolateCakeBlock::new,
-            Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.COLOR_BROWN));
+            Properties.copy(Blocks.CAKE).mapColor(MapColor.COLOR_BROWN));
     public static final DeferredItem<BlockItem> CHOCOLATE_CAKE_ITEM = ITEMS.registerItem("chocolate_cake",
             p -> new BlockItem(CHOCOLATE_CAKE.get(), p), new Item.Properties().stacksTo(1));
 
     /** Soul sand chest: pulls in items that touch it and slows anything else on it. */
     public static final DeferredBlock<SoulChestBlock> SOUL_CHEST = BLOCKS.registerBlock("soul_chest", SoulChestBlock::new,
             Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.5F).sound(SoundType.SOUL_SAND));
-    public static final DeferredItem<BlockItem> SOUL_CHEST_ITEM = ITEMS.registerSimpleBlockItem(SOUL_CHEST);
+    public static final DeferredItem<BlockItem> SOUL_CHEST_ITEM = ITEMS.registerItem(SOUL_CHEST.getId().getPath(),
+            p -> new dev.oculifelis.ganys.item.EntityModelBlockItem(SOUL_CHEST.get(), p));
     public static final Supplier<BlockEntityType<SoulChestBlockEntity>> SOUL_CHEST_ENTITY = BLOCK_ENTITIES.register("soul_chest",
             () -> BlockEntityType.Builder.of(SoulChestBlockEntity::new, SOUL_CHEST.get()).build(null));
 
@@ -257,8 +258,9 @@ public final class GanysSurface {
 
     /** Anchored ender chest: its placer's ender inventory, for anyone, while that player is online. */
     public static final DeferredBlock<AnchoredEnderChestBlock> ANCHORED_ENDER_CHEST = BLOCKS.registerBlock("anchored_ender_chest",
-            AnchoredEnderChestBlock::new, Properties.ofFullCopy(Blocks.ENDER_CHEST));
-    public static final DeferredItem<BlockItem> ANCHORED_ENDER_CHEST_ITEM = ITEMS.registerSimpleBlockItem(ANCHORED_ENDER_CHEST);
+            AnchoredEnderChestBlock::new, Properties.copy(Blocks.ENDER_CHEST));
+    public static final DeferredItem<BlockItem> ANCHORED_ENDER_CHEST_ITEM = ITEMS.registerItem(ANCHORED_ENDER_CHEST.getId().getPath(),
+            p -> new dev.oculifelis.ganys.item.EntityModelBlockItem(ANCHORED_ENDER_CHEST.get(), p));
     public static final Supplier<BlockEntityType<AnchoredEnderChestBlockEntity>> ANCHORED_ENDER_CHEST_ENTITY = BLOCK_ENTITIES.register(
             "anchored_ender_chest", () -> BlockEntityType.Builder.of(AnchoredEnderChestBlockEntity::new, ANCHORED_ENDER_CHEST.get()).build(null));
 
@@ -285,19 +287,22 @@ public final class GanysSurface {
     public static final DeferredItem<SceptreItem> SCEPTRE_OF_WITHERING = sceptre("sceptre_of_withering", SceptreItem.Kind.WITHERING, 128);
 
     private static DeferredItem<Item> cap(String name) {
-        return ITEMS.registerSimpleItem(name, new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)
-                .component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+        return ITEMS.registerItem(name, p -> new Item(p) {
+            @Override
+            public boolean isFoil(net.minecraft.world.item.ItemStack stack) {
+                return true;
+            }
+        }, new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE));
     }
 
     private static DeferredItem<SceptreItem> sceptre(String name, SceptreItem.Kind kind, int durability) {
         return ITEMS.registerItem(name,
                 p -> new SceptreItem(kind, TagKey.create(Registries.ITEM, GanysCollection.id("repairs_" + name)), p),
-                new Item.Properties().durability(durability).rarity(net.minecraft.world.item.Rarity.EPIC)
-                        .component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+                new Item.Properties().durability(durability).rarity(net.minecraft.world.item.Rarity.EPIC));
     }
 
     /** Blaze golem: two blaze blocks and a pumpkin; it guards against monsters with small fireballs. Stats in the blaze_golem data map. */
-    public static final Supplier<EntityType<BlazeGolem>> BLAZE_GOLEM = ENTITIES.register("blaze_golem", () -> EntityType.Builder.<BlazeGolem>of(BlazeGolem::new, MobCategory.MISC).sized(1.4F, 3.9F).eyeHeight(3.1F).fireImmune().clientTrackingRange(10).build("blaze_golem"));
+    public static final Supplier<EntityType<BlazeGolem>> BLAZE_GOLEM = ENTITIES.register("blaze_golem", () -> EntityType.Builder.<BlazeGolem>of(BlazeGolem::new, MobCategory.MISC).sized(1.4F, 3.9F).fireImmune().clientTrackingRange(10).build("blaze_golem"));
 
     /** Lightning ball: flies straight with no drop and calls a lightning bolt down where it hits. */
     public static final Supplier<EntityType<LightningBall>> LIGHTNING_BALL = ENTITIES.register("lightning_ball", () -> EntityType.Builder.<LightningBall>of(LightningBall::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("lightning_ball"));
@@ -306,13 +311,14 @@ public final class GanysSurface {
     public static final DeferredBlock<HorseArmourStandBlock> HORSE_ARMOUR_STAND = BLOCKS.registerBlock("horse_armour_stand",
             HorseArmourStandBlock::new, Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion()
                     .pushReaction(PushReaction.BLOCK));
-    public static final DeferredItem<BlockItem> HORSE_ARMOUR_STAND_ITEM = ITEMS.registerSimpleBlockItem(HORSE_ARMOUR_STAND);
+    public static final DeferredItem<BlockItem> HORSE_ARMOUR_STAND_ITEM = ITEMS.registerItem(HORSE_ARMOUR_STAND.getId().getPath(),
+            p -> new dev.oculifelis.ganys.item.EntityModelBlockItem(HORSE_ARMOUR_STAND.get(), p));
     public static final Supplier<BlockEntityType<HorseArmourStandBlockEntity>> HORSE_ARMOUR_STAND_ENTITY = BLOCK_ENTITIES.register(
             "horse_armour_stand", () -> BlockEntityType.Builder.of(HorseArmourStandBlockEntity::new, HORSE_ARMOUR_STAND.get()).build(null));
     public static final TagKey<Item> HORSE_ARMOUR_STAND_ARMOUR = TagKey.create(Registries.ITEM, GanysCollection.id("horse_armour_stand_armour"));
 
     /** Anchored ender chest minecart: the owner's ender inventory on rails. */
-    public static final Supplier<EntityType<AnchoredEnderChestMinecart>> ANCHORED_ENDER_CHEST_MINECART = ENTITIES.register("anchored_ender_chest_minecart", () -> EntityType.Builder.<AnchoredEnderChestMinecart>of(AnchoredEnderChestMinecart::new, MobCategory.MISC).sized(0.98F, 0.7F).passengerAttachments(0.1875F).clientTrackingRange(8).build("anchored_ender_chest_minecart"));
+    public static final Supplier<EntityType<AnchoredEnderChestMinecart>> ANCHORED_ENDER_CHEST_MINECART = ENTITIES.register("anchored_ender_chest_minecart", () -> EntityType.Builder.<AnchoredEnderChestMinecart>of(AnchoredEnderChestMinecart::new, MobCategory.MISC).sized(0.98F, 0.7F).clientTrackingRange(8).build("anchored_ender_chest_minecart"));
     public static final DeferredItem<AnchoredEnderChestMinecartItem> ANCHORED_ENDER_CHEST_MINECART_ITEM = ITEMS.registerItem(
             "anchored_ender_chest_minecart", AnchoredEnderChestMinecartItem::new, new Item.Properties().stacksTo(1));
 
@@ -320,7 +326,7 @@ public final class GanysSurface {
     public static final Supplier<EntityType<ThrownPoop>> THROWN_POOP = ENTITIES.register("poop", () -> EntityType.Builder.<ThrownPoop>of(ThrownPoop::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("poop"));
 
     private static DeferredItem<Item> food(String name, int nutrition, float saturation) {
-        return ITEMS.registerSimpleItem(name, new Item.Properties().food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build()));
+        return ITEMS.registerSimpleItem(name, new Item.Properties().food(new FoodProperties.Builder().nutrition(nutrition).saturationMod(saturation).build()));
     }
 
     private GanysSurface() {

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "ganyscollection:raw_blaze_ingot"
+  },
+  "result": "ganyscollection:blaze_ingot",
+  "experience": 0.0,
+  "cookingtime": 200
+}

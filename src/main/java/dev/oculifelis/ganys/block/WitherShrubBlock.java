@@ -1,6 +1,6 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
+import net.minecraft.world.InteractionHand;
 import dev.oculifelis.ganys.GanysTags;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -23,7 +23,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Grows slowly on tilled netherrack; once ripe it hangs wither skeleton skulls on its sides. Using it picks them. */
 public class WitherShrubBlock extends NetherCropBlock {
-    public static final MapCodec<WitherShrubBlock> CODEC = simpleCodec(WitherShrubBlock::new);
     private static final VoxelShape[] SHAPES = new VoxelShape[8];
 
     static {
@@ -35,18 +34,14 @@ public class WitherShrubBlock extends NetherCropBlock {
         super(properties);
     }
 
-    @Override
-    public MapCodec<WitherShrubBlock> codec() {
-        return CODEC;
-    }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES[getAge(state)];
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!level.getBlockState(pos.below()).is(GanysTags.NETHER_CROP_SOIL) || random.nextInt(40) != 0) return;
         int age = getAge(state);
         if (age < getMaxAge()) {
@@ -62,8 +57,7 @@ public class WitherShrubBlock extends NetherCropBlock {
         }
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         boolean picked = false;
         for (Direction d : shuffled(level.getRandom())) {
             BlockPos at = pos.relative(d);
@@ -80,5 +74,11 @@ public class WitherShrubBlock extends NetherCropBlock {
         List<Direction> list = new ArrayList<>(Direction.Plane.HORIZONTAL.stream().toList());
         for (int i = list.size() - 1; i > 0; i--) Collections.swap(list, i, random.nextInt(i + 1));
         return list;
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        return useWithoutItem(state, level, pos, player, hit);
     }
 }

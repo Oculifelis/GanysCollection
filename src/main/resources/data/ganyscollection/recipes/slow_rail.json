@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "w w",
+    "xyx",
+    "wzw"
+  ],
+  "key": {
+    "x": {
+      "tag": "forge:slimeballs"
+    },
+    "y": {
+      "tag": "forge:rods/wooden"
+    },
+    "z": {
+      "tag": "forge:dusts/redstone"
+    },
+    "w": {
+      "tag": "forge:ingots/iron"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:slow_rail",
+    "count": 6
+  }
+}

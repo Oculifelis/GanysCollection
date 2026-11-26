@@ -8,8 +8,6 @@ import dev.oculifelis.ganys.item.BottomlessBucketItem;
 import dev.oculifelis.ganys.item.GanysArmorItem;
 import dev.oculifelis.ganys.item.InfiniteBucketItem;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.AxeItem;
@@ -30,10 +28,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import dev.oculifelis.ganys.reg.DeferredBlock;
+import dev.oculifelis.ganys.reg.DeferredHolder;
+import dev.oculifelis.ganys.reg.DeferredItem;
+import dev.oculifelis.ganys.reg.DeferredRegister;
 
 public final class GanysItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(GanysCollection.MOD_ID);
@@ -51,7 +49,7 @@ public final class GanysItems {
     public static final DeferredItem<Item> FLOUR = ITEMS.registerSimpleItem("flour");
     public static final DeferredItem<Item> SPOOKY_FLOUR = ITEMS.registerSimpleItem("spooky_flour");
     public static final DeferredItem<Item> DIMENSIONAL_BREAD = ITEMS.registerSimpleItem("dimensional_bread", new Item.Properties().food(
-            new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F)
+            new FoodProperties.Builder().nutrition(5).saturationMod(0.6F)
                     .effect(() -> new MobEffectInstance(MobEffects.INVISIBILITY, 1200), 0.5F).build()));
 
     public static final DeferredItem<BlockItem> TILLED_NETHERRACK = ITEMS.registerSimpleBlockItem(GanysBlocks.TILLED_NETHERRACK);
@@ -112,9 +110,9 @@ public final class GanysItems {
 
     // Gany's Nether bottomless bucket and Gany's End infinite water bucket; both always shimmer, as in the originals
     public static final DeferredItem<BottomlessBucketItem> BOTTOMLESS_BUCKET = ITEMS.registerItem("bottomless_bucket", BottomlessBucketItem::new,
-            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<InfiniteBucketItem> INFINITE_BUCKET = ITEMS.registerItem("infinite_bucket", InfiniteBucketItem::new,
-            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.ganyscollection"))
@@ -127,7 +125,7 @@ public final class GanysItems {
 
     /** The seed each nether crop drops and is picked with. */
     public static ItemLike seedOf(Block crop) {
-        Item seed = crop.builtInRegistryHolder().getData(InteractionData.CROP_SEEDS);
+        Item seed = InteractionData.CROP_SEEDS.get(crop);
         return seed == null ? GHOST_SEEDS.get() : seed;
     }
 
@@ -135,20 +133,19 @@ public final class GanysItems {
     private static DeferredItem<Item> tool(String name, Tier tier, int kind) {
         Item.Properties p = new Item.Properties().rarity(Rarity.UNCOMMON);
         return ITEMS.register(name, () -> switch (kind) {
-            case 0 -> new EndiumToolItem.Pickaxe(tier, p.attributes(PickaxeItem.createAttributes(tier, 1.0F, -2.8F)));
-            case 1 -> new EndiumToolItem.Axe(tier, p.attributes(AxeItem.createAttributes(tier, 5.0F, -3.0F)));
-            case 2 -> new EndiumToolItem.Shovel(tier, p.attributes(ShovelItem.createAttributes(tier, 1.5F, -3.0F)));
-            default -> new EndiumToolItem.Sword(tier, p.attributes(SwordItem.createAttributes(tier, 3.0F, -2.4F)));
+            case 0 -> new EndiumToolItem.Pickaxe(tier, 1, -2.8F, p);
+            case 1 -> new EndiumToolItem.Axe(tier, 5.0F, -3.0F, p);
+            case 2 -> new EndiumToolItem.Shovel(tier, 1.5F, -3.0F, p);
+            default -> new EndiumToolItem.Sword(tier, 3, -2.4F, p);
         });
     }
 
     private static DeferredItem<EnderScytheItem> scythe(String name, Tier tier) {
-        return ITEMS.register(name, () -> new EnderScytheItem(tier, new Item.Properties().rarity(Rarity.EPIC)
-                .attributes(SwordItem.createAttributes(tier, 3.0F, -2.4F))));
+        return ITEMS.register(name, () -> new EnderScytheItem(tier, 3, -2.4F, new Item.Properties().rarity(Rarity.EPIC)));
     }
 
     private static DeferredItem<GanysArmorItem> armor(String name, GanysArmorItem.Kind kind, ArmorItem.Type type) {
-        Holder<ArmorMaterial> mat = switch (kind) {
+        ArmorMaterial mat = switch (kind) {
             case ENDIUM -> GanysMaterials.ENDIUM_ARMOR;
             case BLAZE -> GanysMaterials.BLAZE_ARMOR;
             case WOOD -> GanysMaterials.WOOD_ARMOR;
@@ -164,7 +161,7 @@ public final class GanysItems {
             case WOOD -> Rarity.COMMON;
         };
         return ITEMS.register(name, () -> new GanysArmorItem(kind, mat, type,
-                new Item.Properties().durability(type.getDurability(durability)).rarity(rarity)));
+                new Item.Properties().durability(GanysMaterials.durability(type, durability)).rarity(rarity)));
     }
 
     /** Seeds keep their own item name rather than the crop block's. */
@@ -183,7 +180,7 @@ public final class GanysItems {
         }
 
         @Override
-        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        public void appendHoverText(ItemStack stack, @javax.annotation.Nullable net.minecraft.world.level.Level level, List<Component> tooltip, TooltipFlag flag) {
             tooltip.add(Component.translatable("tooltip.ganyscollection.lava_berry").withStyle(ChatFormatting.GRAY));
         }
     }

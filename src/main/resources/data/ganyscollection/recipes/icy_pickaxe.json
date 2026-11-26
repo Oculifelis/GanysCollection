@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    " y ",
+    " y "
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:ice"
+    },
+    "y": {
+      "tag": "forge:rods/wooden"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:icy_pickaxe",
+    "count": 1
+  }
+}

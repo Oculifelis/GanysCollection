@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 /**
  * A minecart carrying an anchored ender chest. Like the block, it is the ender inventory of the player who placed it while
@@ -150,7 +150,7 @@ public class AnchoredEnderChestMinecart extends AbstractMinecart implements Cont
 
     @Override
     public boolean stillValid(Player player) {
-        return ender() != null && !isRemoved() && player.canInteractWithEntity(getBoundingBox(), 4.0);
+        return ender() != null && !isRemoved() && position().closerThan(player.position(), 8.0);
     }
 
     @Override

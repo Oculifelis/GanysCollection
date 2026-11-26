@@ -1,7 +1,7 @@
 package dev.oculifelis.ganys.item;
 
 import dev.oculifelis.ganys.entity.ThrownPoop;
-import net.minecraft.core.Direction;
+import net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior;
 import net.minecraft.core.Position;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -13,11 +13,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.level.Level;
 
 /** Poop and bat poop: thrown like a snowball, and dispensers fling them too. */
-public class PoopItem extends Item implements ProjectileItem {
+public class PoopItem extends Item {
     public PoopItem(Properties properties) {
         super(properties);
     }
@@ -33,18 +32,30 @@ public class PoopItem extends Item implements ProjectileItem {
             server.addFreshEntity(poop);
         }
         player.awardStat(Stats.ITEM_USED.get(this));
-        stack.consume(1, player);
+        if (!player.getAbilities().instabuild) stack.shrink(1);
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
 
-    @Override
-    public Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {
-        return new ThrownPoop(level, pos.x(), pos.y(), pos.z(), stack);
+    /** The original dispenser flung poop a little slower and much less straight than a snowball. */
+    /** The poop a dispenser fires. */
+    public static Projectile projectile(Level level, Position pos, ItemStack stack) {
+        return new ThrownPoop(level, pos.x(), pos.y(), pos.z(), stack.copyWithCount(1));
     }
 
-    /** The original dispenser flung poop a little slower and much less straight than a snowball. */
-    @Override
-    public DispenseConfig createDispenseConfig() {
-        return DispenseConfig.builder().power(1.1F).uncertainty(6.0F).build();
-    }
+    public static final AbstractProjectileDispenseBehavior DISPENSE = new AbstractProjectileDispenseBehavior() {
+        @Override
+        protected Projectile getProjectile(Level level, Position pos, ItemStack stack) {
+            return projectile(level, pos, stack);
+        }
+
+        @Override
+        protected float getUncertainty() {
+            return 6.0F;
+        }
+
+        @Override
+        protected float getPower() {
+            return 1.1F;
+        }
+    };
 }

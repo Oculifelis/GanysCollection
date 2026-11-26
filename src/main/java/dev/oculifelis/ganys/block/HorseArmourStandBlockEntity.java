@@ -2,7 +2,6 @@ package dev.oculifelis.ganys.block;
 
 import dev.oculifelis.ganys.GanysSurface;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -21,6 +20,12 @@ public class HorseArmourStandBlockEntity extends BlockEntity {
         super(GanysSurface.HORSE_ARMOUR_STAND_ENTITY.get(), pos, state);
     }
 
+    /** The horse reaches past its block, so it stays drawn when the block's edge is off screen. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition).inflate(1.5);
+    }
+
     public ItemStack getArmour() {
         return armour;
     }
@@ -32,15 +37,15 @@ public class HorseArmourStandBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        armour = tag.contains("Armour") ? ItemStack.parseOptional(registries, tag.getCompound("Armour")) : ItemStack.EMPTY;
+    public void load(CompoundTag tag) {
+        super.load(tag);
+        armour = tag.contains("Armour") ? ItemStack.of(tag.getCompound("Armour")) : ItemStack.EMPTY;
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        if (!armour.isEmpty()) tag.put("Armour", armour.save(registries));
+    public void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        if (!armour.isEmpty()) tag.put("Armour", armour.save(new CompoundTag()));
     }
 
     /** Called by the block when it is removed: spills the armour. */
@@ -50,8 +55,8 @@ public class HorseArmourStandBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveCustomOnly(registries);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override

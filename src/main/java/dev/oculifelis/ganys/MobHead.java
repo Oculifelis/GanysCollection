@@ -6,8 +6,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
-import org.jetbrains.annotations.Nullable;
+import dev.oculifelis.ganys.data.DataMapType;
+import javax.annotation.Nullable;
 
 /**
  * The head an entity type drops, entity type data map {@code ganyscollection:mob_heads}. {@code random} false keeps a
@@ -33,6 +33,6 @@ public record MobHead(Item item, boolean random, int baseRoll, int lootingReduct
             GanysCollection.id("mob_heads"), Registries.ENTITY_TYPE, CODEC).synced(CODEC, true).build();
 
     public static @Nullable MobHead of(EntityType<?> type) {
-        return type.builtInRegistryHolder().getData(DATA_MAP);
+        return DATA_MAP.get(type);
     }
 }

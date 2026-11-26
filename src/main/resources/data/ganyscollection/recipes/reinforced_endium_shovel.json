@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " x ",
+    "xyx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:diamond"
+    },
+    "y": {
+      "item": "ganyscollection:endium_shovel"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:reinforced_endium_shovel",
+    "count": 1
+  }
+}
