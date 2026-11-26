@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "work_tables"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:crafting_table",
+    "#c:chests/wooden"
+  ],
+  "result": {
+    "id": "ganyscollection:work_table",
+    "count": 1
+  }
+}

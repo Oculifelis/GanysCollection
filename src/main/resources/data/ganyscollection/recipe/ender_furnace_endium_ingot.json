@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_furnace"
+    }
+  ],
+  "type": "ganyscollection:ender_furnace",
+  "ingredients": [
+    "ganyscollection:raw_endium"
+  ],
+  "result": {
+    "id": "ganyscollection:endium_ingot",
+    "count": 2
+  }
+}

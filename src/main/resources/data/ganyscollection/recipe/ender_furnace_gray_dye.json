@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_furnace"
+    }
+  ],
+  "type": "ganyscollection:ender_furnace",
+  "ingredients": [
+    "minecraft:gray_dye",
+    "ganyscollection:ender_flower"
+  ],
+  "result": {
+    "id": "minecraft:gray_dye",
+    "count": 2
+  }
+}

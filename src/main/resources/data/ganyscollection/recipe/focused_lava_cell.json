@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "lava_cells"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "zzz",
+    "xyx",
+    "xwx"
+  ],
+  "key": {
+    "x": "ganyscollection:dense_lava_cell",
+    "y": "#ganyscollection:coloured_chiseled_quartz_blocks",
+    "z": "ganyscollection:blaze_ingot",
+    "w": "ganyscollection:nether_core"
+  },
+  "result": {
+    "id": "ganyscollection:focused_lava_cell",
+    "count": 1
+  }
+}

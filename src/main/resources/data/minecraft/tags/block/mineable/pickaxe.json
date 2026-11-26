@@ -80,6 +80,9 @@
     "ganyscollection:chest_propellant",
     "ganyscollection:endstone_tiles",
     "ganyscollection:endstone_tile_stairs",
-    "ganyscollection:endstone_tile_wall"
+    "ganyscollection:endstone_tile_wall",
+    "ganyscollection:ender_furnace",
+    "ganyscollection:dense_lava_cell",
+    "ganyscollection:focused_lava_cell"
   ]
 }
