@@ -14,6 +14,22 @@ import dev.oculifelis.ganys.block.SoulChestBlockEntity;
 import dev.oculifelis.ganys.block.VoidCrateBlockEntity;
 import dev.oculifelis.ganys.block.WeepingPodBlock;
 import java.util.UUID;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.mojang.serialization.JsonOps;
+import dev.oculifelis.ganys.block.ItemDisplayBlockEntity;
+import dev.oculifelis.ganys.block.ChestPropellantBlock;
+import dev.oculifelis.ganys.config.GanysConfig;
+import dev.oculifelis.ganys.item.StorageCaseItem;
+import java.io.Reader;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -109,7 +125,12 @@ public final class GanysGameTests {
             Map.entry("tagged_inventory", GanysGameTests::taggedInventory),
             Map.entry("slow_rail", GanysGameTests::slowRail),
             Map.entry("cushion", GanysGameTests::cushion),
-            Map.entry("soul_tnt_data", GanysGameTests::soulTntData));
+            Map.entry("soul_tnt_data", GanysGameTests::soulTntData),
+            Map.entry("item_display_store", GanysGameTests::itemDisplay),
+            Map.entry("chest_propellant", GanysGameTests::chestPropellant),
+            Map.entry("endstone_tiles", GanysGameTests::endstoneTiles),
+            Map.entry("storage_case", GanysGameTests::storageCase),
+            Map.entry("feature_toggle_drops_recipe", GanysGameTests::featureToggle));
 
     private GanysGameTests() {
     }
@@ -653,6 +674,135 @@ public final class GanysGameTests {
     static void soulTntData(GameTestHelper helper) {
         SoulTnt t = SoulTnt.of(GanysSurface.SOUL_TNT.get());
         helper.assertTrue(t != null && t.fuse() == 80 && t.power() == 4.0F && t.slowAmplifier() == 2, "soul tnt data map not loaded");
+        helper.succeed();
+    }
+
+    private static BlockHitResult hitTop(BlockPos pos) {
+        return new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+    }
+
+    /** A display takes one item from the hand, gives it back on an empty-hand use and drops it when broken. */
+    static void itemDisplay(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        helper.assertTrue(GanysSurface.ITEM_DISPLAYS.size() == 16, "not 16 item displays");
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
+        level.setBlock(pos, GanysSurface.ITEM_DISPLAYS.get(DyeColor.LIME).get().defaultBlockState(), 3);
+        ItemDisplayBlockEntity display = (ItemDisplayBlockEntity) level.getBlockEntity(pos);
+        ServerPlayer player = FakePlayerFactory.getMinecraft(level);
+        player.getInventory().clearContent();
+        player.setGameMode(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND, 3));
+        level.getBlockState(pos).useItemOn(player.getMainHandItem(), level, player, InteractionHand.MAIN_HAND, hitTop(pos));
+        helper.assertTrue(display.getItem().is(Items.DIAMOND) && display.getItem().getCount() == 1, "display did not take one diamond");
+        helper.assertTrue(player.getMainHandItem().getCount() == 2, "hand did not lose one diamond");
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        level.getBlockState(pos).useWithoutItem(level, player, hitTop(pos));
+        helper.assertTrue(display.getItem().isEmpty(), "display kept the diamond");
+        helper.assertTrue(player.getInventory().countItem(Items.DIAMOND) == 1, "player did not get the diamond back");
+        player.getInventory().clearContent();
+        display.setItem(new ItemStack(Items.EMERALD));
+        level.destroyBlock(pos, true);
+        helper.assertItemEntityPresent(Items.EMERALD);
+        helper.succeed();
+    }
+
+    /** A propellant pillar on a chest reaches the chest: its item handler fills the chest and a lone propellant has none. */
+    static void chestPropellant(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos chest = helper.absolutePos(new BlockPos(2, 1, 2));
+        level.setBlock(chest, Blocks.CHEST.defaultBlockState(), 3);
+        BlockState prop = GanysSurface.CHEST_PROPELLANT.get().defaultBlockState();
+        level.setBlock(chest.above(), prop, 3);
+        level.setBlock(chest.above(2), prop, 3);
+        helper.assertTrue(chest.equals(ChestPropellantBlock.target(level, chest.above(2))), "pillar top does not reach the chest");
+        var handler = level.getCapability(Capabilities.Item.BLOCK, chest.above(2), Direction.UP);
+        helper.assertTrue(handler != null, "propellant has no item handler");
+        ItemStack left = ItemUtil.insertItemReturnRemaining(handler, new ItemStack(Items.APPLE, 5), false, null);
+        helper.assertTrue(left.isEmpty(), "propellant refused the apples");
+        helper.assertTrue(((ChestBlockEntity) level.getBlockEntity(chest)).countItem(Items.APPLE) == 5, "apples did not reach the chest");
+        BlockPos lone = helper.absolutePos(new BlockPos(4, 1, 4));
+        level.setBlock(lone, prop, 3);
+        helper.assertTrue(level.getCapability(Capabilities.Item.BLOCK, lone, Direction.UP) == null, "lone propellant offers an item handler");
+        helper.succeed();
+    }
+
+    private static RecipeManager recipes(GameTestHelper helper) {
+        return helper.getLevel().getServer().getRecipeManager();
+    }
+
+    private static ResourceKey<Recipe<?>> recipeKey(String name) {
+        return ResourceKey.create(Registries.RECIPE, GanysCollection.id(name));
+    }
+
+    /** Endstone tiles, stairs and wall place, and four end stone bricks craft four tiles. */
+    static void endstoneTiles(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(1, 1, 1), GanysBlocks.ENDSTONE_TILES.get());
+        helper.setBlock(new BlockPos(2, 1, 1), GanysBlocks.ENDSTONE_TILE_STAIRS.get());
+        helper.setBlock(new BlockPos(3, 1, 1), GanysBlocks.ENDSTONE_TILE_WALL.get());
+        helper.assertBlockPresent(GanysBlocks.ENDSTONE_TILES.get(), new BlockPos(1, 1, 1));
+        helper.assertTrue(helper.getBlockState(new BlockPos(2, 1, 1)).getBlock() instanceof StairBlock, "stairs missing");
+        helper.assertTrue(helper.getBlockState(new BlockPos(3, 1, 1)).getBlock() instanceof WallBlock, "wall missing");
+        ItemStack brick = new ItemStack(Items.END_STONE_BRICKS);
+        CraftingInput grid = CraftingInput.of(2, 2, List.of(brick, brick.copy(), brick.copy(), brick.copy()));
+        ItemStack out = recipes(helper).getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                .map(h -> h.value().assemble(grid)).orElse(ItemStack.EMPTY);
+        helper.assertTrue(out.is(GanysBlocks.ENDSTONE_TILES.get().asItem()) && out.getCount() == 4, "bricks did not craft 4 tiles");
+        for (String n : List.of("endstone_tiles_from_end_stone_stonecutting", "endstone_tile_stairs_from_endstone_tiles_stonecutting",
+                "endstone_tile_wall_from_end_stone_bricks_stonecutting"))
+            helper.assertTrue(recipes(helper).byKey(recipeKey(n)).isPresent(), "missing recipe " + n);
+        helper.succeed();
+    }
+
+    private static ItemStack craft(GameTestHelper helper, CraftingInput grid) {
+        return recipes(helper).getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                .map(h -> h.value().assemble(grid)).orElse(ItemStack.EMPTY);
+    }
+
+    private static CraftingInput packGrid(ItemStack item, ItemStack middle) {
+        List<ItemStack> cells = new java.util.ArrayList<>();
+        for (int i = 0; i < 9; i++) cells.add(i == 4 ? middle.copy() : item.copy());
+        return CraftingInput.of(3, 3, cells);
+    }
+
+    /** Eight items around a plank pack into a case, a case unpacks to eight, and cases nest. */
+    static void storageCase(GameTestHelper helper) {
+        ItemStack cobble = new ItemStack(Items.COBBLESTONE);
+        ItemStack packed = craft(helper, packGrid(cobble, new ItemStack(Items.OAK_PLANKS)));
+        helper.assertTrue(packed.is(GanysSurface.STORAGE_CASE.get()), "packing did not make a storage case");
+        ItemStack inner = StorageCaseItem.stored(packed);
+        helper.assertTrue(inner != null && inner.is(Items.COBBLESTONE), "case does not hold cobblestone");
+        ItemStack unpacked = craft(helper, CraftingInput.of(1, 1, List.of(packed)));
+        helper.assertTrue(unpacked.is(Items.COBBLESTONE) && unpacked.getCount() == StorageCaseItem.PER_CASE, "case did not unpack to 8");
+        ItemStack nested = craft(helper, packGrid(packed, new ItemStack(Items.BIRCH_PLANKS)));
+        helper.assertTrue(StorageCaseItem.depth(nested) == 2, "cases do not nest");
+        helper.assertTrue(craft(helper, packGrid(cobble, new ItemStack(Items.STONE))).isEmpty(), "packed without a plank");
+        helper.assertTrue(craft(helper, packGrid(new ItemStack(Items.TOTEM_OF_UNDYING), new ItemStack(Items.OAK_PLANKS))).isEmpty(),
+                "packed an item that does not stack");
+        helper.succeed();
+    }
+
+    /** Turning a feature off in the config fails the load condition its recipes carry. */
+    static void featureToggle(GameTestHelper helper) {
+        helper.assertTrue(recipes(helper).byKey(recipeKey("white_item_display")).isPresent(), "item display recipe not loaded");
+        List<ICondition> conditions;
+        try (Reader reader = helper.getLevel().getServer().getResourceManager()
+                .getResourceOrThrow(GanysCollection.id("recipe/white_item_display.json")).openAsReader()) {
+            JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
+            conditions = ICondition.LIST_CODEC.parse(JsonOps.INSTANCE, json.get("neoforge:conditions")).getOrThrow();
+        } catch (Exception e) {
+            helper.fail("could not read the recipe conditions: " + e);
+            return;
+        }
+        helper.assertTrue(!conditions.isEmpty(), "recipe carries no load condition");
+        var value = GanysConfig.value("item_display");
+        try {
+            value.set(false);
+            helper.assertTrue(conditions.stream().anyMatch(c -> !c.test(ICondition.IContext.EMPTY)), "condition passes with the feature off");
+            value.set(true);
+            helper.assertFalse(conditions.stream().anyMatch(c -> !c.test(ICondition.IContext.EMPTY)), "condition fails with the feature on");
+        } finally {
+            value.set(true);
+        }
         helper.succeed();
     }
 }

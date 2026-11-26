@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_flower"
+    }
+  ],
   "type": "neoforge:add_features",
   "biomes": "#minecraft:is_end",
   "features": "ganyscollection:ender_flower",

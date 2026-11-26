@@ -76,6 +76,10 @@
     "ganyscollection:inverted_redstone_lamp",
     "ganyscollection:block_detector",
     "ganyscollection:anchored_ender_chest",
-    "ganyscollection:void_crate"
+    "ganyscollection:void_crate",
+    "ganyscollection:chest_propellant",
+    "ganyscollection:endstone_tiles",
+    "ganyscollection:endstone_tile_stairs",
+    "ganyscollection:endstone_tile_wall"
   ]
 }

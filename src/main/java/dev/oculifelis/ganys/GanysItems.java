@@ -71,6 +71,9 @@ public final class GanysItems {
     public static final DeferredItem<BlockItem> ENDER_PEARL_BLOCK = ITEMS.registerSimpleBlockItem(GanysBlocks.ENDER_PEARL_BLOCK);
     public static final DeferredItem<BlockItem> ENDER_PEARL_STAIRS = ITEMS.registerSimpleBlockItem(GanysBlocks.ENDER_PEARL_STAIRS);
     public static final DeferredItem<BlockItem> ENDER_PEARL_WALL = ITEMS.registerSimpleBlockItem(GanysBlocks.ENDER_PEARL_WALL);
+    public static final DeferredItem<BlockItem> ENDSTONE_TILES = ITEMS.registerSimpleBlockItem(GanysBlocks.ENDSTONE_TILES);
+    public static final DeferredItem<BlockItem> ENDSTONE_TILE_STAIRS = ITEMS.registerSimpleBlockItem(GanysBlocks.ENDSTONE_TILE_STAIRS);
+    public static final DeferredItem<BlockItem> ENDSTONE_TILE_WALL = ITEMS.registerSimpleBlockItem(GanysBlocks.ENDSTONE_TILE_WALL);
     public static final DeferredItem<BlockItem> ENDER_FLOWER = ITEMS.registerSimpleBlockItem(GanysBlocks.ENDER_FLOWER);
 
     public static final DeferredItem<EndiumToolItem> ENDIUM_PICKAXE = tool("endium_pickaxe", GanysMaterials.ENDIUM, 0);
