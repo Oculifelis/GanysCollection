@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "ganyscollection:block/sensoring_dislocator_side",
+    "north": "ganyscollection:block/sensoring_dislocator_front",
+    "south": "ganyscollection:block/sensoring_dislocator_back",
+    "east": "ganyscollection:block/sensoring_dislocator_side",
+    "west": "ganyscollection:block/sensoring_dislocator_side",
+    "up": "ganyscollection:block/sensoring_dislocator_side",
+    "down": "ganyscollection:block/sensoring_dislocator_side"
+  }
+}

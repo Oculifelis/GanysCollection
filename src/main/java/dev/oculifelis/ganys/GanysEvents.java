@@ -52,6 +52,8 @@ public final class GanysEvents {
             e.register(BlazeGolemStats.DATA_MAP);
             e.register(SceptreStats.DATA_MAP);
             e.register(EnderFurnaceFuel.DATA_MAP);
+            e.register(dev.oculifelis.ganys.SpawnerUpgrade.DATA_MAP);
+            e.register(dev.oculifelis.ganys.OrganicMatter.DATA_MAP);
         });
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) ->
                 e.put(GanysSurface.BLAZE_GOLEM.get(), dev.oculifelis.ganys.entity.BlazeGolem.createAttributes().build()));
@@ -60,6 +62,7 @@ public final class GanysEvents {
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysSurface.VOID_CRATE_ENTITY.get(), (be, side) -> VanillaContainerWrapper.of(be));
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysWorks.ENDER_FURNACE_ENTITY.get(), (be, side) -> side == null ? VanillaContainerWrapper.of(be) : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(be, side));
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysWorks.WORK_TABLE_ENTITY.get(), (be, side) -> VanillaContainerWrapper.of(be));
+            e.registerBlockEntity(Capabilities.Item.BLOCK, GanysMachines.ORGANIC_MATTER_COMPRESSOR_ENTITY.get(), (be, side) -> side == null ? VanillaContainerWrapper.of(be) : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(be, side));
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysSurface.ANCHORED_ENDER_CHEST_ENTITY.get(),
                     (be, side) -> be.ender() != null ? VanillaContainerWrapper.of(be) : null);
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysSurface.CHEST_PROPELLANT_ENTITY.get(), (be, side) -> {
@@ -77,6 +80,16 @@ public final class GanysEvents {
         bus.addListener(GanysEvents::lightning);
         bus.addListener(GanysEvents::bonemeal);
         bus.addListener(GanysEvents::fireproofChest);
+        bus.addListener(dev.oculifelis.ganys.item.HorsalyserItem::attack);
+        bus.addListener(GanysEvents::upgradeSpawner);
+    }
+
+    /** A coal spawner upgrade used on a vanilla spawner turns it into an extended spawner. */
+    private static void upgradeSpawner(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getEntity().isShiftKeyDown()) return;
+        if (!dev.oculifelis.ganys.block.ExtendedSpawnerBlock.convert(event.getLevel(), event.getPos(), event.getEntity(), event.getItemStack())) return;
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
     }
 
     /** Right-clicking the side of obsidian with a ghast tear plants a weeping pod there. */

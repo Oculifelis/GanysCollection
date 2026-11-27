@@ -76,6 +76,8 @@ public final class GanysClient {
 
     private static void screens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
         event.register(dev.oculifelis.ganys.GanysWorks.ENDER_FURNACE_MENU.get(), EnderFurnaceScreen::new);
+        event.register(dev.oculifelis.ganys.GanysMachines.ORGANIC_MATTER_COMPRESSOR_MENU.get(), OrganicMatterCompressorScreen::new);
+        event.register(dev.oculifelis.ganys.GanysMachines.GEARALYSER_MENU.get(), GearalyserScreen::new);
         event.register(dev.oculifelis.ganys.GanysWorks.WORK_TABLE_MENU.get(), WorkTableScreen::new);
         event.register(dev.oculifelis.ganys.GanysWorks.DUAL_WORK_TABLE_MENU.get(), WorkTableScreen::new);
         event.register(dev.oculifelis.ganys.GanysWorks.PORTABLE_DUAL_WORK_TABLE_MENU.get(), WorkTableScreen::new);

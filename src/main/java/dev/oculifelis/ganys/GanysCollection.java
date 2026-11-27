@@ -40,6 +40,7 @@ public class GanysCollection {
         GanysWorks.MENUS.register(modBus);
         GanysWorks.RECIPE_TYPES.register(modBus);
         GanysWorks.RECIPE_SERIALIZERS.register(modBus);
+        GanysMachines.register(modBus);
         GanysItems.TABS.register(modBus);
         GanysComponents.COMPONENTS.register(modBus);
         GanysEvents.register(modBus);
@@ -59,6 +60,8 @@ public class GanysCollection {
             DispenserBlock.registerBehavior(GanysSurface.SCEPTRE_OF_FIRE_CHARGING.get(), dev.oculifelis.ganys.item.SceptreItem.DISPENSE);
             DispenserBlock.registerBehavior(GanysSurface.SCEPTRE_OF_LIGHTNING.get(), dev.oculifelis.ganys.item.SceptreItem.DISPENSE);
             DispenserBlock.registerBehavior(GanysSurface.SCEPTRE_OF_WITHERING.get(), dev.oculifelis.ganys.item.SceptreItem.DISPENSE);
+            DispenserBlock.registerBehavior(GanysMachines.SKELETON_SPAWNER.get(), dev.oculifelis.ganys.item.SkeletonSpawnerItem.DISPENSE);
+            DispenserBlock.registerBehavior(GanysMachines.WITHER_SKELETON_SPAWNER.get(), dev.oculifelis.ganys.item.SkeletonSpawnerItem.DISPENSE);
         });
     }
 

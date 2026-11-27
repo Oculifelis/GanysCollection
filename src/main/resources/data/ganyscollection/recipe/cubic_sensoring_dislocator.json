@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "dislocators"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxy",
+    "xwx",
+    "yxx"
+  ],
+  "key": {
+    "x": "ganyscollection:sensoring_dislocator",
+    "y": "minecraft:glass",
+    "w": "minecraft:diamond"
+  },
+  "result": {
+    "id": "ganyscollection:cubic_sensoring_dislocator",
+    "count": 1
+  }
+}
