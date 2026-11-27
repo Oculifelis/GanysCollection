@@ -30,6 +30,8 @@ public final class GanysClient {
         modBus.addListener(GanysClient::blockModels);
         modBus.addListener(GanysClient::screens);
         modBus.addListener(TimeManipulatorRenderer::registerModels);
+        modBus.addListener(EmulatorModel::wrap);
+        modBus.addListener(EmulatorModel::tints);
         NeoForge.EVENT_BUS.addListener(GanysClient::fov);
     }
 
@@ -61,6 +63,8 @@ public final class GanysClient {
     private static void tints(RegisterColorHandlersEvent.BlockTintSources event) {
         GanysSurface.LEAF_WALLS.forEach((leaf, wall) ->
                 event.register(event.getBlockColors().getTintSources(leaf.defaultBlockState()), wall.get()));
+        event.register(event.getBlockColors().getTintSources(net.minecraft.world.level.block.Blocks.WATER.defaultBlockState()),
+                dev.oculifelis.ganys.GanysEnd.INFINITE_WATER_SOURCE.get());
     }
 
     /** Endium leggings keep sprinting from widening the view; drawing an endium bow zooms in. */
@@ -84,6 +88,8 @@ public final class GanysClient {
         event.register(dev.oculifelis.ganys.GanysMachines.THERMAL_SMELTER_MENU.get(), ThermalSmelterScreen::new);
         event.register(dev.oculifelis.ganys.GanysMachines.MAGMATIC_CENTRIFUGE_MENU.get(), MagmaticCentrifugeScreen::new);
         event.register(dev.oculifelis.ganys.GanysMachines.MARKET_MENU.get(), MarketScreen::new);
+        event.register(dev.oculifelis.ganys.GanysEnd.FILTERING_HOPPER_MENU.get(), FilteringHopperScreen::new);
+        event.register(dev.oculifelis.ganys.GanysEnd.ADVANCED_FILTERING_HOPPER_MENU.get(), FilteringHopperScreen::new);
         event.register(dev.oculifelis.ganys.GanysWorks.WORK_TABLE_MENU.get(), WorkTableScreen::new);
         event.register(dev.oculifelis.ganys.GanysWorks.DUAL_WORK_TABLE_MENU.get(), WorkTableScreen::new);
         event.register(dev.oculifelis.ganys.GanysWorks.PORTABLE_DUAL_WORK_TABLE_MENU.get(), WorkTableScreen::new);

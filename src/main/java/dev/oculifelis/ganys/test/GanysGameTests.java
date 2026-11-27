@@ -176,7 +176,12 @@ public final class GanysGameTests {
             Map.entry("thermal_smelter", GanysGameTests::thermalSmelter),
             Map.entry("magmatic_centrifuge", GanysGameTests::magmaticCentrifuge),
             Map.entry("market", GanysGameTests::market),
-            Map.entry("time_manipulator", GanysGameTests::timeManipulator));
+            Map.entry("time_manipulator", GanysGameTests::timeManipulator),
+            Map.entry("infinite_water_source", GanysGameTests::infiniteWaterSource),
+            Map.entry("ender_toggler", GanysGameTests::enderToggler),
+            Map.entry("shifters", GanysGameTests::shifters),
+            Map.entry("filtering_hoppers", GanysGameTests::filteringHoppers),
+            Map.entry("inventory_binder", GanysGameTests::inventoryBinder));
 
     private GanysGameTests() {
     }
@@ -967,6 +972,148 @@ public final class GanysGameTests {
         helper.succeed();
     }
 
+
+    /** Lava touching the infinite water source hardens (sources to obsidian, flowing to cobblestone), and it gives water forever. */
+    static void infiniteWaterSource(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(3, 2, 3));
+        level.setBlock(pos.east(), Blocks.LAVA.defaultBlockState(), 2);
+        level.setBlock(pos.west(), Blocks.LAVA.defaultBlockState().setValue(net.minecraft.world.level.block.LiquidBlock.LEVEL, 2), 2);
+        level.setBlock(pos, dev.oculifelis.ganys.GanysEnd.INFINITE_WATER_SOURCE.get().defaultBlockState(), 3);
+        helper.assertTrue(level.getBlockState(pos.east()).is(Blocks.OBSIDIAN), "lava source beside the water source did not turn to obsidian");
+        helper.assertTrue(level.getBlockState(pos.west()).is(Blocks.COBBLESTONE), "flowing lava beside the water source did not turn to cobblestone");
+        var fluids = level.getCapability(Capabilities.Fluid.BLOCK, pos, net.minecraft.core.Direction.UP);
+        helper.assertTrue(fluids != null, "water source has no fluid handler");
+        for (int round = 0; round < 3; round++) {
+            try (net.neoforged.neoforge.transfer.transaction.Transaction tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+                int got = fluids.extract(dev.oculifelis.ganys.block.InfiniteWaterHandler.WATER, 1000, tx);
+                helper.assertTrue(got == 1000, "water source gave " + got + " mB instead of a bucket");
+                tx.commit();
+            }
+        }
+        try (net.neoforged.neoforge.transfer.transaction.Transaction tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+            helper.assertTrue(fluids.insert(dev.oculifelis.ganys.block.InfiniteWaterHandler.WATER, 1000, tx) == 0, "water source accepts water");
+        }
+        helper.succeed();
+    }
+
+    /** A powered ender toggler opens, the one stacked on it follows, and both close again when the power goes. */
+    static void enderToggler(GameTestHelper helper) {
+        Block toggler = dev.oculifelis.ganys.GanysEnd.ENDER_TOGGLER.get();
+        Block open = dev.oculifelis.ganys.GanysEnd.ENDER_TOGGLER_AIR.get();
+        BlockPos low = new BlockPos(2, 1, 2), high = low.above(), power = low.west();
+        helper.setBlock(low, toggler);
+        helper.setBlock(high, toggler);
+        helper.setBlock(power, Blocks.REDSTONE_BLOCK);
+        helper.runAfterDelay(8, () -> {
+            helper.assertBlockPresent(open, low);
+            helper.assertBlockPresent(open, high);
+            helper.setBlock(power, Blocks.AIR);
+        });
+        helper.runAfterDelay(18, () -> {
+            helper.assertBlockPresent(toggler, low);
+            helper.assertBlockPresent(toggler, high);
+            helper.succeed();
+        });
+    }
+
+    /** Shifters swap the block above them with the receiver's, keep block entity contents, refuse unbreakable blocks, and carry mobs. */
+    static void shifters(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos a = helper.absolutePos(new BlockPos(1, 2, 1)), b = helper.absolutePos(new BlockPos(4, 2, 4));
+        level.setBlock(a, Blocks.CHEST.defaultBlockState(), 3);
+        if (level.getBlockEntity(a) instanceof ChestBlockEntity chest) chest.setItem(0, new ItemStack(Items.DIAMOND, 3));
+        helper.assertTrue(dev.oculifelis.ganys.block.ShifterBlockEntity.moveBlock(level, a, b), "chest did not move");
+        helper.assertTrue(level.getBlockState(a).isAir(), "chest left behind");
+        helper.assertTrue(level.getBlockEntity(b) instanceof ChestBlockEntity moved && moved.getItem(0).is(Items.DIAMOND)
+                && moved.getItem(0).getCount() == 3, "chest lost its contents on the way");
+        level.setBlock(b, Blocks.AIR.defaultBlockState(), 3);
+        level.setBlock(a, Blocks.BEDROCK.defaultBlockState(), 3);
+        helper.assertFalse(dev.oculifelis.ganys.block.ShifterBlockEntity.moveBlock(level, a, b), "bedrock was shifted");
+        level.setBlock(a, Blocks.AIR.defaultBlockState(), 3);
+        // a powered block shifter sends the block above it to the receiver's top
+        BlockPos s1 = helper.absolutePos(new BlockPos(1, 1, 4)), s2 = helper.absolutePos(new BlockPos(4, 1, 1));
+        level.setBlock(s1, dev.oculifelis.ganys.GanysEnd.BLOCK_SHIFTER.get().defaultBlockState(), 3);
+        level.setBlock(s2, dev.oculifelis.ganys.GanysEnd.BLOCK_SHIFTER.get().defaultBlockState(), 3);
+        level.setBlock(s1.above(), Blocks.STONE.defaultBlockState(), 3);
+        if (!(level.getBlockEntity(s1) instanceof dev.oculifelis.ganys.block.ShifterBlockEntity shifter)) {
+            helper.fail("shifter has no block entity");
+            return;
+        }
+        shifter.setReceiver(GlobalPos.of(level.dimension(), s2));
+        shifter.setPowered(true);
+        dev.oculifelis.ganys.block.ShifterBlockEntity.serverTick(level, s1, level.getBlockState(s1), shifter);
+        helper.assertTrue(level.getBlockState(s2.above()).is(Blocks.STONE) && level.getBlockState(s1.above()).isAir(), "powered shifter did not send the stone");
+        shifter.setPowered(false);
+        dev.oculifelis.ganys.block.ShifterBlockEntity.serverTick(level, s1, level.getBlockState(s1), shifter);
+        helper.assertTrue(level.getBlockState(s1.above()).is(Blocks.STONE), "unpowered shifter did not pull the stone back");
+        level.setBlock(s1.above(), Blocks.AIR.defaultBlockState(), 3);
+        // the entity shifter carries a mob
+        net.minecraft.world.entity.animal.pig.Pig pig = helper.spawn(net.minecraft.world.entity.EntityType.PIG, new BlockPos(1, 2, 1));
+        pig.setNoAi(true);
+        helper.assertTrue(dev.oculifelis.ganys.block.ShifterBlockEntity.moveEntities(level, a, b), "pig was not shifted");
+        helper.assertTrue(pig.blockPosition().equals(b), "pig landed at " + pig.blockPosition() + " instead of " + b);
+        pig.discard();
+        helper.succeed();
+    }
+
+    /** Basic hoppers take only the filtered items, exclusive ones everything else, and the speedy hopper takes anything. */
+    static void filteringHoppers(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        String[] names = {"basic", "exclusive", "speedy"};
+        Block[] blocks = {dev.oculifelis.ganys.GanysEnd.BASIC_FILTERING_HOPPER.get(), dev.oculifelis.ganys.GanysEnd.EXCLUSIVE_FILTERING_HOPPER.get(),
+                dev.oculifelis.ganys.GanysEnd.SPEEDY_HOPPER.get()};
+        boolean[][] expect = {{true, false}, {false, true}, {true, true}};
+        for (int i = 0; i < blocks.length; i++) {
+            BlockPos pos = helper.absolutePos(new BlockPos(1 + 2 * i, 1, 1));
+            level.setBlock(pos, blocks[i].defaultBlockState(), 3);
+            if (!(level.getBlockEntity(pos) instanceof dev.oculifelis.ganys.block.FilteringHopperBlockEntity hopper)) {
+                helper.fail(names[i] + " hopper has no block entity");
+                return;
+            }
+            if (hopper.kind().filters > 0) hopper.filters().setItem(0, new ItemStack(Items.DIAMOND));
+            helper.assertTrue(hopper.passes(new ItemStack(Items.DIAMOND)) == expect[i][0], names[i] + " hopper got the filtered item wrong");
+            helper.assertTrue(hopper.passes(new ItemStack(Items.DIRT)) == expect[i][1], names[i] + " hopper got an unfiltered item wrong");
+            helper.assertTrue(level.getCapability(Capabilities.Item.BLOCK, pos, null) != null, names[i] + " hopper has no item handler");
+        }
+        helper.succeed();
+    }
+
+    /** The binder stands on the face it was placed against and reaches its owner's inventory only while the owner is online. */
+    static void inventoryBinder(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        dev.oculifelis.ganys.block.InventoryBinderBlock block = dev.oculifelis.ganys.GanysEnd.INVENTORY_BINDER.get();
+        ServerPlayer owner = FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(UUID.randomUUID(), "ganys_binder"));
+        ItemStack stack = new ItemStack(block);
+        BlockState state = block.getStateForPlacement(new net.minecraft.world.item.context.BlockPlaceContext(level, owner,
+                net.minecraft.world.InteractionHand.MAIN_HAND, stack,
+                new BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos), net.minecraft.core.Direction.NORTH, pos.south(), false)));
+        helper.assertTrue(state.getValue(dev.oculifelis.ganys.block.InventoryBinderBlock.FACING) == net.minecraft.core.Direction.NORTH,
+                "binder placed on a north face does not face north");
+        helper.assertTrue(state.getShape(level, pos).bounds().maxZ == 1.0, "north binder does not stand on the south side of its space");
+        level.setBlock(pos, state, 3);
+        block.setPlacedBy(level, pos, state, owner, stack);
+        if (!(level.getBlockEntity(pos) instanceof dev.oculifelis.ganys.block.InventoryBinderBlockEntity binder)) {
+            helper.fail("binder has no block entity");
+            return;
+        }
+        helper.assertTrue(owner.getUUID().equals(binder.getOwner()), "placer does not own the binder");
+        helper.assertTrue(binder.inventory() == null, "binder reaches an offline owner's inventory");
+        dev.oculifelis.ganys.block.OnlinePlayers.standIn(owner);
+        try {
+            var items = level.getCapability(Capabilities.Item.BLOCK, pos, null);
+            helper.assertTrue(items != null && items.size() == 36, "binder does not show the owner's 36 main slots");
+            try (net.neoforged.neoforge.transfer.transaction.Transaction tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+                helper.assertTrue(items.insert(net.neoforged.neoforge.transfer.item.ItemResource.of(Items.DIAMOND), 5, tx) == 5, "binder did not take diamonds");
+                tx.commit();
+            }
+            helper.assertTrue(owner.getInventory().countItem(Items.DIAMOND) == 5, "diamonds did not reach the owner");
+        } finally {
+            dev.oculifelis.ganys.block.OnlinePlayers.forget(owner);
+        }
+        helper.succeed();
+    }
 
     /** The clock stands two blocks tall, its hands read the 24-hour dial, and the gems wind the day to dusk or back to dawn. */
     static void timeManipulator(GameTestHelper helper) {

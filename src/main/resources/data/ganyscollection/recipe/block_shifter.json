@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "shifters"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yzy",
+    "wxw",
+    "ywy"
+  ],
+  "key": {
+    "x": "ganyscollection:ender_pearl_block",
+    "y": "minecraft:gold_ingot",
+    "z": "minecraft:redstone",
+    "w": "#c:glass_blocks"
+  },
+  "result": {
+    "id": "ganyscollection:block_shifter",
+    "count": 1
+  }
+}

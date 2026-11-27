@@ -91,6 +91,19 @@
     "ganyscollection:organic_matter_compressor",
     "ganyscollection:volcanic_furnace",
     "ganyscollection:thermal_smelter",
-    "ganyscollection:magmatic_centrifuge"
+    "ganyscollection:magmatic_centrifuge",
+    "ganyscollection:basic_filtering_hopper",
+    "ganyscollection:exclusive_filtering_hopper",
+    "ganyscollection:speedy_hopper",
+    "ganyscollection:speedy_basic_filtering_hopper",
+    "ganyscollection:speedy_exclusive_filtering_hopper",
+    "ganyscollection:advanced_filtering_hopper",
+    "ganyscollection:advanced_exclusive_filtering_hopper",
+    "ganyscollection:creative_speedy_hopper",
+    "ganyscollection:block_shifter",
+    "ganyscollection:entity_shifter",
+    "ganyscollection:ender_toggler",
+    "ganyscollection:infinite_water_source",
+    "ganyscollection:inventory_binder"
   ]
 }
