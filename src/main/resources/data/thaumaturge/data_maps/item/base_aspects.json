@@ -452,6 +452,108 @@
         "aspect": "thaumaturge:machina",
         "amount": 1
       }
+    ],
+    "ganyscollection:volcanic_furnace": [
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 3
+      }
+    ],
+    "ganyscollection:thermal_smelter": [
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 3
+      }
+    ],
+    "ganyscollection:magmatic_centrifuge": [
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 2
+      }
+    ],
+    "ganyscollection:market": [
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:humanus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 2
+      }
+    ],
+    "ganyscollection:time_manipulator": [
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 3
+      }
+    ],
+    "ganyscollection:infused_gem_night": [
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 1
+      }
+    ],
+    "ganyscollection:infused_gem_day": [
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      }
     ]
   }
 }

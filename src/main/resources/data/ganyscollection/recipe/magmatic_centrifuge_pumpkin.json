@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": "minecraft:pumpkin",
+  "second": "minecraft:pumpkin",
+  "results": [
+    {
+      "id": "minecraft:pumpkin_seeds",
+      "count": 12
+    }
+  ]
+}

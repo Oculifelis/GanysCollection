@@ -54,6 +54,7 @@ public final class GanysEvents {
             e.register(EnderFurnaceFuel.DATA_MAP);
             e.register(dev.oculifelis.ganys.SpawnerUpgrade.DATA_MAP);
             e.register(dev.oculifelis.ganys.OrganicMatter.DATA_MAP);
+            e.register(VolcanicMelting.DATA_MAP);
         });
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) ->
                 e.put(GanysSurface.BLAZE_GOLEM.get(), dev.oculifelis.ganys.entity.BlazeGolem.createAttributes().build()));
@@ -63,6 +64,12 @@ public final class GanysEvents {
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysWorks.ENDER_FURNACE_ENTITY.get(), (be, side) -> side == null ? VanillaContainerWrapper.of(be) : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(be, side));
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysWorks.WORK_TABLE_ENTITY.get(), (be, side) -> VanillaContainerWrapper.of(be));
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysMachines.ORGANIC_MATTER_COMPRESSOR_ENTITY.get(), (be, side) -> side == null ? VanillaContainerWrapper.of(be) : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(be, side));
+            e.registerBlockEntity(Capabilities.Item.BLOCK, GanysMachines.VOLCANIC_FURNACE_ENTITY.get(), (be, side) -> side == null ? VanillaContainerWrapper.of(be) : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(be, side));
+            e.registerBlockEntity(Capabilities.Item.BLOCK, GanysMachines.THERMAL_SMELTER_ENTITY.get(), (be, side) -> side == null ? VanillaContainerWrapper.of(be) : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(be, side));
+            e.registerBlockEntity(Capabilities.Item.BLOCK, GanysMachines.MAGMATIC_CENTRIFUGE_ENTITY.get(), (be, side) -> side == null ? VanillaContainerWrapper.of(be) : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(be, side));
+            e.registerBlockEntity(Capabilities.Item.BLOCK, GanysMachines.MARKET_ENTITY.get(), (be, side) -> side == null ? VanillaContainerWrapper.of(be) : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(be, side));
+            e.registerBlockEntity(Capabilities.Fluid.BLOCK, GanysMachines.VOLCANIC_FURNACE_ENTITY.get(), (be, side) -> be.tank());
+            e.registerBlockEntity(Capabilities.Fluid.BLOCK, GanysMachines.MAGMATIC_CENTRIFUGE_ENTITY.get(), (be, side) -> be.tank());
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysSurface.ANCHORED_ENDER_CHEST_ENTITY.get(),
                     (be, side) -> be.ender() != null ? VanillaContainerWrapper.of(be) : null);
             e.registerBlockEntity(Capabilities.Item.BLOCK, GanysSurface.CHEST_PROPELLANT_ENTITY.get(), (be, side) -> {

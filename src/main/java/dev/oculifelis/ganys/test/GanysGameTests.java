@@ -171,7 +171,12 @@ public final class GanysGameTests {
             Map.entry("organic_matter_compressor", GanysGameTests::organicMatterCompressor),
             Map.entry("analysers", GanysGameTests::analysers),
             Map.entry("wither_shrub_patches", GanysGameTests::witherShrubPatches),
-            Map.entry("feature_toggle_drops_recipe", GanysGameTests::featureToggle));
+            Map.entry("feature_toggle_drops_recipe", GanysGameTests::featureToggle),
+            Map.entry("volcanic_furnace", GanysGameTests::volcanicFurnace),
+            Map.entry("thermal_smelter", GanysGameTests::thermalSmelter),
+            Map.entry("magmatic_centrifuge", GanysGameTests::magmaticCentrifuge),
+            Map.entry("market", GanysGameTests::market),
+            Map.entry("time_manipulator", GanysGameTests::timeManipulator));
 
     private GanysGameTests() {
     }
@@ -819,6 +824,200 @@ public final class GanysGameTests {
         helper.assertTrue(craft(helper, packGrid(cobble, new ItemStack(Items.STONE))).isEmpty(), "packed without a plank");
         helper.assertTrue(craft(helper, packGrid(new ItemStack(Items.TOTEM_OF_UNDYING), new ItemStack(Items.OAK_PLANKS))).isEmpty(),
                 "packed an item that does not stack");
+        helper.succeed();
+    }
+
+    /** Melting amounts come from the data map, melted lava fills a bucket, and the furnace lights while it holds lava. */
+    static void volcanicFurnace(GameTestHelper helper) {
+        helper.assertTrue(dev.oculifelis.ganys.VolcanicMelting.amount(new ItemStack(Items.NETHERRACK)) == 35, "netherrack melt amount wrong");
+        helper.assertTrue(dev.oculifelis.ganys.VolcanicMelting.amount(new ItemStack(Items.OAK_PLANKS)) == 5, "planks tag melt amount wrong");
+        helper.assertTrue(dev.oculifelis.ganys.VolcanicMelting.amount(new ItemStack(Items.SNOWBALL)) == 0, "snowball melts");
+        helper.assertTrue(dev.oculifelis.ganys.VolcanicMelting.amount(new ItemStack(Items.COBBLESTONE)) == 16, "default melt amount wrong");
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlock(pos, GanysMachines.VOLCANIC_FURNACE.get().defaultBlockState(), 3);
+        if (!(level.getBlockEntity(pos) instanceof dev.oculifelis.ganys.block.VolcanicFurnaceBlockEntity be)) {
+            helper.fail("volcanic furnace has no block entity");
+            return;
+        }
+        be.tank().set(990);
+        be.setItem(dev.oculifelis.ganys.block.VolcanicFurnaceBlockEntity.MELT, new ItemStack(Items.NETHERRACK));
+        be.setItem(dev.oculifelis.ganys.block.VolcanicFurnaceBlockEntity.BUCKET, new ItemStack(Items.BUCKET));
+        for (int i = 0; i < 60; i++)
+            dev.oculifelis.ganys.block.VolcanicFurnaceBlockEntity.serverTick(level, pos, level.getBlockState(pos), be);
+        helper.assertTrue(be.getItem(dev.oculifelis.ganys.block.VolcanicFurnaceBlockEntity.MELT).isEmpty(), "netherrack not melted");
+        helper.assertTrue(be.getItem(dev.oculifelis.ganys.block.VolcanicFurnaceBlockEntity.OUTPUT).is(Items.LAVA_BUCKET), "bucket not filled");
+        helper.assertTrue(be.tank().amount() == 25, "tank should hold 25 mB, holds " + be.tank().amount());
+        helper.assertTrue(level.getBlockState(pos).getValue(dev.oculifelis.ganys.block.NetherMachineBlock.LIT), "furnace not lit with lava inside");
+        helper.succeed();
+    }
+
+    /** One lava source beside the smelter cooks in 1200 ticks; six sides would take 700. */
+    static void thermalSmelter(GameTestHelper helper) {
+        helper.assertTrue(dev.oculifelis.ganys.block.ThermalSmelterBlockEntity.smeltTime(6) == 700, "six-side time wrong");
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
+        level.setBlock(pos, GanysMachines.THERMAL_SMELTER.get().defaultBlockState(), 3);
+        if (!(level.getBlockEntity(pos) instanceof dev.oculifelis.ganys.block.ThermalSmelterBlockEntity be)) {
+            helper.fail("thermal smelter has no block entity");
+            return;
+        }
+        be.setItem(dev.oculifelis.ganys.block.ThermalSmelterBlockEntity.INPUT, new ItemStack(Items.RAW_IRON, 2));
+        for (int i = 0; i < 20; i++)
+            dev.oculifelis.ganys.block.ThermalSmelterBlockEntity.serverTick(level, pos, level.getBlockState(pos), be);
+        helper.assertTrue(be.cookTime() == 0, "smelter cooks without lava");
+        level.setBlock(pos.east(), Blocks.LAVA.defaultBlockState(), 2);
+        int ticks = 0;
+        while (be.getItem(dev.oculifelis.ganys.block.ThermalSmelterBlockEntity.OUTPUT).isEmpty() && ticks < 2000) {
+            dev.oculifelis.ganys.block.ThermalSmelterBlockEntity.serverTick(level, pos, level.getBlockState(pos), be);
+            ticks++;
+        }
+        level.setBlock(pos.east(), Blocks.AIR.defaultBlockState(), 2);
+        helper.assertTrue(be.getItem(dev.oculifelis.ganys.block.ThermalSmelterBlockEntity.OUTPUT).is(Items.IRON_INGOT), "raw iron not smelted");
+        helper.assertTrue(be.speed() == 1, "smelter should see one lava side, sees " + be.speed());
+        helper.assertTrue(ticks >= 1200 && ticks <= 1206, "smelt took " + ticks + " ticks, expected about 1200");
+        helper.succeed();
+    }
+
+    /** Sand and sand spin into two glass in three turns (1080 ticks) for 100 mB; inputs work in either order. */
+    static void magmaticCentrifuge(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(3, 1, 3));
+        level.setBlock(pos, GanysMachines.MAGMATIC_CENTRIFUGE.get().defaultBlockState(), 3);
+        if (!(level.getBlockEntity(pos) instanceof dev.oculifelis.ganys.block.MagmaticCentrifugeBlockEntity be)) {
+            helper.fail("centrifuge has no block entity");
+            return;
+        }
+        int first = dev.oculifelis.ganys.block.MagmaticCentrifugeBlockEntity.MATERIAL_1;
+        int second = dev.oculifelis.ganys.block.MagmaticCentrifugeBlockEntity.MATERIAL_2;
+        int results = dev.oculifelis.ganys.block.MagmaticCentrifugeBlockEntity.FIRST_RESULT;
+        be.setItem(dev.oculifelis.ganys.block.MagmaticCentrifugeBlockEntity.FULL_BUCKET, new ItemStack(Items.LAVA_BUCKET));
+        be.setItem(first, new ItemStack(Items.SAND));
+        be.setItem(second, new ItemStack(Items.SAND));
+        for (int i = 0; i < 1079; i++)
+            dev.oculifelis.ganys.block.MagmaticCentrifugeBlockEntity.serverTick(level, pos, level.getBlockState(pos), be);
+        helper.assertTrue(be.getItem(results).isEmpty(), "centrifuge finished early");
+        dev.oculifelis.ganys.block.MagmaticCentrifugeBlockEntity.serverTick(level, pos, level.getBlockState(pos), be);
+        helper.assertTrue(be.getItem(results).is(Items.GLASS) && be.getItem(results).getCount() == 2, "sand did not spin into 2 glass");
+        helper.assertTrue(be.tank().amount() == 900, "lava use wrong, tank holds " + be.tank().amount());
+        helper.assertTrue(be.getItem(dev.oculifelis.ganys.block.MagmaticCentrifugeBlockEntity.EMPTY_BUCKET).is(Items.BUCKET), "empty bucket missing");
+        helper.assertTrue(be.getItem(first).isEmpty() && be.getItem(second).isEmpty(), "inputs not used");
+        be.setItem(first, new ItemStack(Items.BLAZE_POWDER));
+        be.setItem(second, new ItemStack(Items.COAL));
+        for (int i = 0; i < 1080; i++)
+            dev.oculifelis.ganys.block.MagmaticCentrifugeBlockEntity.serverTick(level, pos, level.getBlockState(pos), be);
+        boolean gunpowder = false;
+        for (int i = results; i < results + 4; i++) gunpowder |= be.getItem(i).is(Items.GUNPOWDER);
+        helper.assertTrue(gunpowder, "reversed inputs did not make gunpowder");
+        helper.succeed();
+    }
+
+    /** The market stands two blocks tall, sells from the owner's ender chest, banks the payment there, and breaks as one. */
+    static void market(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 4));
+        dev.oculifelis.ganys.block.MarketBlock block = GanysMachines.MARKET.get();
+        BlockState state = block.defaultBlockState();
+        level.setBlock(pos, state, 3);
+        ServerPlayer owner = FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(UUID.randomUUID(), "ganys_merchant"));
+        dev.oculifelis.ganys.block.OnlinePlayers.standIn(owner);
+        try {
+            block.setPlacedBy(level, pos, state, owner, new ItemStack(block));
+            BlockState upper = level.getBlockState(pos.above());
+            helper.assertTrue(upper.is(block) && upper.getValue(dev.oculifelis.ganys.block.MarketBlock.HALF)
+                    == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER, "market upper half missing");
+            if (!(level.getBlockEntity(pos) instanceof dev.oculifelis.ganys.block.MarketBlockEntity market)) {
+                helper.fail("market has no block entity");
+                return;
+            }
+            helper.assertTrue(market.isOwner(owner), "placer does not own the market");
+            helper.assertTrue(level.getBlockEntity(pos.above()) == null, "upper half has its own block entity");
+            // the owner sets the product and price through the ghost slots
+            dev.oculifelis.ganys.menu.MarketMenu menu = new dev.oculifelis.ganys.menu.MarketMenu(0, owner.getInventory(), market,
+                    new net.minecraft.world.inventory.SimpleContainerData(1) {{ set(0, 1); }});
+            menu.setCarried(new ItemStack(Items.DIAMOND));
+            menu.clicked(dev.oculifelis.ganys.block.MarketBlockEntity.PRODUCT, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, owner);
+            menu.setCarried(new ItemStack(Items.EMERALD, 3));
+            menu.clicked(dev.oculifelis.ganys.block.MarketBlockEntity.FIRST_PRICE, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, owner);
+            helper.assertTrue(menu.getCarried().getCount() == 3, "ghost slot took the carried stack");
+            menu.setCarried(ItemStack.EMPTY);
+            helper.assertTrue(market.getItem(dev.oculifelis.ganys.block.MarketBlockEntity.PRODUCT).is(Items.DIAMOND), "product not set");
+            helper.assertTrue(market.getItem(dev.oculifelis.ganys.block.MarketBlockEntity.FIRST_PRICE).getCount() == 3, "price not set");
+            helper.assertFalse(market.canPlaceItem(dev.oculifelis.ganys.block.MarketBlockEntity.FIRST_PAYMENT, new ItemStack(Items.DIRT)), "market takes the wrong payment");
+            owner.getEnderChestInventory().setItem(0, new ItemStack(Items.DIAMOND, 2));
+            market.setItem(dev.oculifelis.ganys.block.MarketBlockEntity.FIRST_PAYMENT, new ItemStack(Items.EMERALD, 5));
+            BlockState lower = level.getBlockState(pos);
+            dev.oculifelis.ganys.block.MarketBlockEntity.serverTick(level, pos, lower, market);
+            dev.oculifelis.ganys.block.MarketBlockEntity.serverTick(level, pos, lower, market);
+            helper.assertTrue(market.getItem(dev.oculifelis.ganys.block.MarketBlockEntity.PURCHASE).is(Items.DIAMOND), "nothing was sold");
+            helper.assertTrue(market.getItem(dev.oculifelis.ganys.block.MarketBlockEntity.FIRST_PAYMENT).getCount() == 2, "payment not taken");
+            int diamonds = 0, emeralds = 0;
+            for (int i = 0; i < owner.getEnderChestInventory().getContainerSize(); i++) {
+                ItemStack s = owner.getEnderChestInventory().getItem(i);
+                if (s.is(Items.DIAMOND)) diamonds += s.getCount();
+                if (s.is(Items.EMERALD)) emeralds += s.getCount();
+            }
+            helper.assertTrue(diamonds == 1, "stock not taken from the ender chest");
+            helper.assertTrue(emeralds == 3, "payment not banked in the ender chest");
+            level.removeBlock(pos, false);
+            helper.assertTrue(level.getBlockState(pos.above()).isAir(), "upper half stayed after the lower half broke");
+        } finally {
+            dev.oculifelis.ganys.block.OnlinePlayers.forget(owner);
+        }
+        helper.succeed();
+    }
+
+
+    /** The clock stands two blocks tall, its hands read the 24-hour dial, and the gems wind the day to dusk or back to dawn. */
+    static void timeManipulator(GameTestHelper helper) {
+        helper.assertTrue(dev.oculifelis.ganys.block.TimeManipulatorBlockEntity.hourAngle(18000) == 0.0F, "midnight hour hand not at the top");
+        helper.assertTrue(dev.oculifelis.ganys.block.TimeManipulatorBlockEntity.hourAngle(6000) == 180.0F, "noon hour hand not at the bottom");
+        helper.assertTrue(dev.oculifelis.ganys.block.TimeManipulatorBlockEntity.minuteAngle(6000) == 0.0F, "noon minute hand not at the top");
+        helper.assertTrue(dev.oculifelis.ganys.block.TimeManipulatorBlockEntity.hourAngle(1500) == 112.5F, "7:30 hour hand wrong");
+        helper.assertTrue(dev.oculifelis.ganys.block.TimeManipulatorBlockEntity.minuteAngle(1500) == 180.0F, "7:30 minute hand wrong");
+        helper.assertTrue(dev.oculifelis.ganys.block.TimeManipulatorBlockEntity.hourAngle(12500) == 277.5F, "18:30 hour hand wrong");
+        helper.assertTrue(dev.oculifelis.ganys.block.TimeManipulatorBlockEntity.minuteAngle(12500) == 180.0F, "18:30 minute hand wrong");
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(4, 1, 2));
+        dev.oculifelis.ganys.block.TimeManipulatorBlock block = GanysMachines.TIME_MANIPULATOR.get();
+        BlockState state = block.defaultBlockState();
+        level.setBlock(pos, state, 3);
+        block.setPlacedBy(level, pos, state, null, new ItemStack(block));
+        BlockState upper = level.getBlockState(pos.above());
+        helper.assertTrue(upper.is(block) && upper.getValue(dev.oculifelis.ganys.block.TimeManipulatorBlock.HALF)
+                == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER, "clock upper half missing");
+        if (!(level.getBlockEntity(pos) instanceof dev.oculifelis.ganys.block.TimeManipulatorBlockEntity clock)) {
+            helper.fail("clock has no block entity");
+            return;
+        }
+        helper.assertTrue(level.getBlockEntity(pos.above()) == null, "upper half has its own block entity");
+        helper.assertFalse(clock.infuse(new ItemStack(Items.DIAMOND)), "a diamond winds the clock");
+        if (level.dimension() == net.minecraft.world.level.Level.OVERWORLD) {
+            var holder = dev.oculifelis.ganys.block.TimeManipulatorBlockEntity.overworldClock(level).orElseThrow();
+            long before = level.clockManager().getTotalTicks(holder);
+            long day = 5 * 24000L;
+            try {
+                level.clockManager().setTotalTicks(holder, day + 12400);
+                helper.assertTrue(clock.infuse(new ItemStack(GanysMachines.INFUSED_GEM_NIGHT.get())) && clock.advancing(), "night gem did not start the clock");
+                for (int i = 0; i < 5; i++)
+                    dev.oculifelis.ganys.block.TimeManipulatorBlockEntity.serverTick(level, pos, level.getBlockState(pos), clock);
+                helper.assertTrue(level.clockManager().getTotalTicks(holder) == day + 12500, "night gem did not stop at dusk: "
+                        + level.clockManager().getTotalTicks(holder));
+                helper.assertFalse(clock.active(), "clock still turning after dusk");
+                level.clockManager().setTotalTicks(holder, day + 120);
+                helper.assertTrue(clock.infuse(new ItemStack(GanysMachines.INFUSED_GEM_DAY.get())) && clock.reverting(), "day gem did not start the clock");
+                dev.oculifelis.ganys.block.TimeManipulatorBlockEntity.serverTick(level, pos, level.getBlockState(pos), clock);
+                helper.assertTrue(level.clockManager().getTotalTicks(holder) == day + 70, "day gem should turn back 50 ticks");
+                for (int i = 0; i < 4; i++)
+                    dev.oculifelis.ganys.block.TimeManipulatorBlockEntity.serverTick(level, pos, level.getBlockState(pos), clock);
+                helper.assertTrue(level.clockManager().getTotalTicks(holder) == day, "day gem did not stop at dawn of the same day");
+                helper.assertFalse(clock.active(), "clock still turning after dawn");
+            } finally {
+                level.clockManager().setTotalTicks(holder, before);
+            }
+        }
+        level.removeBlock(pos, false);
+        helper.assertTrue(level.getBlockState(pos.above()).isAir(), "upper half stayed after the lower half broke");
         helper.succeed();
     }
 

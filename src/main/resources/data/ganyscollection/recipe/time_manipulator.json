@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "time_manipulator"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "zyz",
+    "yxy",
+    "zyz"
+  ],
+  "key": {
+    "x": "minecraft:dragon_egg",
+    "y": "minecraft:spruce_planks",
+    "z": "minecraft:gold_block"
+  },
+  "result": {
+    "id": "ganyscollection:time_manipulator",
+    "count": 1
+  }
+}

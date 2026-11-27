@@ -88,6 +88,9 @@
     "ganyscollection:dislocator",
     "ganyscollection:sensoring_dislocator",
     "ganyscollection:cubic_sensoring_dislocator",
-    "ganyscollection:organic_matter_compressor"
+    "ganyscollection:organic_matter_compressor",
+    "ganyscollection:volcanic_furnace",
+    "ganyscollection:thermal_smelter",
+    "ganyscollection:magmatic_centrifuge"
   ]
 }

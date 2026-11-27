@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "market"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "yzy",
+    "waw"
+  ],
+  "key": {
+    "x": "#minecraft:planks",
+    "y": "minecraft:item_frame",
+    "z": "#ganyscollection:item_displays",
+    "w": "minecraft:stone",
+    "a": "minecraft:chiseled_stone_bricks"
+  },
+  "result": {
+    "id": "ganyscollection:market",
+    "count": 1
+  }
+}

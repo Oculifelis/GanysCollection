@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "time_manipulator"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yyy",
+    "yxy",
+    "yyy"
+  ],
+  "key": {
+    "x": "minecraft:clock",
+    "y": "#minecraft:small_flowers"
+  },
+  "result": {
+    "id": "ganyscollection:infused_gem_day",
+    "count": 4
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "thermal_smelter"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "yzy"
+  ],
+  "key": {
+    "x": "minecraft:coal",
+    "y": "minecraft:lava_bucket",
+    "z": "minecraft:furnace"
+  },
+  "result": {
+    "id": "ganyscollection:thermal_smelter",
+    "count": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "zyz",
+    "wxw",
+    "zyz"
+  ],
+  "key": {
+    "x": "minecraft:obsidian",
+    "y": "minecraft:nether_bricks",
+    "z": "minecraft:blaze_rod",
+    "w": "#c:glass_blocks"
+  },
+  "result": {
+    "id": "ganyscollection:magmatic_centrifuge",
+    "count": 1
+  }
+}

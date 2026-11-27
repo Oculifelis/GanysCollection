@@ -6,7 +6,17 @@ import dev.oculifelis.ganys.block.DislocatorBlockEntity;
 import dev.oculifelis.ganys.block.ExtendedSpawnerBlock;
 import dev.oculifelis.ganys.block.ExtendedSpawnerBlockEntity;
 import dev.oculifelis.ganys.block.OrganicMatterCompressorBlock;
+import dev.oculifelis.ganys.block.MagmaticCentrifugeBlock;
+import dev.oculifelis.ganys.block.MagmaticCentrifugeBlockEntity;
+import dev.oculifelis.ganys.block.NetherMachineBlock;
 import dev.oculifelis.ganys.block.OrganicMatterCompressorBlockEntity;
+import dev.oculifelis.ganys.block.ThermalSmelterBlock;
+import dev.oculifelis.ganys.block.ThermalSmelterBlockEntity;
+import dev.oculifelis.ganys.block.VolcanicFurnaceBlock;
+import dev.oculifelis.ganys.block.VolcanicFurnaceBlockEntity;
+import dev.oculifelis.ganys.menu.MagmaticCentrifugeMenu;
+import dev.oculifelis.ganys.menu.ThermalSmelterMenu;
+import dev.oculifelis.ganys.menu.VolcanicFurnaceMenu;
 import dev.oculifelis.ganys.item.GearalyserItem;
 import dev.oculifelis.ganys.item.HorsalyserItem;
 import dev.oculifelis.ganys.item.SkeletonSpawnerItem;
@@ -33,7 +43,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Spawners and their upgrades, dislocators, the organic matter compressor, the analysers and wither shrub generation. */
+/** Spawners and their upgrades, the Nether machines, dislocators, the organic matter compressor, the analysers and wither shrub generation. */
 public final class GanysMachines {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(GanysCollection.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(GanysCollection.MOD_ID);
@@ -61,6 +71,50 @@ public final class GanysMachines {
             p -> new SkeletonSpawnerItem(p, () -> EntityType.SKELETON));
     public static final DeferredItem<SkeletonSpawnerItem> WITHER_SKELETON_SPAWNER = ITEMS.registerItem("wither_skeleton_spawner",
             p -> new SkeletonSpawnerItem(p, () -> EntityType.WITHER_SKELETON));
+
+    // Gany's Nether volcanic furnace, thermal smelter and magmatic centrifuge
+    public static final DeferredBlock<VolcanicFurnaceBlock> VOLCANIC_FURNACE = BLOCKS.registerBlock("volcanic_furnace", VolcanicFurnaceBlock::new,
+            () -> Properties.of().mapColor(MapColor.NETHER).strength(3.5F).requiresCorrectToolForDrops().sound(SoundType.STONE)
+                    .lightLevel(s -> s.getValue(NetherMachineBlock.LIT) ? 13 : 0));
+    public static final DeferredItem<BlockItem> VOLCANIC_FURNACE_ITEM = ITEMS.registerSimpleBlockItem(VOLCANIC_FURNACE);
+    public static final Supplier<BlockEntityType<VolcanicFurnaceBlockEntity>> VOLCANIC_FURNACE_ENTITY = BLOCK_ENTITIES.register("volcanic_furnace",
+            () -> new BlockEntityType<>(VolcanicFurnaceBlockEntity::new, VOLCANIC_FURNACE.get()));
+    public static final Supplier<MenuType<VolcanicFurnaceMenu>> VOLCANIC_FURNACE_MENU = MENUS.register("volcanic_furnace",
+            () -> new MenuType<>(VolcanicFurnaceMenu::new, FeatureFlags.VANILLA_SET));
+    public static final DeferredBlock<ThermalSmelterBlock> THERMAL_SMELTER = BLOCKS.registerBlock("thermal_smelter", ThermalSmelterBlock::new,
+            () -> Properties.of().mapColor(MapColor.STONE).strength(2.5F).requiresCorrectToolForDrops().sound(SoundType.STONE)
+                    .lightLevel(s -> s.getValue(NetherMachineBlock.LIT) ? 13 : 0));
+    public static final DeferredItem<BlockItem> THERMAL_SMELTER_ITEM = ITEMS.registerSimpleBlockItem(THERMAL_SMELTER);
+    public static final Supplier<BlockEntityType<ThermalSmelterBlockEntity>> THERMAL_SMELTER_ENTITY = BLOCK_ENTITIES.register("thermal_smelter",
+            () -> new BlockEntityType<>(ThermalSmelterBlockEntity::new, THERMAL_SMELTER.get()));
+    public static final Supplier<MenuType<ThermalSmelterMenu>> THERMAL_SMELTER_MENU = MENUS.register("thermal_smelter",
+            () -> new MenuType<>(ThermalSmelterMenu::new, FeatureFlags.VANILLA_SET));
+    public static final DeferredBlock<MagmaticCentrifugeBlock> MAGMATIC_CENTRIFUGE = BLOCKS.registerBlock("magmatic_centrifuge", MagmaticCentrifugeBlock::new,
+            () -> Properties.of().mapColor(MapColor.GOLD).strength(3.5F).requiresCorrectToolForDrops().sound(SoundType.METAL));
+    public static final DeferredItem<BlockItem> MAGMATIC_CENTRIFUGE_ITEM = ITEMS.registerSimpleBlockItem(MAGMATIC_CENTRIFUGE);
+    public static final Supplier<BlockEntityType<MagmaticCentrifugeBlockEntity>> MAGMATIC_CENTRIFUGE_ENTITY = BLOCK_ENTITIES.register("magmatic_centrifuge",
+            () -> new BlockEntityType<>(MagmaticCentrifugeBlockEntity::new, MAGMATIC_CENTRIFUGE.get()));
+    public static final Supplier<MenuType<MagmaticCentrifugeMenu>> MAGMATIC_CENTRIFUGE_MENU = MENUS.register("magmatic_centrifuge",
+            () -> new MenuType<>(MagmaticCentrifugeMenu::new, FeatureFlags.VANILLA_SET));
+
+    // Gany's Surface market
+    public static final DeferredBlock<dev.oculifelis.ganys.block.MarketBlock> MARKET = BLOCKS.registerBlock("market", dev.oculifelis.ganys.block.MarketBlock::new,
+            () -> Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
+    public static final DeferredItem<BlockItem> MARKET_ITEM = ITEMS.registerSimpleBlockItem(MARKET);
+    public static final Supplier<BlockEntityType<dev.oculifelis.ganys.block.MarketBlockEntity>> MARKET_ENTITY = BLOCK_ENTITIES.register("market",
+            () -> new BlockEntityType<>(dev.oculifelis.ganys.block.MarketBlockEntity::new, MARKET.get()));
+    public static final Supplier<MenuType<dev.oculifelis.ganys.menu.MarketMenu>> MARKET_MENU = MENUS.register("market",
+            () -> new MenuType<>(dev.oculifelis.ganys.menu.MarketMenu::new, FeatureFlags.VANILLA_SET));
+
+    // Gany's End time manipulator and its infused gems
+    public static final DeferredBlock<dev.oculifelis.ganys.block.TimeManipulatorBlock> TIME_MANIPULATOR = BLOCKS.registerBlock("time_manipulator",
+            dev.oculifelis.ganys.block.TimeManipulatorBlock::new,
+            () -> Properties.of().mapColor(MapColor.WOOD).strength(10.0F, 25.0F).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<BlockItem> TIME_MANIPULATOR_ITEM = ITEMS.registerSimpleBlockItem(TIME_MANIPULATOR);
+    public static final Supplier<BlockEntityType<dev.oculifelis.ganys.block.TimeManipulatorBlockEntity>> TIME_MANIPULATOR_ENTITY = BLOCK_ENTITIES.register("time_manipulator",
+            () -> new BlockEntityType<>(dev.oculifelis.ganys.block.TimeManipulatorBlockEntity::new, TIME_MANIPULATOR.get()));
+    public static final DeferredItem<Item> INFUSED_GEM_NIGHT = ITEMS.registerSimpleItem("infused_gem_night", p -> p.stacksTo(16));
+    public static final DeferredItem<Item> INFUSED_GEM_DAY = ITEMS.registerSimpleItem("infused_gem_day", p -> p.stacksTo(16));
 
     // Gany's Surface dislocators
     public static final DeferredItem<Item> OBSIDIAN_HEAD = ITEMS.registerSimpleItem("obsidian_head", p -> p.stacksTo(16));
