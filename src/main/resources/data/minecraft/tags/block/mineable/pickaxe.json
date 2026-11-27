@@ -83,6 +83,11 @@
     "ganyscollection:endstone_tile_wall",
     "ganyscollection:ender_furnace",
     "ganyscollection:dense_lava_cell",
-    "ganyscollection:focused_lava_cell"
+    "ganyscollection:focused_lava_cell",
+    "ganyscollection:extended_spawner",
+    "ganyscollection:dislocator",
+    "ganyscollection:sensoring_dislocator",
+    "ganyscollection:cubic_sensoring_dislocator",
+    "ganyscollection:organic_matter_compressor"
   ]
 }

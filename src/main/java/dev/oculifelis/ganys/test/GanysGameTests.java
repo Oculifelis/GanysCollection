@@ -1,6 +1,18 @@
 package dev.oculifelis.ganys.test;
 
 import dev.oculifelis.ganys.GanysCollection;
+import dev.oculifelis.ganys.GanysMachines;
+import dev.oculifelis.ganys.OrganicMatter;
+import dev.oculifelis.ganys.SpawnerUpgrade;
+import dev.oculifelis.ganys.block.DislocatorBlock;
+import dev.oculifelis.ganys.block.DislocatorBlockEntity;
+import dev.oculifelis.ganys.block.ExtendedSpawnerBlock;
+import dev.oculifelis.ganys.block.ExtendedSpawnerBlockEntity;
+import dev.oculifelis.ganys.block.OrganicMatterCompressorBlockEntity;
+import dev.oculifelis.ganys.item.GearalyserItem;
+import dev.oculifelis.ganys.item.HorsalyserItem;
+import dev.oculifelis.ganys.item.SkeletonSpawnerItem;
+import dev.oculifelis.ganys.world.WitherShrubFeature;
 import dev.oculifelis.ganys.EnderFurnaceFuel;
 import dev.oculifelis.ganys.GanysWorks;
 import dev.oculifelis.ganys.block.EnderFurnaceBlock;
@@ -153,6 +165,12 @@ public final class GanysGameTests {
             Map.entry("lava_cells", GanysGameTests::lavaCells),
             Map.entry("village_finder", GanysGameTests::villageFinder),
             Map.entry("wither_seed_loot", GanysGameTests::witherSeedLoot),
+            Map.entry("extended_spawner", GanysGameTests::extendedSpawner),
+            Map.entry("skeleton_spawners", GanysGameTests::skeletonSpawners),
+            Map.entry("dislocators", GanysGameTests::dislocators),
+            Map.entry("organic_matter_compressor", GanysGameTests::organicMatterCompressor),
+            Map.entry("analysers", GanysGameTests::analysers),
+            Map.entry("wither_shrub_patches", GanysGameTests::witherShrubPatches),
             Map.entry("feature_toggle_drops_recipe", GanysGameTests::featureToggle));
 
     private GanysGameTests() {
@@ -951,6 +969,162 @@ public final class GanysGameTests {
                 "fortress loot modifier missing");
         var table = server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, GanysCollection.id("chests/wither_seeds")));
         helper.assertTrue(table != net.minecraft.world.level.storage.loot.LootTable.EMPTY, "wither seed table missing");
+        helper.succeed();
+    }
+
+    private static boolean key(net.minecraft.network.chat.Component c, String suffix) {
+        return c.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t && t.getKey().endsWith(suffix);
+    }
+
+    /** A coal upgrade turns a vanilla spawner into an extended one; tiers go in order and options need free slots. */
+    static void extendedSpawner(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        level.setBlock(pos, Blocks.SPAWNER.defaultBlockState(), 3);
+        if (level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SpawnerBlockEntity old)
+            old.setEntityId(EntityType.PIG, level.getRandom());
+        ItemStack coal = new ItemStack(GanysMachines.SPAWNER_UPGRADES.get(SpawnerUpgrade.Kind.TIER_0).get());
+        helper.assertTrue(SpawnerUpgrade.of(coal) == SpawnerUpgrade.Kind.TIER_0, "upgrade data map missing");
+        helper.assertTrue(ExtendedSpawnerBlock.convert(level, pos, null, coal), "coal upgrade did not convert the spawner");
+        if (!(level.getBlockEntity(pos) instanceof ExtendedSpawnerBlockEntity be)) {
+            helper.fail("extended spawner has no block entity");
+            return;
+        }
+        helper.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.PIG).equals(be.mob()),
+                "converted spawner lost its mob");
+        helper.assertTrue(be.slots() == 0 && be.spawnCount() == 4, "tier 0 spawner has the wrong stats");
+        helper.assertFalse(be.apply(SpawnerUpgrade.Kind.TIER_2, ItemStack.EMPTY), "tier 2 went on before tier 1");
+        helper.assertFalse(be.apply(SpawnerUpgrade.Kind.QUANTITY, ItemStack.EMPTY), "option went on with no free slot");
+        helper.assertTrue(be.apply(SpawnerUpgrade.Kind.TIER_1,
+                new ItemStack(GanysMachines.SPAWNER_UPGRADES.get(SpawnerUpgrade.Kind.TIER_1).get())), "tier 1 refused");
+        helper.assertTrue(be.slots() == 2, "tier 1 does not give 2 slots");
+        helper.assertTrue(be.apply(SpawnerUpgrade.Kind.IGNORE_CONDITIONS,
+                new ItemStack(GanysMachines.SPAWNER_UPGRADES.get(SpawnerUpgrade.Kind.IGNORE_CONDITIONS).get())), "option refused");
+        helper.assertFalse(be.apply(SpawnerUpgrade.Kind.IGNORE_CONDITIONS, ItemStack.EMPTY), "a single option went on twice");
+        helper.assertTrue(be.apply(SpawnerUpgrade.Kind.QUANTITY,
+                new ItemStack(GanysMachines.SPAWNER_UPGRADES.get(SpawnerUpgrade.Kind.QUANTITY).get())), "quantity refused");
+        helper.assertTrue(be.spawnCount() == 5 && be.slotsUsed() == 2, "quantity did not add a spawn");
+        helper.assertFalse(be.apply(SpawnerUpgrade.Kind.RANGE, ItemStack.EMPTY), "option went on with every slot used");
+        int spawned = 0;
+        for (int i = 0; i < 6 && spawned == 0; i++) spawned = be.spawn(level, level.getRandom());
+        helper.assertTrue(spawned > 0, "extended spawner spawned nothing");
+        helper.assertTrue(recipes(helper).byKey(recipeKey("spawner_upgrade_silky")).isPresent(), "silky upgrade recipe missing");
+        helper.succeed();
+    }
+
+    /** The skeleton spawners are items that place a skeleton and a wither skeleton. */
+    static void skeletonSpawners(GameTestHelper helper) {
+        SkeletonSpawnerItem plain = GanysMachines.SKELETON_SPAWNER.get();
+        SkeletonSpawnerItem wither = GanysMachines.WITHER_SKELETON_SPAWNER.get();
+        helper.assertTrue(plain.type() == EntityType.SKELETON && wither.type() == EntityType.WITHER_SKELETON, "spawners hold the wrong mobs");
+        if (helper.getLevel().getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL) {
+            ItemStack stack = new ItemStack(wither);
+            ServerPlayer player = holding(helper, stack);
+            BlockPos floor = helper.absolutePos(new BlockPos(2, 0, 2));
+            wither.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hitTop(floor)));
+            helper.assertEntityPresent(EntityType.WITHER_SKELETON);
+            helper.assertTrue(stack.isEmpty(), "wither skeleton spawner was not used up");
+        }
+        helper.succeed();
+    }
+
+    /** A powered dislocator breaks the block it faces into the chest behind it; a sensitive one waits for its filter. */
+    static void dislocators(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos chest = new BlockPos(1, 1, 1);
+        BlockPos self = new BlockPos(2, 1, 1);
+        BlockPos target = new BlockPos(3, 1, 1);
+        helper.setBlock(chest, Blocks.CHEST);
+        BlockState state = GanysMachines.DISLOCATOR.get().defaultBlockState().setValue(DislocatorBlock.FACING, Direction.EAST);
+        level.setBlock(helper.absolutePos(self), state, 3);
+        helper.setBlock(target, Blocks.DIRT);
+        if (!(level.getBlockEntity(helper.absolutePos(self)) instanceof DislocatorBlockEntity be)) {
+            helper.fail("dislocator has no block entity");
+            return;
+        }
+        be.onRedstone(level, state, true);
+        helper.assertTrue(helper.getBlockState(target).isAir(), "dislocator did not break the block");
+        helper.assertTrue(level.getBlockEntity(helper.absolutePos(chest)) instanceof ChestBlockEntity c && c.getItem(0).is(Items.DIRT),
+                "drop did not go into the chest");
+        BlockState sensing = GanysMachines.SENSORING_DISLOCATOR.get().defaultBlockState().setValue(DislocatorBlock.FACING, Direction.EAST);
+        level.setBlock(helper.absolutePos(self), sensing, 3);
+        helper.setBlock(target, Blocks.STONE);
+        if (!(level.getBlockEntity(helper.absolutePos(self)) instanceof DislocatorBlockEntity s)) {
+            helper.fail("sensitive dislocator has no block entity");
+            return;
+        }
+        s.setFilter(new ItemStack(Items.DIRT));
+        DislocatorBlockEntity.serverTick(level, helper.absolutePos(self), sensing, s);
+        helper.assertBlockPresent(Blocks.STONE, target);
+        helper.setBlock(target, Blocks.DIRT);
+        for (int i = 0; i < 12; i++) DislocatorBlockEntity.serverTick(level, helper.absolutePos(self), sensing, s);
+        helper.assertTrue(helper.getBlockState(target).isAir(), "sensitive dislocator ignored its filter block");
+        helper.assertTrue(recipes(helper).byKey(recipeKey("cubic_sensoring_dislocator")).isPresent(), "cubic dislocator recipe missing");
+        helper.succeed();
+    }
+
+    /** Organic items count as matter from the data map (food falls back to its saturation), and 144 matter and coal press a coal block. */
+    static void organicMatterCompressor(GameTestHelper helper) {
+        helper.assertTrue(OrganicMatter.yield(new ItemStack(Items.CHARCOAL)) == 16, "charcoal yield wrong");
+        helper.assertTrue(OrganicMatter.yield(new ItemStack(Items.OAK_LOG)) == 4, "log tag yield wrong");
+        helper.assertTrue(OrganicMatter.yield(new ItemStack(GanysSurface.BLOCK_OF_POOP.get())) == 18, "poop block yield wrong");
+        helper.assertTrue(OrganicMatter.yield(new ItemStack(Items.BREAD)) > 0, "food fallback gives nothing");
+        helper.assertTrue(OrganicMatter.yield(new ItemStack(Items.COBBLESTONE)) == 0, "cobblestone counts as organic");
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
+        level.setBlock(pos, GanysMachines.ORGANIC_MATTER_COMPRESSOR.get().defaultBlockState(), 3);
+        if (!(level.getBlockEntity(pos) instanceof OrganicMatterCompressorBlockEntity be)) {
+            helper.fail("compressor has no block entity");
+            return;
+        }
+        be.setItem(0, new ItemStack(GanysSurface.BLOCK_OF_POOP.get(), 9));
+        be.setItem(OrganicMatterCompressorBlockEntity.COAL, new ItemStack(Items.COAL, 2));
+        // the height limit reads the position passed in, so run it as if deep underground
+        BlockPos deep = new BlockPos(pos.getX(), -60, pos.getZ());
+        BlockState state = level.getBlockState(pos);
+        for (int i = 0; i < OrganicMatterCompressorBlockEntity.PRESS_TIME + 20; i++)
+            OrganicMatterCompressorBlockEntity.serverTick(level, deep, state, be);
+        helper.assertTrue(be.getItem(OrganicMatterCompressorBlockEntity.OUTPUT).is(Items.COAL_BLOCK), "no coal block pressed");
+        helper.assertTrue(be.getItem(OrganicMatterCompressorBlockEntity.COAL).getCount() == 1, "coal was not used once");
+        helper.assertTrue(be.getItem(0).isEmpty(), "matter use wrong");
+        be.setItem(0, new ItemStack(GanysSurface.BLOCK_OF_POOP.get(), 9));
+        int before = be.getItem(0).getCount();
+        OrganicMatterCompressorBlockEntity.serverTick(level, pos.atY(level.getMaxY() - 1), state, be);
+        helper.assertTrue(be.getItem(0).getCount() == before, "compressor ran above its height limit");
+        helper.succeed();
+    }
+
+    /** The horsalyser reads a horse's stats and the gearalyser reads armour and weapons. */
+    static void analysers(GameTestHelper helper) {
+        var horse = helper.spawn(EntityType.HORSE, new Vec3(2.5, 1.0, 2.5));
+        var lines = HorsalyserItem.analyse(horse);
+        helper.assertTrue(lines.size() == 8 && key(lines.get(0), "header") && key(lines.get(7), "end"), "horsalyser lines wrong");
+        var armour = GearalyserItem.stats(new ItemStack(Items.DIAMOND_CHESTPLATE));
+        helper.assertTrue(armour.stream().anyMatch(c -> key(c, "armour")
+                && ((net.minecraft.network.chat.contents.TranslatableContents) c.getContents()).getArgs()[0].equals(8)), "chestplate armour wrong");
+        var sword = GearalyserItem.stats(new ItemStack(Items.DIAMOND_SWORD));
+        helper.assertTrue(sword.stream().anyMatch(c -> key(c, "damage")), "sword has no damage line");
+        helper.assertTrue(key(GearalyserItem.stats(new ItemStack(Items.STICK)).get(0), "gear"), "stick is not just a gear");
+        helper.assertTrue(recipes(helper).byKey(recipeKey("gearalyser")).isPresent()
+                && recipes(helper).byKey(recipeKey("horsalyser")).isPresent(), "analyser recipes missing");
+        helper.succeed();
+    }
+
+    /** A shrub site needs ground, three air above and lava beside it; it grows on tilled netherrack under glowstone. */
+    static void witherShrubPatches(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos ground = new BlockPos(2, 1, 2);
+        helper.setBlock(ground, Blocks.NETHERRACK);
+        helper.assertFalse(WitherShrubFeature.fits(level, helper.absolutePos(ground)), "site fits with no lava");
+        helper.setBlock(new BlockPos(3, 1, 2), Blocks.LAVA);
+        helper.assertTrue(WitherShrubFeature.fits(level, helper.absolutePos(ground)), "site beside lava does not fit");
+        WitherShrubFeature.grow(level, helper.absolutePos(ground), level.getRandom());
+        helper.assertBlockPresent(GanysBlocks.TILLED_NETHERRACK.get(), ground);
+        helper.assertBlockPresent(GanysBlocks.WITHER_SHRUB.get(), ground.above());
+        helper.assertBlockPresent(Blocks.GLOWSTONE, ground.above(2));
+        var features = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE);
+        helper.assertTrue(features.get(ResourceKey.create(Registries.CONFIGURED_FEATURE, GanysCollection.id("wither_shrub_patches"))).isPresent(),
+                "wither shrub configured feature missing");
         helper.succeed();
     }
 }

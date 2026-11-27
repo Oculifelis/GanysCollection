@@ -16,6 +16,7 @@ public final class GanysTags {
     public static final TagKey<Block> ENDER_FLOWER_SOIL = block("ender_flower_soil");
     public static final TagKey<Block> BLAZING_CACTOID_SOIL = block("blazing_cactoid_soil");
     public static final TagKey<Block> WEEPING_POD_SUPPORTS = block("weeping_pod_supports");
+    public static final TagKey<net.minecraft.world.entity.EntityType<?>> NETHER_ONLY_SPAWNER_MOBS = TagKey.create(Registries.ENTITY_TYPE, GanysCollection.id("nether_only_spawner_mobs"));
     public static final TagKey<Item> FIREPROOF_CHEST_ARMOR = TagKey.create(Registries.ITEM, GanysCollection.id("fireproof_chest_armor"));
     public static final TagKey<Item> POD_FERTILIZERS = TagKey.create(Registries.ITEM, GanysCollection.id("pod_fertilizers"));
     /** Heads that wake a blaze golem when set on two blaze blocks. */

@@ -23,6 +23,11 @@ public final class GanysComponents {
             COMPONENTS.registerComponentType("stored_item", b -> b.persistent(net.minecraft.world.item.ItemStackTemplate.CODEC)
                     .networkSynchronized(net.minecraft.world.item.ItemStackTemplate.STREAM_CODEC));
 
+    /** The mob an extended spawner item places, kept when a silky spawner is broken. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.resources.Identifier>> SPAWNER_MOB =
+            COMPONENTS.registerComponentType("spawner_mob", b -> b.persistent(net.minecraft.resources.Identifier.CODEC)
+                    .networkSynchronized(net.minecraft.resources.Identifier.STREAM_CODEC));
+
     private GanysComponents() {
     }
 }
