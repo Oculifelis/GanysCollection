@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": "minecraft:sand",
+  "second": "minecraft:sand",
+  "results": [
+    {
+      "id": "minecraft:glass",
+      "count": 2
+    }
+  ]
+}

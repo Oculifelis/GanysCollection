@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": "minecraft:bucket",
+  "second": "minecraft:flint",
+  "results": [
+    {
+      "id": "minecraft:iron_ingot",
+      "count": 3
+    }
+  ]
+}

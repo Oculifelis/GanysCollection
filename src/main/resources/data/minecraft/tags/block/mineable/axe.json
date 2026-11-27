@@ -29,6 +29,8 @@
     "ganyscollection:horse_armour_stand",
     "ganyscollection:work_table",
     "ganyscollection:dual_work_table",
-    "ganyscollection:rain_detector"
+    "ganyscollection:rain_detector",
+    "ganyscollection:market",
+    "ganyscollection:time_manipulator"
   ]
 }

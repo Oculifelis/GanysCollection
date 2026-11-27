@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "ganyscollection:block/volcanic_furnace_top",
+    "bottom": "ganyscollection:block/volcanic_furnace_bottom",
+    "side": "ganyscollection:block/volcanic_furnace_side",
+    "front": "ganyscollection:block/volcanic_furnace_front_on"
+  }
+}

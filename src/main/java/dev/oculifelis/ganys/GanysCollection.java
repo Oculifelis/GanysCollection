@@ -62,6 +62,8 @@ public class GanysCollection {
             DispenserBlock.registerBehavior(GanysSurface.SCEPTRE_OF_WITHERING.get(), dev.oculifelis.ganys.item.SceptreItem.DISPENSE);
             DispenserBlock.registerBehavior(GanysMachines.SKELETON_SPAWNER.get(), dev.oculifelis.ganys.item.SkeletonSpawnerItem.DISPENSE);
             DispenserBlock.registerBehavior(GanysMachines.WITHER_SKELETON_SPAWNER.get(), dev.oculifelis.ganys.item.SkeletonSpawnerItem.DISPENSE);
+            DispenserBlock.registerBehavior(GanysMachines.INFUSED_GEM_NIGHT.get(), dev.oculifelis.ganys.block.TimeManipulatorBlock.DISPENSE);
+            DispenserBlock.registerBehavior(GanysMachines.INFUSED_GEM_DAY.get(), dev.oculifelis.ganys.block.TimeManipulatorBlock.DISPENSE);
         });
     }
 

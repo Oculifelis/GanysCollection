@@ -52,6 +52,11 @@ public final class GanysWorks {
             () -> RecipeType.simple(GanysCollection.id("ender_furnace")));
     public static final Supplier<RecipeSerializer<EnderFurnaceRecipe>> ENDER_FURNACE_SERIALIZER = RECIPE_SERIALIZERS.register("ender_furnace",
             () -> EnderFurnaceRecipe.SERIALIZER);
+    // Gany's Nether magmatic centrifuge recipes
+    public static final Supplier<RecipeType<dev.oculifelis.ganys.recipe.MagmaticCentrifugeRecipe>> MAGMATIC_CENTRIFUGE_RECIPE = RECIPE_TYPES.register(
+            "magmatic_centrifuge", () -> RecipeType.simple(GanysCollection.id("magmatic_centrifuge")));
+    public static final Supplier<RecipeSerializer<dev.oculifelis.ganys.recipe.MagmaticCentrifugeRecipe>> MAGMATIC_CENTRIFUGE_SERIALIZER = RECIPE_SERIALIZERS.register(
+            "magmatic_centrifuge", () -> dev.oculifelis.ganys.recipe.MagmaticCentrifugeRecipe.SERIALIZER);
 
     // Gany's Surface village finder
     public static final DeferredItem<VillageFinderItem> VILLAGE_FINDER = ITEMS.registerItem("village_finder", VillageFinderItem::new);
