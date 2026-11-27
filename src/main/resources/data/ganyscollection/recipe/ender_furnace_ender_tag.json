@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "shifters"
+    }
+  ],
+  "type": "ganyscollection:ender_furnace",
+  "ingredients": [
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "ganyscollection:ender_tag",
+    "count": 1
+  }
+}

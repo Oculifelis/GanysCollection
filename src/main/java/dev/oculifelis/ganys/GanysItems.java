@@ -128,6 +128,7 @@ public final class GanysItems {
                 GanysSurface.ITEMS.getEntries().forEach(e -> output.accept(e.get()));
                 GanysWorks.ITEMS.getEntries().forEach(e -> output.accept(e.get()));
                 GanysMachines.ITEMS.getEntries().forEach(e -> output.accept(e.get()));
+                dev.oculifelis.ganys.GanysEnd.ITEMS.getEntries().forEach(e -> output.accept(e.get()));
             })
             .build());
 

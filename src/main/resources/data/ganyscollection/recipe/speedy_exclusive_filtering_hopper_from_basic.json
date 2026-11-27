@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "filtering_hoppers"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yxy"
+  ],
+  "key": {
+    "x": "ganyscollection:speedy_basic_filtering_hopper",
+    "y": "minecraft:redstone"
+  },
+  "result": {
+    "id": "ganyscollection:speedy_exclusive_filtering_hopper",
+    "count": 1
+  }
+}

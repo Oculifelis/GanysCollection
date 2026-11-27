@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "speedy_hoppers"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yyy",
+    "yxy",
+    "yyy"
+  ],
+  "key": {
+    "x": "minecraft:hopper",
+    "y": "minecraft:lapis_lazuli"
+  },
+  "result": {
+    "id": "ganyscollection:speedy_hopper",
+    "count": 1
+  }
+}

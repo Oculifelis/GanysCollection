@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "ganyscollection:block/emulator"
+    },
+    "facing=up": {
+      "model": "ganyscollection:block/emulator"
+    },
+    "facing=north": {
+      "model": "ganyscollection:block/emulator"
+    },
+    "facing=south": {
+      "model": "ganyscollection:block/emulator"
+    },
+    "facing=west": {
+      "model": "ganyscollection:block/emulator"
+    },
+    "facing=east": {
+      "model": "ganyscollection:block/emulator"
+    }
+  }
+}

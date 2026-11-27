@@ -41,6 +41,7 @@ public class GanysCollection {
         GanysWorks.RECIPE_TYPES.register(modBus);
         GanysWorks.RECIPE_SERIALIZERS.register(modBus);
         GanysMachines.register(modBus);
+        GanysEnd.register(modBus);
         GanysItems.TABS.register(modBus);
         GanysComponents.COMPONENTS.register(modBus);
         GanysEvents.register(modBus);

@@ -23,12 +23,14 @@ public final class GanysConfig {
                 "tilled_netherrack", "soul_glass", "coloured_quartz", "blaze_metal", "blazing_cactoid", "living_soul", "nether_core", "lava_cells",
                 "extended_spawner", "skeleton_spawners",
                 "volcanic_furnace", "thermal_smelter", "magmatic_centrifuge"));
-        SECTIONS.put("end", List.of("endium", "ender_scythe", "ender_pearl_blocks", "ender_flower", "endstone_tiles", "ender_furnace", "time_manipulator"));
+        SECTIONS.put("end", List.of("endium", "ender_scythe", "ender_pearl_blocks", "ender_flower", "endstone_tiles", "ender_furnace", "time_manipulator",
+                "filtering_hoppers", "speedy_hoppers", "shifters", "ender_toggler", "infinite_water_source", "emulator", "inventory_binder"));
     }
 
     private static final Map<String, ModConfigSpec.BooleanValue> VALUES = new LinkedHashMap<>();
     public static final ModConfigSpec SPEC;
     private static final ModConfigSpec.IntValue COMPRESSOR_MAX_Y;
+    private static final ModConfigSpec.BooleanValue ENDER_TOGGLER_SOUND;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -42,6 +44,7 @@ public final class GanysConfig {
         b.push("machines");
         COMPRESSOR_MAX_Y = b.comment(" The organic matter compressor only works at or below this height.")
                 .defineInRange("organic_matter_compressor_max_y", 15, -2048, 2048);
+        ENDER_TOGGLER_SOUND = b.comment(" Ender togglers make the teleport sound when they open and close.").define("ender_toggler_sound", true);
         b.pop();
         SPEC = b.build();
     }
@@ -62,6 +65,10 @@ public final class GanysConfig {
 
     public static int compressorMaxY() {
         return SPEC.isLoaded() ? COMPRESSOR_MAX_Y.get() : 15;
+    }
+
+    public static boolean enderTogglerSound() {
+        return !SPEC.isLoaded() || ENDER_TOGGLER_SOUND.get();
     }
 
     private GanysConfig() {
