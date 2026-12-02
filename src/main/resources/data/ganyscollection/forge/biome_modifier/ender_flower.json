@@ -1,4 +1,10 @@
 {
+  "forge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_flower"
+    }
+  ],
   "type": "forge:add_features",
   "biomes": "#minecraft:is_end",
   "features": "ganyscollection:ender_flower",

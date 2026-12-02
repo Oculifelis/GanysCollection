@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "volcanic_furnace"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yxy",
+    "ywy",
+    "zzz"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:cauldron"
+    },
+    "y": {
+      "item": "minecraft:nether_bricks"
+    },
+    "z": {
+      "item": "minecraft:obsidian"
+    },
+    "w": {
+      "item": "ganyscollection:dense_lava_cell"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:volcanic_furnace",
+    "count": 1
+  }
+}

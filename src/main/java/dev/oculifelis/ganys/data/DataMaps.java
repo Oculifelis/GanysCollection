@@ -104,7 +104,10 @@ public final class DataMaps {
                 List<JsonObject> files = new ArrayList<>();
                 for (Resource res : manager.getResourceStack(new ResourceLocation(type.id().getNamespace(), type.folder()))) {
                     try (Reader reader = res.openAsReader()) {
-                        files.add(JsonParser.parseReader(reader).getAsJsonObject());
+                        JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
+                        if (json.has("forge:conditions") && !net.minecraftforge.common.crafting.CraftingHelper.processConditions(json,
+                                "forge:conditions", net.minecraftforge.common.crafting.conditions.ICondition.IContext.EMPTY)) continue;
+                        files.add(json);
                     } catch (Exception ex) {
                         LOG.error("Could not read data map {} from pack {}", type.id(), res.sourcePackId(), ex);
                     }

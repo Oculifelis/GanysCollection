@@ -1,0 +1,30 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "filtering_hoppers"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " z ",
+    "yxy",
+    " z "
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:speedy_basic_filtering_hopper"
+    },
+    "y": {
+      "item": "minecraft:diamond"
+    },
+    "z": {
+      "tag": "forge:glass"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:advanced_filtering_hopper",
+    "count": 1
+  }
+}

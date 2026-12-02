@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "ganyscollection:block/exclusive_filtering_hopper"
+    },
+    "facing=north": {
+      "model": "ganyscollection:block/exclusive_filtering_hopper_side"
+    },
+    "facing=east": {
+      "model": "ganyscollection:block/exclusive_filtering_hopper_side",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ganyscollection:block/exclusive_filtering_hopper_side",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ganyscollection:block/exclusive_filtering_hopper_side",
+      "y": 270
+    }
+  }
+}

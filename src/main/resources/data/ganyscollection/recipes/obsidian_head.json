@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "dislocators"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " x ",
+    "xyx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:obsidian"
+    },
+    "y": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:obsidian_head",
+    "count": 1
+  }
+}

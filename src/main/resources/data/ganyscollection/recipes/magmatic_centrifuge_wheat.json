@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": {
+    "item": "minecraft:wheat"
+  },
+  "second": {
+    "item": "minecraft:flint"
+  },
+  "results": [
+    {
+      "id": "ganyscollection:flour",
+      "count": 1
+    },
+    {
+      "id": "minecraft:flint",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "ganyscollection:add_table",
+  "table": "ganyscollection:chests/wither_seeds",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/nether_bridge"
+    }
+  ],
+  "feature": "wither_shrub"
+}

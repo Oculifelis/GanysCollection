@@ -6,5 +6,6 @@
       "condition": "forge:loot_table_id",
       "loot_table_id": "minecraft:entities/squid"
     }
-  ]
+  ],
+  "feature": "mob_drops"
 }

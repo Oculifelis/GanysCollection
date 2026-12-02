@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "filtering_hoppers"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ganyscollection:speedy_exclusive_filtering_hopper"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "result": {
+    "item": "ganyscollection:speedy_basic_filtering_hopper",
+    "count": 1
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "dislocators"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "wxw",
+    "zyz",
+    "wzw"
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:dislocator"
+    },
+    "y": {
+      "item": "ganyscollection:block_detector"
+    },
+    "z": {
+      "item": "minecraft:smooth_stone_slab"
+    },
+    "w": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:sensoring_dislocator",
+    "count": 1
+  }
+}

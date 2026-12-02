@@ -1,0 +1,12 @@
+{
+  "forge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "wither_shrub"
+    }
+  ],
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": "ganyscollection:wither_shrub_patches",
+  "step": "vegetal_decoration"
+}

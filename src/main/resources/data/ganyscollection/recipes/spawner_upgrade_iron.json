@@ -1,0 +1,30 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "extended_spawner"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xyx",
+    "yzy",
+    "xyx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:iron_ingot"
+    },
+    "y": {
+      "item": "minecraft:iron_block"
+    },
+    "z": {
+      "item": "ganyscollection:nether_core"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:spawner_upgrade_iron",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_toggler"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "wwz",
+    "zyz",
+    "zww"
+  ],
+  "key": {
+    "w": {
+      "item": "minecraft:redstone"
+    },
+    "y": {
+      "item": "minecraft:ender_pearl"
+    },
+    "z": {
+      "tag": "forge:glass"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:ender_toggler",
+    "count": 1
+  }
+}

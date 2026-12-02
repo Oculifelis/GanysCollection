@@ -36,18 +36,23 @@ public final class GanysLoot {
     /** Rolls another loot table into the drops, as neoforge:add_table does. */
     public static final class AddTable extends LootModifier {
         static final Supplier<Codec<AddTable>> CODEC = Suppliers.memoize(() -> RecordCodecBuilder.create(i -> codecStart(i)
-                .and(ResourceLocation.CODEC.fieldOf("table").forGetter(m -> m.table)).apply(i, AddTable::new)));
+                .and(ResourceLocation.CODEC.fieldOf("table").forGetter(m -> m.table))
+                .and(Codec.STRING.optionalFieldOf("feature", "").forGetter(m -> m.feature)).apply(i, AddTable::new)));
 
         private final ResourceLocation table;
+        /** The config switch this drop belongs to; empty when always on. */
+        private final String feature;
 
-        AddTable(LootItemCondition[] conditions, ResourceLocation table) {
+        AddTable(LootItemCondition[] conditions, ResourceLocation table, String feature) {
             super(conditions);
             this.table = table;
+            this.feature = feature;
         }
 
         @Override
         @SuppressWarnings("deprecation")
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
+            if (!feature.isEmpty() && !dev.oculifelis.ganys.config.GanysConfig.enabled(feature)) return loot;
             LootTable extra = context.getResolver().getLootTable(table);
             extra.getRandomItemsRaw(context, LootTable.createStackSplitter(context.getLevel(), loot::add));
             return loot;

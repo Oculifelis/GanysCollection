@@ -1,0 +1,45 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": [
+    {
+      "item": "minecraft:infested_stone"
+    },
+    {
+      "item": "minecraft:infested_cobblestone"
+    },
+    {
+      "item": "minecraft:infested_stone_bricks"
+    },
+    {
+      "item": "minecraft:infested_mossy_stone_bricks"
+    },
+    {
+      "item": "minecraft:infested_cracked_stone_bricks"
+    },
+    {
+      "item": "minecraft:infested_chiseled_stone_bricks"
+    },
+    {
+      "item": "minecraft:infested_deepslate"
+    }
+  ],
+  "second": {
+    "tag": "forge:gems/quartz"
+  },
+  "results": [
+    {
+      "id": "minecraft:silverfish_spawn_egg",
+      "count": 1
+    },
+    {
+      "id": "minecraft:cobblestone",
+      "count": 1
+    }
+  ]
+}

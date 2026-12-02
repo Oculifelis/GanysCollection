@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "chest_propellant"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ywy",
+    "xzx",
+    "xyx"
+  ],
+  "key": {
+    "x": {
+      "tag": "forge:ingots/iron"
+    },
+    "y": {
+      "tag": "forge:nuggets/gold"
+    },
+    "z": {
+      "item": "minecraft:cut_sandstone"
+    },
+    "w": {
+      "tag": "forge:dusts/redstone"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:chest_propellant",
+    "count": 1
+  }
+}

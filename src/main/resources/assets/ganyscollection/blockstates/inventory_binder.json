@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "ganyscollection:block/inventory_binder"
+    },
+    "facing=down": {
+      "model": "ganyscollection:block/inventory_binder",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "ganyscollection:block/inventory_binder",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "ganyscollection:block/inventory_binder",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ganyscollection:block/inventory_binder",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "ganyscollection:block/inventory_binder",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "forge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "organic_matter_compressor"
+    }
+  ],
+  "values": {
+    "#minecraft:small_flowers": {
+      "yield": 3
+    },
+    "#minecraft:wool": {
+      "yield": 3
+    },
+    "#minecraft:wool_carpets": {
+      "yield": 2
+    },
+    "#minecraft:logs": {
+      "yield": 4
+    },
+    "#minecraft:planks": {
+      "yield": 4
+    },
+    "#minecraft:wooden_slabs": {
+      "yield": 2
+    },
+    "#minecraft:wooden_stairs": {
+      "yield": 2
+    },
+    "#minecraft:saplings": {
+      "yield": 2
+    },
+    "#minecraft:leaves": {
+      "yield": 1
+    },
+    "#minecraft:skulls": {
+      "yield": 8
+    },
+    "#minecraft:music_discs": {
+      "yield": 4
+    },
+    "#forge:rods/wooden": {
+      "yield": 1
+    },
+    "#forge:seeds": {
+      "yield": 1
+    },
+    "#minecraft:wooden_doors": {
+      "yield": 2
+    },
+    "#minecraft:wooden_buttons": {
+      "yield": 2
+    },
+    "#forge:dyes": {
+      "yield": 2
+    },
+    "minecraft:cactus": {
+      "yield": 4
+    },
+    "minecraft:grass_block": {
+      "yield": 4
+    },
+    "minecraft:pumpkin": {
+      "yield": 4
+    },
+    "minecraft:carved_pumpkin": {
+      "yield": 4
+    },
+    "minecraft:melon": {
+      "yield": 4
+    },
+    "minecraft:jack_o_lantern": {
+      "yield": 4
+    },
+    "minecraft:short_grass": {
+      "yield": 3
+    },
+    "minecraft:fern": {
+      "yield": 3
+    },
+    "minecraft:tall_grass": {
+      "yield": 3
+    },
+    "minecraft:dead_bush": {
+      "yield": 3
+    },
+    "minecraft:lily_pad": {
+      "yield": 3
+    },
+    "minecraft:vine": {
+      "yield": 3
+    },
+    "minecraft:cobweb": {
+      "yield": 3
+    },
+    "minecraft:wooden_sword": {
+      "yield": 2
+    },
+    "minecraft:wooden_hoe": {
+      "yield": 2
+    },
+    "minecraft:wooden_axe": {
+      "yield": 2
+    },
+    "minecraft:wooden_shovel": {
+      "yield": 2
+    },
+    "minecraft:wooden_pickaxe": {
+      "yield": 2
+    },
+    "minecraft:leather_helmet": {
+      "yield": 2
+    },
+    "minecraft:leather_chestplate": {
+      "yield": 2
+    },
+    "minecraft:leather_leggings": {
+      "yield": 2
+    },
+    "minecraft:leather_boots": {
+      "yield": 2
+    },
+    "minecraft:oak_sign": {
+      "yield": 2
+    },
+    "minecraft:saddle": {
+      "yield": 2
+    },
+    "minecraft:book": {
+      "yield": 2
+    },
+    "minecraft:fishing_rod": {
+      "yield": 2
+    },
+    "minecraft:item_frame": {
+      "yield": 2
+    },
+    "minecraft:oak_boat": {
+      "yield": 2
+    },
+    "minecraft:bone": {
+      "yield": 2
+    },
+    "minecraft:white_bed": {
+      "yield": 2
+    },
+    "minecraft:filled_map": {
+      "yield": 2
+    },
+    "minecraft:map": {
+      "yield": 2
+    },
+    "minecraft:writable_book": {
+      "yield": 2
+    },
+    "minecraft:written_book": {
+      "yield": 2
+    },
+    "minecraft:carrot_on_a_stick": {
+      "yield": 2
+    },
+    "minecraft:enchanted_book": {
+      "yield": 2
+    },
+    "minecraft:name_tag": {
+      "yield": 2
+    },
+    "minecraft:sugar": {
+      "yield": 2
+    },
+    "minecraft:cake": {
+      "yield": 2
+    },
+    "minecraft:slime_ball": {
+      "yield": 2
+    },
+    "minecraft:paper": {
+      "yield": 2
+    },
+    "minecraft:leather": {
+      "yield": 2
+    },
+    "minecraft:lead": {
+      "yield": 2
+    },
+    "minecraft:wheat": {
+      "yield": 2
+    },
+    "minecraft:sugar_cane": {
+      "yield": 2
+    },
+    "minecraft:feather": {
+      "yield": 2
+    },
+    "minecraft:egg": {
+      "yield": 2
+    },
+    "minecraft:bone_meal": {
+      "yield": 2
+    },
+    "minecraft:ladder": {
+      "yield": 2
+    },
+    "ganyscollection:wooden_helmet": {
+      "yield": 2
+    },
+    "ganyscollection:wooden_chestplate": {
+      "yield": 2
+    },
+    "ganyscollection:wooden_leggings": {
+      "yield": 2
+    },
+    "ganyscollection:wooden_boots": {
+      "yield": 2
+    },
+    "ganyscollection:rot": {
+      "yield": 2
+    },
+    "ganyscollection:poop": {
+      "yield": 2
+    },
+    "ganyscollection:bat_poop": {
+      "yield": 2
+    },
+    "ganyscollection:tea_leaves": {
+      "yield": 2
+    },
+    "ganyscollection:tea_bag": {
+      "yield": 2
+    },
+    "ganyscollection:wooden_wrench": {
+      "yield": 2
+    },
+    "ganyscollection:horsalyser": {
+      "yield": 2
+    },
+    "ganyscollection:pine_cone": {
+      "yield": 2
+    },
+    "minecraft:charcoal": {
+      "yield": 16
+    },
+    "ganyscollection:block_of_poop": {
+      "yield": 18
+    }
+  }
+}

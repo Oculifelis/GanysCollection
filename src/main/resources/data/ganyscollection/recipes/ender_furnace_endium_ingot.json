@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_furnace"
+    }
+  ],
+  "type": "ganyscollection:ender_furnace",
+  "ingredients": [
+    {
+      "item": "ganyscollection:raw_endium"
+    }
+  ],
+  "result": {
+    "item": "ganyscollection:endium_ingot",
+    "count": 2
+  }
+}

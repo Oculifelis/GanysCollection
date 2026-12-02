@@ -1,5 +1,83 @@
 package dev.oculifelis.ganys.test;
 
+import dev.oculifelis.ganys.GanysMachines;
+import dev.oculifelis.ganys.GanysWorks;
+import dev.oculifelis.ganys.GanysEnd;
+import dev.oculifelis.ganys.VolcanicMelting;
+import dev.oculifelis.ganys.EnderFurnaceFuel;
+import dev.oculifelis.ganys.SpawnerUpgrade;
+import dev.oculifelis.ganys.OrganicMatter;
+import dev.oculifelis.ganys.config.GanysConfig;
+import dev.oculifelis.ganys.block.ItemDisplayBlockEntity;
+import dev.oculifelis.ganys.block.ChestPropellantBlock;
+import dev.oculifelis.ganys.block.VolcanicFurnaceBlockEntity;
+import dev.oculifelis.ganys.block.NetherMachineBlock;
+import dev.oculifelis.ganys.block.ThermalSmelterBlockEntity;
+import dev.oculifelis.ganys.block.MagmaticCentrifugeBlockEntity;
+import dev.oculifelis.ganys.block.MarketBlock;
+import dev.oculifelis.ganys.block.MarketBlockEntity;
+import dev.oculifelis.ganys.block.OnlinePlayers;
+import dev.oculifelis.ganys.block.InfiniteWaterHandler;
+import dev.oculifelis.ganys.block.ShifterBlockEntity;
+import dev.oculifelis.ganys.block.FilteringHopperBlockEntity;
+import dev.oculifelis.ganys.block.InventoryBinderBlock;
+import dev.oculifelis.ganys.block.InventoryBinderBlockEntity;
+import dev.oculifelis.ganys.block.TimeManipulatorBlock;
+import dev.oculifelis.ganys.block.TimeManipulatorBlockEntity;
+import dev.oculifelis.ganys.block.EnderFurnaceBlock;
+import dev.oculifelis.ganys.block.EnderFurnaceBlockEntity;
+import dev.oculifelis.ganys.block.WorkTableBlockEntity;
+import dev.oculifelis.ganys.block.RainDetectorBlock;
+import dev.oculifelis.ganys.block.FocusedLavaCellBlock;
+import dev.oculifelis.ganys.block.ExtendedSpawnerBlock;
+import dev.oculifelis.ganys.block.ExtendedSpawnerBlockEntity;
+import dev.oculifelis.ganys.block.DislocatorBlock;
+import dev.oculifelis.ganys.block.DislocatorBlockEntity;
+import dev.oculifelis.ganys.block.OrganicMatterCompressorBlockEntity;
+import dev.oculifelis.ganys.menu.MarketMenu;
+import dev.oculifelis.ganys.menu.WorkTableMenu;
+import dev.oculifelis.ganys.item.StorageCaseItem;
+import dev.oculifelis.ganys.item.VillageFinderItem;
+import dev.oculifelis.ganys.item.SkeletonSpawnerItem;
+import dev.oculifelis.ganys.item.HorsalyserItem;
+import dev.oculifelis.ganys.item.GearalyserItem;
+import dev.oculifelis.ganys.world.WitherShrubFeature;
+import com.mojang.authlib.GameProfile;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.Reader;
+import java.util.ArrayList;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.SimpleContainerData;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraftforge.common.crafting.CraftingHelper;
+import net.minecraftforge.common.crafting.conditions.ICondition;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.items.IItemHandler;
 import dev.oculifelis.ganys.GanysCollection;
 import dev.oculifelis.ganys.GanysBlocks;
 import dev.oculifelis.ganys.GanysComponents;
@@ -668,6 +746,784 @@ public final class GanysGameTests {
     public static void soulTntData(GameTestHelper helper) {
         SoulTnt t = SoulTnt.of(GanysSurface.SOUL_TNT.get());
         helper.assertTrue(t != null && t.fuse() == 80 && t.power() == 4.0F && t.slowAmplifier() == 2, "soul tnt data map not loaded");
+        helper.succeed();
+    }
+
+    private static BlockHitResult hitTop(BlockPos pos) {
+        return new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+    }
+
+    /** A display takes one item from the hand, gives it back on an empty-hand use and drops it when broken. */
+    @GameTest(template = "empty")
+    public static void itemDisplay(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        helper.assertTrue(GanysSurface.ITEM_DISPLAYS.size() == 16, "not 16 item displays");
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
+        level.setBlock(pos, GanysSurface.ITEM_DISPLAYS.get(DyeColor.LIME).get().defaultBlockState(), 3);
+        ItemDisplayBlockEntity display = (ItemDisplayBlockEntity) level.getBlockEntity(pos);
+        ServerPlayer player = FakePlayerFactory.getMinecraft(level);
+        player.getInventory().clearContent();
+        player.setGameMode(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND, 3));
+        level.getBlockState(pos).use(level, player, InteractionHand.MAIN_HAND, hitTop(pos));
+        helper.assertTrue(display.getItem().is(Items.DIAMOND) && display.getItem().getCount() == 1, "display did not take one diamond");
+        helper.assertTrue(player.getMainHandItem().getCount() == 2, "hand did not lose one diamond");
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        level.getBlockState(pos).use(level, player, InteractionHand.MAIN_HAND, hitTop(pos));
+        helper.assertTrue(display.getItem().isEmpty(), "display kept the diamond");
+        helper.assertTrue(player.getInventory().countItem(Items.DIAMOND) == 1, "player did not get the diamond back");
+        player.getInventory().clearContent();
+        display.setItem(new ItemStack(Items.EMERALD));
+        level.destroyBlock(pos, true);
+        helper.assertItemEntityPresent(Items.EMERALD, new BlockPos(2, 1, 2), 2.0);
+        helper.succeed();
+    }
+
+    /** A propellant pillar on a chest reaches the chest: its item handler fills the chest and a lone propellant has none. */
+    @GameTest(template = "empty")
+    public static void chestPropellant(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos chest = helper.absolutePos(new BlockPos(2, 1, 2));
+        level.setBlock(chest, Blocks.CHEST.defaultBlockState(), 3);
+        BlockState prop = GanysSurface.CHEST_PROPELLANT.get().defaultBlockState();
+        level.setBlock(chest.above(), prop, 3);
+        level.setBlock(chest.above(2), prop, 3);
+        helper.assertTrue(chest.equals(ChestPropellantBlock.target(level, chest.above(2))), "pillar top does not reach the chest");
+        var handler = GanysEvents.itemHandler(level, chest.above(2), Direction.UP);
+        helper.assertTrue(handler != null, "propellant has no item handler");
+        ItemStack left = ItemHandlerHelper.insertItem(handler, new ItemStack(Items.APPLE, 5), false);
+        helper.assertTrue(left.isEmpty(), "propellant refused the apples");
+        helper.assertTrue(((ChestBlockEntity) level.getBlockEntity(chest)).countItem(Items.APPLE) == 5, "apples did not reach the chest");
+        BlockPos lone = helper.absolutePos(new BlockPos(4, 1, 4));
+        level.setBlock(lone, prop, 3);
+        helper.assertTrue(GanysEvents.itemHandler(level, lone, Direction.UP) == null, "lone propellant offers an item handler");
+        helper.succeed();
+    }
+
+    private static RecipeManager recipes(GameTestHelper helper) {
+        return helper.getLevel().getServer().getRecipeManager();
+    }
+
+    private static boolean hasRecipe(GameTestHelper helper, String name) {
+        return recipes(helper).byKey(GanysCollection.id(name)).isPresent();
+    }
+
+    /** A plain crafting grid for recipe lookups. */
+    private static final class Grid extends SimpleContainer implements CraftingContainer {
+        private final int width, height;
+
+        Grid(int width, int height, List<ItemStack> cells) {
+            super(width * height);
+            this.width = width;
+            this.height = height;
+            for (int i = 0; i < cells.size(); i++) setItem(i, cells.get(i));
+        }
+
+        @Override
+        public int getWidth() {
+            return width;
+        }
+
+        @Override
+        public int getHeight() {
+            return height;
+        }
+
+        @Override
+        public List<ItemStack> getItems() {
+            List<ItemStack> list = new ArrayList<>();
+            for (int i = 0; i < getContainerSize(); i++) list.add(getItem(i));
+            return list;
+        }
+    }
+
+    private static ItemStack craft(GameTestHelper helper, Grid grid) {
+        return recipes(helper).getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                .map(r -> r.assemble(grid, helper.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+    }
+
+    private static Grid packGrid(ItemStack item, ItemStack middle) {
+        List<ItemStack> cells = new ArrayList<>();
+        for (int i = 0; i < 9; i++) cells.add(i == 4 ? middle.copy() : item.copy());
+        return new Grid(3, 3, cells);
+    }
+
+    /** Endstone tiles, stairs and wall place, and four end stone bricks craft four tiles. */
+    @GameTest(template = "empty")
+    public static void endstoneTiles(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(1, 1, 1), GanysBlocks.ENDSTONE_TILES.get());
+        helper.setBlock(new BlockPos(2, 1, 1), GanysBlocks.ENDSTONE_TILE_STAIRS.get());
+        helper.setBlock(new BlockPos(3, 1, 1), GanysBlocks.ENDSTONE_TILE_WALL.get());
+        helper.assertBlockPresent(GanysBlocks.ENDSTONE_TILES.get(), new BlockPos(1, 1, 1));
+        helper.assertTrue(helper.getBlockState(new BlockPos(2, 1, 1)).getBlock() instanceof StairBlock, "stairs missing");
+        helper.assertTrue(helper.getBlockState(new BlockPos(3, 1, 1)).getBlock() instanceof WallBlock, "wall missing");
+        ItemStack brick = new ItemStack(Items.END_STONE_BRICKS);
+        ItemStack out = craft(helper, new Grid(2, 2, List.of(brick, brick.copy(), brick.copy(), brick.copy())));
+        helper.assertTrue(out.is(GanysBlocks.ENDSTONE_TILES.get().asItem()) && out.getCount() == 4, "bricks did not craft 4 tiles");
+        for (String n : List.of("endstone_tiles_from_end_stone_stonecutting", "endstone_tile_stairs_from_endstone_tiles_stonecutting",
+                "endstone_tile_wall_from_end_stone_bricks_stonecutting"))
+            helper.assertTrue(hasRecipe(helper, n), "missing recipe " + n);
+        helper.succeed();
+    }
+
+    /** Eight items around a plank pack into a case, a case unpacks to eight, and cases nest. */
+    @GameTest(template = "empty")
+    public static void storageCase(GameTestHelper helper) {
+        ItemStack cobble = new ItemStack(Items.COBBLESTONE);
+        ItemStack packed = craft(helper, packGrid(cobble, new ItemStack(Items.OAK_PLANKS)));
+        helper.assertTrue(packed.is(GanysSurface.STORAGE_CASE.get()), "packing did not make a storage case");
+        ItemStack inner = StorageCaseItem.stored(packed);
+        helper.assertTrue(inner != null && inner.is(Items.COBBLESTONE), "case does not hold cobblestone");
+        ItemStack unpacked = craft(helper, new Grid(1, 1, List.of(packed)));
+        helper.assertTrue(unpacked.is(Items.COBBLESTONE) && unpacked.getCount() == StorageCaseItem.PER_CASE, "case did not unpack to 8");
+        ItemStack nested = craft(helper, packGrid(packed, new ItemStack(Items.BIRCH_PLANKS)));
+        helper.assertTrue(StorageCaseItem.depth(nested) == 2, "cases do not nest");
+        helper.assertTrue(craft(helper, packGrid(cobble, new ItemStack(Items.STONE))).isEmpty(), "packed without a plank");
+        helper.assertTrue(craft(helper, packGrid(new ItemStack(Items.TOTEM_OF_UNDYING), new ItemStack(Items.OAK_PLANKS))).isEmpty(),
+                "packed an item that does not stack");
+        helper.succeed();
+    }
+
+    /** Melting amounts come from the data map, melted lava fills a bucket, and the furnace lights while it holds lava. */
+    @GameTest(template = "empty")
+    public static void volcanicFurnace(GameTestHelper helper) {
+        helper.assertTrue(VolcanicMelting.amount(new ItemStack(Items.NETHERRACK)) == 35, "netherrack melt amount wrong");
+        helper.assertTrue(VolcanicMelting.amount(new ItemStack(Items.OAK_PLANKS)) == 5, "planks tag melt amount wrong");
+        helper.assertTrue(VolcanicMelting.amount(new ItemStack(Items.SNOWBALL)) == 0, "snowball melts");
+        helper.assertTrue(VolcanicMelting.amount(new ItemStack(Items.COBBLESTONE)) == 16, "default melt amount wrong");
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlock(pos, GanysMachines.VOLCANIC_FURNACE.get().defaultBlockState(), 3);
+        if (!(level.getBlockEntity(pos) instanceof VolcanicFurnaceBlockEntity be)) {
+            helper.fail("volcanic furnace has no block entity");
+            return;
+        }
+        be.tank().set(990);
+        be.setItem(VolcanicFurnaceBlockEntity.MELT, new ItemStack(Items.NETHERRACK));
+        be.setItem(VolcanicFurnaceBlockEntity.BUCKET, new ItemStack(Items.BUCKET));
+        for (int i = 0; i < 60; i++) VolcanicFurnaceBlockEntity.serverTick(level, pos, level.getBlockState(pos), be);
+        helper.assertTrue(be.getItem(VolcanicFurnaceBlockEntity.MELT).isEmpty(), "netherrack not melted");
+        helper.assertTrue(be.getItem(VolcanicFurnaceBlockEntity.OUTPUT).is(Items.LAVA_BUCKET), "bucket not filled");
+        helper.assertTrue(be.tank().amount() == 25, "tank should hold 25 mB, holds " + be.tank().amount());
+        helper.assertTrue(level.getBlockState(pos).getValue(NetherMachineBlock.LIT), "furnace not lit with lava inside");
+        helper.succeed();
+    }
+
+    /** One lava source beside the smelter cooks in 1200 ticks; six sides would take 700. */
+    @GameTest(template = "empty")
+    public static void thermalSmelter(GameTestHelper helper) {
+        helper.assertTrue(ThermalSmelterBlockEntity.smeltTime(6) == 700, "six-side time wrong");
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
+        level.setBlock(pos, GanysMachines.THERMAL_SMELTER.get().defaultBlockState(), 3);
+        if (!(level.getBlockEntity(pos) instanceof ThermalSmelterBlockEntity be)) {
+            helper.fail("thermal smelter has no block entity");
+            return;
+        }
+        be.setItem(ThermalSmelterBlockEntity.INPUT, new ItemStack(Items.RAW_IRON, 2));
+        for (int i = 0; i < 20; i++) ThermalSmelterBlockEntity.serverTick(level, pos, level.getBlockState(pos), be);
+        helper.assertTrue(be.cookTime() == 0, "smelter cooks without lava");
+        level.setBlock(pos.east(), Blocks.LAVA.defaultBlockState(), 2);
+        int ticks = 0;
+        while (be.getItem(ThermalSmelterBlockEntity.OUTPUT).isEmpty() && ticks < 2000) {
+            ThermalSmelterBlockEntity.serverTick(level, pos, level.getBlockState(pos), be);
+            ticks++;
+        }
+        level.setBlock(pos.east(), Blocks.AIR.defaultBlockState(), 2);
+        helper.assertTrue(be.getItem(ThermalSmelterBlockEntity.OUTPUT).is(Items.IRON_INGOT), "raw iron not smelted");
+        helper.assertTrue(be.speed() == 1, "smelter should see one lava side, sees " + be.speed());
+        helper.assertTrue(ticks >= 1200 && ticks <= 1206, "smelt took " + ticks + " ticks, expected about 1200");
+        helper.succeed();
+    }
+
+    /** Sand and sand spin into two glass in three turns (1080 ticks) for 100 mB; inputs work in either order. */
+    @GameTest(template = "empty")
+    public static void magmaticCentrifuge(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(3, 1, 3));
+        level.setBlock(pos, GanysMachines.MAGMATIC_CENTRIFUGE.get().defaultBlockState(), 3);
+        if (!(level.getBlockEntity(pos) instanceof MagmaticCentrifugeBlockEntity be)) {
+            helper.fail("centrifuge has no block entity");
+            return;
+        }
+        int first = MagmaticCentrifugeBlockEntity.MATERIAL_1;
+        int second = MagmaticCentrifugeBlockEntity.MATERIAL_2;
+        int results = MagmaticCentrifugeBlockEntity.FIRST_RESULT;
+        be.setItem(MagmaticCentrifugeBlockEntity.FULL_BUCKET, new ItemStack(Items.LAVA_BUCKET));
+        be.setItem(first, new ItemStack(Items.SAND));
+        be.setItem(second, new ItemStack(Items.SAND));
+        for (int i = 0; i < 1079; i++) MagmaticCentrifugeBlockEntity.serverTick(level, pos, level.getBlockState(pos), be);
+        helper.assertTrue(be.getItem(results).isEmpty(), "centrifuge finished early");
+        MagmaticCentrifugeBlockEntity.serverTick(level, pos, level.getBlockState(pos), be);
+        helper.assertTrue(be.getItem(results).is(Items.GLASS) && be.getItem(results).getCount() == 2, "sand did not spin into 2 glass");
+        helper.assertTrue(be.tank().amount() == 900, "lava use wrong, tank holds " + be.tank().amount());
+        helper.assertTrue(be.getItem(MagmaticCentrifugeBlockEntity.EMPTY_BUCKET).is(Items.BUCKET), "empty bucket missing");
+        helper.assertTrue(be.getItem(first).isEmpty() && be.getItem(second).isEmpty(), "inputs not used");
+        be.setItem(first, new ItemStack(Items.BLAZE_POWDER));
+        be.setItem(second, new ItemStack(Items.COAL));
+        for (int i = 0; i < 1080; i++) MagmaticCentrifugeBlockEntity.serverTick(level, pos, level.getBlockState(pos), be);
+        boolean gunpowder = false;
+        for (int i = results; i < results + 4; i++) gunpowder |= be.getItem(i).is(Items.GUNPOWDER);
+        helper.assertTrue(gunpowder, "reversed inputs did not make gunpowder");
+        helper.succeed();
+    }
+
+    /** The market stands two blocks tall, sells from the owner's ender chest, banks the payment there, and breaks as one. */
+    @GameTest(template = "empty")
+    public static void market(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 4));
+        MarketBlock block = GanysMachines.MARKET.get();
+        BlockState state = block.defaultBlockState();
+        level.setBlock(pos, state, 3);
+        ServerPlayer owner = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "ganys_merchant"));
+        OnlinePlayers.standIn(owner);
+        try {
+            block.setPlacedBy(level, pos, state, owner, new ItemStack(block));
+            BlockState upper = level.getBlockState(pos.above());
+            helper.assertTrue(upper.is(block) && upper.getValue(MarketBlock.HALF) == DoubleBlockHalf.UPPER, "market upper half missing");
+            if (!(level.getBlockEntity(pos) instanceof MarketBlockEntity market)) {
+                helper.fail("market has no block entity");
+                return;
+            }
+            helper.assertTrue(market.isOwner(owner), "placer does not own the market");
+            helper.assertTrue(level.getBlockEntity(pos.above()) == null, "upper half has its own block entity");
+            SimpleContainerData data = new SimpleContainerData(1);
+            data.set(0, 1);
+            MarketMenu menu = new MarketMenu(0, owner.getInventory(), market, data);
+            menu.setCarried(new ItemStack(Items.DIAMOND));
+            menu.clicked(MarketBlockEntity.PRODUCT, 0, ClickType.PICKUP, owner);
+            menu.setCarried(new ItemStack(Items.EMERALD, 3));
+            menu.clicked(MarketBlockEntity.FIRST_PRICE, 0, ClickType.PICKUP, owner);
+            helper.assertTrue(menu.getCarried().getCount() == 3, "ghost slot took the carried stack");
+            menu.setCarried(ItemStack.EMPTY);
+            helper.assertTrue(market.getItem(MarketBlockEntity.PRODUCT).is(Items.DIAMOND), "product not set");
+            helper.assertTrue(market.getItem(MarketBlockEntity.FIRST_PRICE).getCount() == 3, "price not set");
+            helper.assertFalse(market.canPlaceItem(MarketBlockEntity.FIRST_PAYMENT, new ItemStack(Items.DIRT)), "market takes the wrong payment");
+            owner.getEnderChestInventory().setItem(0, new ItemStack(Items.DIAMOND, 2));
+            market.setItem(MarketBlockEntity.FIRST_PAYMENT, new ItemStack(Items.EMERALD, 5));
+            BlockState lower = level.getBlockState(pos);
+            MarketBlockEntity.serverTick(level, pos, lower, market);
+            MarketBlockEntity.serverTick(level, pos, lower, market);
+            helper.assertTrue(market.getItem(MarketBlockEntity.PURCHASE).is(Items.DIAMOND), "nothing was sold");
+            helper.assertTrue(market.getItem(MarketBlockEntity.FIRST_PAYMENT).getCount() == 2, "payment not taken");
+            int diamonds = 0, emeralds = 0;
+            for (int i = 0; i < owner.getEnderChestInventory().getContainerSize(); i++) {
+                ItemStack s = owner.getEnderChestInventory().getItem(i);
+                if (s.is(Items.DIAMOND)) diamonds += s.getCount();
+                if (s.is(Items.EMERALD)) emeralds += s.getCount();
+            }
+            helper.assertTrue(diamonds == 1, "stock not taken from the ender chest");
+            helper.assertTrue(emeralds == 3, "payment not banked in the ender chest");
+            level.removeBlock(pos, false);
+            helper.assertTrue(level.getBlockState(pos.above()).isAir(), "upper half stayed after the lower half broke");
+        } finally {
+            OnlinePlayers.forget(owner);
+        }
+        helper.succeed();
+    }
+
+    /** Lava touching the infinite water source hardens (sources to obsidian, flowing to cobblestone), and it gives water forever. */
+    @GameTest(template = "empty")
+    public static void infiniteWaterSource(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(3, 2, 3));
+        level.setBlock(pos.east(), Blocks.LAVA.defaultBlockState(), 2);
+        level.setBlock(pos.west(), Blocks.LAVA.defaultBlockState().setValue(LiquidBlock.LEVEL, 2), 2);
+        level.setBlock(pos, GanysEnd.INFINITE_WATER_SOURCE.get().defaultBlockState(), 3);
+        helper.assertTrue(level.getBlockState(pos.east()).is(Blocks.OBSIDIAN), "lava source beside the water source did not turn to obsidian");
+        helper.assertTrue(level.getBlockState(pos.west()).is(Blocks.COBBLESTONE), "flowing lava beside the water source did not turn to cobblestone");
+        IFluidHandler fluids = GanysEvents.fluidHandler(level, pos, Direction.UP);
+        helper.assertTrue(fluids != null, "water source has no fluid handler");
+        for (int round = 0; round < 3; round++) {
+            int got = fluids.drain(InfiniteWaterHandler.water(1000), IFluidHandler.FluidAction.EXECUTE).getAmount();
+            helper.assertTrue(got == 1000, "water source gave " + got + " mB instead of a bucket");
+        }
+        helper.assertTrue(fluids.fill(InfiniteWaterHandler.water(1000), IFluidHandler.FluidAction.SIMULATE) == 0, "water source accepts water");
+        helper.succeed();
+    }
+
+    /** A powered ender toggler opens, the one stacked on it follows, and both close again when the power goes. */
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void enderToggler(GameTestHelper helper) {
+        Block toggler = GanysEnd.ENDER_TOGGLER.get();
+        Block open = GanysEnd.ENDER_TOGGLER_AIR.get();
+        BlockPos low = new BlockPos(2, 1, 2), high = low.above(), power = low.west();
+        helper.setBlock(low, toggler);
+        helper.setBlock(high, toggler);
+        helper.setBlock(power, Blocks.REDSTONE_BLOCK);
+        helper.runAfterDelay(8, () -> {
+            helper.assertBlockPresent(open, low);
+            helper.assertBlockPresent(open, high);
+            helper.setBlock(power, Blocks.AIR);
+        });
+        helper.runAfterDelay(18, () -> {
+            helper.assertBlockPresent(toggler, low);
+            helper.assertBlockPresent(toggler, high);
+            helper.succeed();
+        });
+    }
+
+    /** Shifters swap the block above them with the receiver's, keep block entity contents, refuse unbreakable blocks, and carry mobs. */
+    @GameTest(template = "empty")
+    public static void shifters(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos a = helper.absolutePos(new BlockPos(1, 2, 1)), b = helper.absolutePos(new BlockPos(4, 2, 4));
+        level.setBlock(a, Blocks.CHEST.defaultBlockState(), 3);
+        if (level.getBlockEntity(a) instanceof ChestBlockEntity chest) chest.setItem(0, new ItemStack(Items.DIAMOND, 3));
+        helper.assertTrue(ShifterBlockEntity.moveBlock(level, a, b), "chest did not move");
+        helper.assertTrue(level.getBlockState(a).isAir(), "chest left behind");
+        helper.assertTrue(level.getBlockEntity(b) instanceof ChestBlockEntity moved && moved.getItem(0).is(Items.DIAMOND)
+                && moved.getItem(0).getCount() == 3, "chest lost its contents on the way");
+        level.setBlock(b, Blocks.AIR.defaultBlockState(), 3);
+        level.setBlock(a, Blocks.BEDROCK.defaultBlockState(), 3);
+        helper.assertFalse(ShifterBlockEntity.moveBlock(level, a, b), "bedrock was shifted");
+        level.setBlock(a, Blocks.AIR.defaultBlockState(), 3);
+        // a powered block shifter sends the block above it to the receiver's top
+        BlockPos s1 = helper.absolutePos(new BlockPos(1, 1, 4)), s2 = helper.absolutePos(new BlockPos(4, 1, 1));
+        level.setBlock(s1, GanysEnd.BLOCK_SHIFTER.get().defaultBlockState(), 3);
+        level.setBlock(s2, GanysEnd.BLOCK_SHIFTER.get().defaultBlockState(), 3);
+        level.setBlock(s1.above(), Blocks.STONE.defaultBlockState(), 3);
+        if (!(level.getBlockEntity(s1) instanceof ShifterBlockEntity shifter)) {
+            helper.fail("shifter has no block entity");
+            return;
+        }
+        shifter.setReceiver(GlobalPos.of(level.dimension(), s2));
+        shifter.setPowered(true);
+        ShifterBlockEntity.serverTick(level, s1, level.getBlockState(s1), shifter);
+        helper.assertTrue(level.getBlockState(s2.above()).is(Blocks.STONE) && level.getBlockState(s1.above()).isAir(), "powered shifter did not send the stone");
+        shifter.setPowered(false);
+        ShifterBlockEntity.serverTick(level, s1, level.getBlockState(s1), shifter);
+        helper.assertTrue(level.getBlockState(s1.above()).is(Blocks.STONE), "unpowered shifter did not pull the stone back");
+        level.setBlock(s1.above(), Blocks.AIR.defaultBlockState(), 3);
+        // the entity shifter carries a mob
+        Pig pig = helper.spawn(EntityType.PIG, new BlockPos(1, 2, 1));
+        pig.setNoAi(true);
+        helper.assertTrue(ShifterBlockEntity.moveEntities(level, a, b), "pig was not shifted");
+        helper.assertTrue(pig.blockPosition().equals(b), "pig landed at " + pig.blockPosition() + " instead of " + b);
+        pig.discard();
+        helper.succeed();
+    }
+
+    /** Basic hoppers take only the filtered items, exclusive ones everything else, and the speedy hopper takes anything. */
+    @GameTest(template = "empty")
+    public static void filteringHoppers(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        String[] names = {"basic", "exclusive", "speedy"};
+        Block[] blocks = {GanysEnd.BASIC_FILTERING_HOPPER.get(), GanysEnd.EXCLUSIVE_FILTERING_HOPPER.get(), GanysEnd.SPEEDY_HOPPER.get()};
+        boolean[][] expect = {{true, false}, {false, true}, {true, true}};
+        for (int i = 0; i < blocks.length; i++) {
+            BlockPos pos = helper.absolutePos(new BlockPos(1 + 2 * i, 1, 1));
+            level.setBlock(pos, blocks[i].defaultBlockState(), 3);
+            if (!(level.getBlockEntity(pos) instanceof FilteringHopperBlockEntity hopper)) {
+                helper.fail(names[i] + " hopper has no block entity");
+                return;
+            }
+            if (hopper.kind().filters > 0) hopper.filters().setItem(0, new ItemStack(Items.DIAMOND));
+            helper.assertTrue(hopper.passes(new ItemStack(Items.DIAMOND)) == expect[i][0], names[i] + " hopper got the filtered item wrong");
+            helper.assertTrue(hopper.passes(new ItemStack(Items.DIRT)) == expect[i][1], names[i] + " hopper got an unfiltered item wrong");
+            helper.assertTrue(GanysEvents.itemHandler(level, pos, null) != null, names[i] + " hopper has no item handler");
+        }
+        helper.succeed();
+    }
+
+    /** The binder stands on the face it was placed against and reaches its owner's inventory only while the owner is online. */
+    @GameTest(template = "empty")
+    public static void inventoryBinder(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        InventoryBinderBlock block = GanysEnd.INVENTORY_BINDER.get();
+        ServerPlayer owner = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "ganys_binder"));
+        ItemStack stack = new ItemStack(block);
+        BlockState state = block.getStateForPlacement(new BlockPlaceContext(level, owner, InteractionHand.MAIN_HAND, stack,
+                new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos.south(), false)));
+        helper.assertTrue(state.getValue(InventoryBinderBlock.FACING) == Direction.NORTH, "binder placed on a north face does not face north");
+        helper.assertTrue(state.getShape(level, pos).bounds().maxZ == 1.0, "north binder does not stand on the south side of its space");
+        level.setBlock(pos, state, 3);
+        block.setPlacedBy(level, pos, state, owner, stack);
+        if (!(level.getBlockEntity(pos) instanceof InventoryBinderBlockEntity binder)) {
+            helper.fail("binder has no block entity");
+            return;
+        }
+        helper.assertTrue(owner.getUUID().equals(binder.getOwner()), "placer does not own the binder");
+        helper.assertTrue(binder.inventory() == null, "binder reaches an offline owner's inventory");
+        OnlinePlayers.standIn(owner);
+        try {
+            IItemHandler items = GanysEvents.itemHandler(level, pos, null);
+            helper.assertTrue(items != null && items.getSlots() == 36, "binder does not show the owner's 36 main slots");
+            helper.assertTrue(ItemHandlerHelper.insertItem(items, new ItemStack(Items.DIAMOND, 5), false).isEmpty(), "binder did not take diamonds");
+            helper.assertTrue(owner.getInventory().countItem(Items.DIAMOND) == 5, "diamonds did not reach the owner");
+        } finally {
+            OnlinePlayers.forget(owner);
+        }
+        helper.succeed();
+    }
+
+    /** The clock stands two blocks tall, its hands read the 24-hour dial, and the gems wind the day to dusk or back to dawn. */
+    @GameTest(template = "empty")
+    public static void timeManipulator(GameTestHelper helper) {
+        helper.assertTrue(TimeManipulatorBlockEntity.hourAngle(18000) == 0.0F, "midnight hour hand not at the top");
+        helper.assertTrue(TimeManipulatorBlockEntity.hourAngle(6000) == 180.0F, "noon hour hand not at the bottom");
+        helper.assertTrue(TimeManipulatorBlockEntity.minuteAngle(6000) == 0.0F, "noon minute hand not at the top");
+        helper.assertTrue(TimeManipulatorBlockEntity.hourAngle(1500) == 112.5F, "7:30 hour hand wrong");
+        helper.assertTrue(TimeManipulatorBlockEntity.minuteAngle(1500) == 180.0F, "7:30 minute hand wrong");
+        helper.assertTrue(TimeManipulatorBlockEntity.hourAngle(12500) == 277.5F, "18:30 hour hand wrong");
+        helper.assertTrue(TimeManipulatorBlockEntity.minuteAngle(12500) == 180.0F, "18:30 minute hand wrong");
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(4, 1, 2));
+        TimeManipulatorBlock block = GanysMachines.TIME_MANIPULATOR.get();
+        BlockState state = block.defaultBlockState();
+        level.setBlock(pos, state, 3);
+        block.setPlacedBy(level, pos, state, null, new ItemStack(block));
+        BlockState upper = level.getBlockState(pos.above());
+        helper.assertTrue(upper.is(block) && upper.getValue(TimeManipulatorBlock.HALF) == DoubleBlockHalf.UPPER, "clock upper half missing");
+        if (!(level.getBlockEntity(pos) instanceof TimeManipulatorBlockEntity clock)) {
+            helper.fail("clock has no block entity");
+            return;
+        }
+        helper.assertTrue(level.getBlockEntity(pos.above()) == null, "upper half has its own block entity");
+        helper.assertFalse(clock.infuse(new ItemStack(Items.DIAMOND)), "a diamond winds the clock");
+        if (level.dimension() == Level.OVERWORLD) {
+            long before = level.getDayTime();
+            long day = 5 * 24000L;
+            try {
+                level.setDayTime(day + 12400);
+                helper.assertTrue(clock.infuse(new ItemStack(GanysMachines.INFUSED_GEM_NIGHT.get())) && clock.advancing(), "night gem did not start the clock");
+                for (int i = 0; i < 5; i++) TimeManipulatorBlockEntity.serverTick(level, pos, level.getBlockState(pos), clock);
+                helper.assertTrue(level.getDayTime() == day + 12500, "night gem did not stop at dusk: " + level.getDayTime());
+                helper.assertFalse(clock.active(), "clock still turning after dusk");
+                level.setDayTime(day + 120);
+                helper.assertTrue(clock.infuse(new ItemStack(GanysMachines.INFUSED_GEM_DAY.get())) && clock.reverting(), "day gem did not start the clock");
+                TimeManipulatorBlockEntity.serverTick(level, pos, level.getBlockState(pos), clock);
+                helper.assertTrue(level.getDayTime() == day + 70, "day gem should turn back 50 ticks");
+                for (int i = 0; i < 4; i++) TimeManipulatorBlockEntity.serverTick(level, pos, level.getBlockState(pos), clock);
+                helper.assertTrue(level.getDayTime() == day, "day gem did not stop at dawn of the same day");
+                helper.assertFalse(clock.active(), "clock still turning after dawn");
+            } finally {
+                level.setDayTime(before);
+            }
+        }
+        level.removeBlock(pos, false);
+        helper.assertTrue(level.getBlockState(pos.above()).isAir(), "upper half stayed after the lower half broke");
+        helper.succeed();
+    }
+
+    /** Turning a feature off in the config fails the load condition its recipes carry. */
+    @GameTest(template = "empty")
+    public static void featureToggle(GameTestHelper helper) {
+        helper.assertTrue(hasRecipe(helper, "white_item_display"), "item display recipe not loaded");
+        List<ICondition> conditions = new ArrayList<>();
+        try (Reader reader = helper.getLevel().getServer().getResourceManager()
+                .getResourceOrThrow(GanysCollection.id("recipes/white_item_display.json")).openAsReader()) {
+            JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
+            for (JsonElement e : json.getAsJsonArray("conditions")) conditions.add(CraftingHelper.getCondition(e.getAsJsonObject()));
+        } catch (Exception e) {
+            helper.fail("could not read the recipe conditions: " + e);
+            return;
+        }
+        helper.assertTrue(!conditions.isEmpty(), "recipe carries no load condition");
+        var value = GanysConfig.value("item_display");
+        try {
+            value.set(false);
+            helper.assertTrue(conditions.stream().anyMatch(c -> !c.test(ICondition.IContext.EMPTY)), "condition passes with the feature off");
+            value.set(true);
+            helper.assertFalse(conditions.stream().anyMatch(c -> !c.test(ICondition.IContext.EMPTY)), "condition fails with the feature on");
+        } finally {
+            value.set(true);
+        }
+        helper.succeed();
+    }
+
+    /** Netherrack cooks into stone on ender pearl fuel, and a four-input recipe matches in any order. */
+    @GameTest(template = "empty")
+    public static void enderFurnace(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlock(pos, GanysWorks.ENDER_FURNACE.get().defaultBlockState(), 3);
+        if (!(level.getBlockEntity(pos) instanceof EnderFurnaceBlockEntity furnace)) {
+            helper.fail("ender furnace has no block entity");
+            return;
+        }
+        helper.assertTrue(EnderFurnaceFuel.burnTime(new ItemStack(Items.ENDER_PEARL)) == 1600, "ender pearl fuel value wrong");
+        helper.assertTrue(EnderFurnaceFuel.burnTime(new ItemStack(Items.COAL)) == 0, "coal burns in the ender furnace");
+        furnace.setItem(EnderFurnaceBlockEntity.FUEL, new ItemStack(Items.ENDER_PEARL));
+        furnace.setItem(EnderFurnaceBlockEntity.FIRST_INPUT + 2, new ItemStack(Items.NETHERRACK));
+        for (int i = 0; i <= EnderFurnaceBlockEntity.COOK_TIME; i++)
+            EnderFurnaceBlockEntity.serverTick(level, pos, level.getBlockState(pos), furnace);
+        helper.assertTrue(furnace.getItem(EnderFurnaceBlockEntity.OUTPUT).is(Items.STONE), "netherrack did not cook into stone");
+        helper.assertTrue(furnace.getItem(EnderFurnaceBlockEntity.FUEL).isEmpty(), "fuel was not used");
+        helper.assertTrue(level.getBlockState(pos).getValue(EnderFurnaceBlock.LIT), "furnace not lit while burning");
+        ItemStack poison = PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.POISON);
+        var emerald = EnderFurnaceBlockEntity.recipeFor(level, List.of(poison, new ItemStack(Items.SKELETON_SKULL),
+                new ItemStack(Items.GOLD_INGOT), new ItemStack(Items.DIAMOND)));
+        helper.assertTrue(emerald.isPresent() && emerald.get().result().is(Items.EMERALD), "emerald recipe did not match");
+        var water = EnderFurnaceBlockEntity.recipeFor(level, List.of(PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.WATER),
+                new ItemStack(Items.SKELETON_SKULL), new ItemStack(Items.GOLD_INGOT), new ItemStack(Items.DIAMOND)));
+        helper.assertTrue(water.isEmpty(), "emerald recipe took the wrong potion");
+        helper.succeed();
+    }
+
+    /** Work tables keep their grids, drop them when broken, and the dual table holds two grids. */
+    @GameTest(template = "empty")
+    public static void workTables(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos single = new BlockPos(1, 1, 1);
+        BlockPos dual = new BlockPos(3, 1, 1);
+        helper.setBlock(single, GanysWorks.WORK_TABLE.get());
+        helper.setBlock(dual, GanysWorks.DUAL_WORK_TABLE.get());
+        if (!(level.getBlockEntity(helper.absolutePos(single)) instanceof WorkTableBlockEntity one)
+                || !(level.getBlockEntity(helper.absolutePos(dual)) instanceof WorkTableBlockEntity two)) {
+            helper.fail("work table has no block entity");
+            return;
+        }
+        helper.assertTrue(one.getContainerSize() == 9 && two.getContainerSize() == 18, "wrong grid sizes");
+        one.setItem(4, new ItemStack(Items.DIAMOND));
+        helper.destroyBlock(single);
+        helper.assertItemEntityPresent(Items.DIAMOND, single, 2.0);
+        ItemStack out = craft(helper, new Grid(2, 1, List.of(new ItemStack(Items.CRAFTING_TABLE), new ItemStack(Items.CHEST))));
+        helper.assertTrue(out.is(GanysWorks.WORK_TABLE_ITEM.get()), "work table recipe missing");
+        helper.assertTrue(hasRecipe(helper, "dual_work_table"), "dual work table recipe missing");
+        helper.succeed();
+    }
+
+    /** The portable dual work table saves its grids into the item. */
+    @GameTest(template = "empty")
+    public static void portableWorkTable(GameTestHelper helper) {
+        ServerPlayer player = holding(helper, new ItemStack(GanysWorks.PORTABLE_DUAL_WORK_TABLE.get()));
+        int slot = player.getInventory().selected;
+        WorkTableMenu menu = WorkTableMenu.portableServer(1, player.getInventory(), slot);
+        helper.assertTrue(menu.portable() && menu.grids() == 2, "portable menu is not a dual table");
+        menu.getSlot(11).set(new ItemStack(Items.STICK, 3));
+        menu.removed(player);
+        ItemStack held = player.getInventory().getItem(slot);
+        NonNullList<ItemStack> saved = NonNullList.withSize(18, ItemStack.EMPTY);
+        if (held.getTag() != null) ContainerHelper.loadAllItems(held.getTag().getCompound("Grids"), saved);
+        helper.assertTrue(saved.stream().anyMatch(s -> s.is(Items.STICK) && s.getCount() == 3), "grid was not saved into the item");
+        WorkTableMenu again = WorkTableMenu.portableServer(2, player.getInventory(), slot);
+        helper.assertTrue(again.getSlot(11).getItem().is(Items.STICK), "grid did not come back on reopening");
+        again.removed(player);
+        helper.succeed();
+    }
+
+    /** The rain detector follows the weather and powers redstone while powered. */
+    @GameTest(template = "empty")
+    public static void rainDetector(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        boolean raining = level.isRaining();
+        level.setBlock(pos, GanysWorks.RAIN_DETECTOR.get().defaultBlockState().setValue(RainDetectorBlock.POWERED, !raining), 3);
+        level.getBlockState(pos).tick(level, pos, level.getRandom());
+        BlockState state = level.getBlockState(pos);
+        helper.assertTrue(state.getValue(RainDetectorBlock.POWERED) == raining, "detector does not follow the weather");
+        helper.assertTrue(state.getSignal(level, pos, Direction.UP) == (raining ? 15 : 0), "wrong redstone signal");
+        helper.succeed();
+    }
+
+    /** Crops grow on fertilised soil, and it drops dirt without silk touch. */
+    @GameTest(template = "empty")
+    public static void fertilisedSoil(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos soil = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlock(soil, GanysWorks.FERTILISED_SOIL.get().defaultBlockState(), 3);
+        helper.assertTrue(Blocks.WHEAT.defaultBlockState().canSurvive(level, soil.above()), "wheat cannot grow on fertilised soil");
+        List<ItemStack> drops = Block.getDrops(level.getBlockState(soil), level, soil, null);
+        helper.assertTrue(drops.size() == 1 && drops.get(0).is(Items.DIRT), "fertilised soil did not drop dirt");
+        helper.succeed();
+    }
+
+    /** A dense lava cell sets an entity alight; focused cells are counted around a block. */
+    @GameTest(template = "empty")
+    public static void lavaCells(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos cell = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlock(cell, GanysWorks.DENSE_LAVA_CELL.get().defaultBlockState(), 3);
+        Cow cow = helper.spawn(EntityType.COW, new Vec3(1.5, 2.0, 1.5));
+        level.getBlockState(cell).entityInside(level, cell, cow);
+        helper.assertTrue(cow.isOnFire(), "dense lava cell did not set the cow alight");
+        BlockPos middle = helper.absolutePos(new BlockPos(3, 2, 3));
+        level.setBlock(middle.east(), GanysWorks.FOCUSED_LAVA_CELL.get().defaultBlockState(), 3);
+        level.setBlock(middle.above(), GanysWorks.FOCUSED_LAVA_CELL.get().defaultBlockState(), 3);
+        level.setBlock(middle.west(), GanysWorks.DENSE_LAVA_CELL.get().defaultBlockState(), 3);
+        helper.assertTrue(FocusedLavaCellBlock.getCellCount(level, middle) == 2, "focused cell count wrong");
+        helper.succeed();
+    }
+
+    /** The village finder exists with its recipe; using it only searches, so the test world stays as it is. */
+    @GameTest(template = "empty")
+    public static void villageFinder(GameTestHelper helper) {
+        ItemStack finder = new ItemStack(GanysWorks.VILLAGE_FINDER.get());
+        helper.assertTrue(finder.getItem() instanceof VillageFinderItem, "village finder has the wrong item class");
+        helper.assertTrue(hasRecipe(helper, "village_finder"), "village finder recipe missing");
+        helper.succeed();
+    }
+
+    /** Wither seeds are added to nether fortress chests. */
+    @GameTest(template = "empty")
+    public static void witherSeedLoot(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        helper.assertTrue(server.getResourceManager().getResource(GanysCollection.id("loot_modifiers/wither_seeds_from_fortress.json")).isPresent(),
+                "fortress loot modifier missing");
+        LootTable table = server.getLootData().getLootTable(GanysCollection.id("chests/wither_seeds"));
+        helper.assertTrue(table != LootTable.EMPTY, "wither seed table missing");
+        helper.succeed();
+    }
+
+    private static boolean key(Component c, String suffix) {
+        return c.getContents() instanceof TranslatableContents t && t.getKey().endsWith(suffix);
+    }
+
+    /** A coal upgrade turns a vanilla spawner into an extended one; tiers go in order and options need free slots. */
+    @GameTest(template = "empty")
+    public static void extendedSpawner(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        level.setBlock(pos, Blocks.SPAWNER.defaultBlockState(), 3);
+        if (level.getBlockEntity(pos) instanceof SpawnerBlockEntity old) old.setEntityId(EntityType.PIG, level.getRandom());
+        ItemStack coal = new ItemStack(GanysMachines.SPAWNER_UPGRADES.get(SpawnerUpgrade.Kind.TIER_0).get());
+        helper.assertTrue(SpawnerUpgrade.of(coal) == SpawnerUpgrade.Kind.TIER_0, "upgrade data map missing");
+        helper.assertTrue(ExtendedSpawnerBlock.convert(level, pos, null, coal), "coal upgrade did not convert the spawner");
+        if (!(level.getBlockEntity(pos) instanceof ExtendedSpawnerBlockEntity be)) {
+            helper.fail("extended spawner has no block entity");
+            return;
+        }
+        helper.assertTrue(BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.PIG).equals(be.mob()), "converted spawner lost its mob");
+        helper.assertTrue(be.slots() == 0 && be.spawnCount() == 4, "tier 0 spawner has the wrong stats");
+        helper.assertFalse(be.apply(SpawnerUpgrade.Kind.TIER_2, ItemStack.EMPTY), "tier 2 went on before tier 1");
+        helper.assertFalse(be.apply(SpawnerUpgrade.Kind.QUANTITY, ItemStack.EMPTY), "option went on with no free slot");
+        helper.assertTrue(be.apply(SpawnerUpgrade.Kind.TIER_1,
+                new ItemStack(GanysMachines.SPAWNER_UPGRADES.get(SpawnerUpgrade.Kind.TIER_1).get())), "tier 1 refused");
+        helper.assertTrue(be.slots() == 2, "tier 1 does not give 2 slots");
+        helper.assertTrue(be.apply(SpawnerUpgrade.Kind.IGNORE_CONDITIONS,
+                new ItemStack(GanysMachines.SPAWNER_UPGRADES.get(SpawnerUpgrade.Kind.IGNORE_CONDITIONS).get())), "option refused");
+        helper.assertFalse(be.apply(SpawnerUpgrade.Kind.IGNORE_CONDITIONS, ItemStack.EMPTY), "a single option went on twice");
+        helper.assertTrue(be.apply(SpawnerUpgrade.Kind.QUANTITY,
+                new ItemStack(GanysMachines.SPAWNER_UPGRADES.get(SpawnerUpgrade.Kind.QUANTITY).get())), "quantity refused");
+        helper.assertTrue(be.spawnCount() == 5 && be.slotsUsed() == 2, "quantity did not add a spawn");
+        helper.assertFalse(be.apply(SpawnerUpgrade.Kind.RANGE, ItemStack.EMPTY), "option went on with every slot used");
+        int spawned = 0;
+        for (int i = 0; i < 6 && spawned == 0; i++) spawned = be.spawn(level, level.getRandom());
+        helper.assertTrue(spawned > 0, "extended spawner spawned nothing");
+        helper.assertTrue(hasRecipe(helper, "spawner_upgrade_silky"), "silky upgrade recipe missing");
+        helper.succeed();
+    }
+
+    /** The skeleton spawners are items that place a skeleton and a wither skeleton. */
+    @GameTest(template = "empty")
+    public static void skeletonSpawners(GameTestHelper helper) {
+        SkeletonSpawnerItem plain = GanysMachines.SKELETON_SPAWNER.get();
+        SkeletonSpawnerItem wither = GanysMachines.WITHER_SKELETON_SPAWNER.get();
+        helper.assertTrue(plain.type() == EntityType.SKELETON && wither.type() == EntityType.WITHER_SKELETON, "spawners hold the wrong mobs");
+        if (helper.getLevel().getDifficulty() != Difficulty.PEACEFUL) {
+            ItemStack stack = new ItemStack(wither);
+            ServerPlayer player = holding(helper, stack);
+            BlockPos floor = helper.absolutePos(new BlockPos(2, 0, 2));
+            wither.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hitTop(floor)));
+            helper.assertEntityPresent(EntityType.WITHER_SKELETON);
+            helper.assertTrue(stack.isEmpty(), "wither skeleton spawner was not used up");
+        }
+        helper.succeed();
+    }
+
+    /** A powered dislocator breaks the block it faces into the chest behind it; a sensitive one waits for its filter. */
+    @GameTest(template = "empty")
+    public static void dislocators(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos chest = new BlockPos(1, 1, 1);
+        BlockPos self = new BlockPos(2, 1, 1);
+        BlockPos target = new BlockPos(3, 1, 1);
+        helper.setBlock(chest, Blocks.CHEST);
+        BlockState state = GanysMachines.DISLOCATOR.get().defaultBlockState().setValue(DislocatorBlock.FACING, Direction.EAST);
+        level.setBlock(helper.absolutePos(self), state, 3);
+        helper.setBlock(target, Blocks.DIRT);
+        if (!(level.getBlockEntity(helper.absolutePos(self)) instanceof DislocatorBlockEntity be)) {
+            helper.fail("dislocator has no block entity");
+            return;
+        }
+        be.onRedstone(level, state, true);
+        helper.assertTrue(helper.getBlockState(target).isAir(), "dislocator did not break the block");
+        helper.assertTrue(level.getBlockEntity(helper.absolutePos(chest)) instanceof ChestBlockEntity c && c.getItem(0).is(Items.DIRT),
+                "drop did not go into the chest");
+        BlockState sensing = GanysMachines.SENSORING_DISLOCATOR.get().defaultBlockState().setValue(DislocatorBlock.FACING, Direction.EAST);
+        level.setBlock(helper.absolutePos(self), sensing, 3);
+        helper.setBlock(target, Blocks.STONE);
+        if (!(level.getBlockEntity(helper.absolutePos(self)) instanceof DislocatorBlockEntity s)) {
+            helper.fail("sensitive dislocator has no block entity");
+            return;
+        }
+        s.setFilter(new ItemStack(Items.DIRT));
+        DislocatorBlockEntity.serverTick(level, helper.absolutePos(self), sensing, s);
+        helper.assertBlockPresent(Blocks.STONE, target);
+        helper.setBlock(target, Blocks.DIRT);
+        for (int i = 0; i < 12; i++) DislocatorBlockEntity.serverTick(level, helper.absolutePos(self), sensing, s);
+        helper.assertTrue(helper.getBlockState(target).isAir(), "sensitive dislocator ignored its filter block");
+        helper.assertTrue(hasRecipe(helper, "cubic_sensoring_dislocator"), "cubic dislocator recipe missing");
+        helper.succeed();
+    }
+
+    /** Organic items count as matter from the data map (food falls back to its saturation), and 144 matter and coal press a coal block. */
+    @GameTest(template = "empty")
+    public static void organicMatterCompressor(GameTestHelper helper) {
+        helper.assertTrue(OrganicMatter.yield(new ItemStack(Items.CHARCOAL)) == 16, "charcoal yield wrong");
+        helper.assertTrue(OrganicMatter.yield(new ItemStack(Items.OAK_LOG)) == 4, "log tag yield wrong");
+        helper.assertTrue(OrganicMatter.yield(new ItemStack(GanysSurface.BLOCK_OF_POOP.get())) == 18, "poop block yield wrong");
+        helper.assertTrue(OrganicMatter.yield(new ItemStack(Items.BREAD)) > 0, "food fallback gives nothing");
+        helper.assertTrue(OrganicMatter.yield(new ItemStack(Items.COBBLESTONE)) == 0, "cobblestone counts as organic");
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
+        level.setBlock(pos, GanysMachines.ORGANIC_MATTER_COMPRESSOR.get().defaultBlockState(), 3);
+        if (!(level.getBlockEntity(pos) instanceof OrganicMatterCompressorBlockEntity be)) {
+            helper.fail("compressor has no block entity");
+            return;
+        }
+        be.setItem(0, new ItemStack(GanysSurface.BLOCK_OF_POOP.get(), 9));
+        be.setItem(OrganicMatterCompressorBlockEntity.COAL, new ItemStack(Items.COAL, 2));
+        // the height limit reads the position passed in, so run it as if deep underground
+        BlockPos deep = new BlockPos(pos.getX(), -60, pos.getZ());
+        BlockState state = level.getBlockState(pos);
+        for (int i = 0; i < OrganicMatterCompressorBlockEntity.PRESS_TIME + 20; i++)
+            OrganicMatterCompressorBlockEntity.serverTick(level, deep, state, be);
+        helper.assertTrue(be.getItem(OrganicMatterCompressorBlockEntity.OUTPUT).is(Items.COAL_BLOCK), "no coal block pressed");
+        helper.assertTrue(be.getItem(OrganicMatterCompressorBlockEntity.COAL).getCount() == 1, "coal was not used once");
+        helper.assertTrue(be.getItem(0).isEmpty(), "matter use wrong");
+        be.setItem(0, new ItemStack(GanysSurface.BLOCK_OF_POOP.get(), 9));
+        int before = be.getItem(0).getCount();
+        OrganicMatterCompressorBlockEntity.serverTick(level, pos.atY(level.getMaxBuildHeight() - 1), state, be);
+        helper.assertTrue(be.getItem(0).getCount() == before, "compressor ran above its height limit");
+        helper.succeed();
+    }
+
+    /** The horsalyser reads a horse's stats and the gearalyser reads armour and weapons. */
+    @GameTest(template = "empty")
+    public static void analysers(GameTestHelper helper) {
+        var horse = helper.spawn(EntityType.HORSE, new Vec3(2.5, 1.0, 2.5));
+        var lines = HorsalyserItem.analyse(horse);
+        helper.assertTrue(lines.size() == 8 && key(lines.get(0), "header") && key(lines.get(7), "end"), "horsalyser lines wrong");
+        var armour = GearalyserItem.stats(new ItemStack(Items.DIAMOND_CHESTPLATE));
+        helper.assertTrue(armour.stream().anyMatch(c -> key(c, "armour")
+                && ((TranslatableContents) c.getContents()).getArgs()[0].equals(8)), "chestplate armour wrong");
+        var sword = GearalyserItem.stats(new ItemStack(Items.DIAMOND_SWORD));
+        helper.assertTrue(sword.stream().anyMatch(c -> key(c, "damage")), "sword has no damage line");
+        helper.assertTrue(key(GearalyserItem.stats(new ItemStack(Items.STICK)).get(0), "gear"), "stick is not just a gear");
+        helper.assertTrue(hasRecipe(helper, "gearalyser") && hasRecipe(helper, "horsalyser"), "analyser recipes missing");
+        helper.succeed();
+    }
+
+    /** A shrub site needs ground, three air above and lava beside it; it grows on tilled netherrack under glowstone. */
+    @GameTest(template = "empty")
+    public static void witherShrubPatches(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos ground = new BlockPos(2, 1, 2);
+        helper.setBlock(ground, Blocks.NETHERRACK);
+        helper.assertFalse(WitherShrubFeature.fits(level, helper.absolutePos(ground)), "site fits with no lava");
+        helper.setBlock(new BlockPos(3, 1, 2), Blocks.LAVA);
+        helper.assertTrue(WitherShrubFeature.fits(level, helper.absolutePos(ground)), "site beside lava does not fit");
+        WitherShrubFeature.grow(level, helper.absolutePos(ground), level.getRandom());
+        helper.assertBlockPresent(GanysBlocks.TILLED_NETHERRACK.get(), ground);
+        helper.assertBlockPresent(GanysBlocks.WITHER_SHRUB.get(), ground.above());
+        helper.assertBlockPresent(Blocks.GLOWSTONE, ground.above(2));
+        var features = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
+        helper.assertTrue(features.getHolder(ResourceKey.create(Registries.CONFIGURED_FEATURE, GanysCollection.id("wither_shrub_patches"))).isPresent(),
+                "wither shrub configured feature missing");
         helper.succeed();
     }
 }

@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": {
+    "item": "minecraft:bookshelf"
+  },
+  "second": {
+    "item": "minecraft:flint"
+  },
+  "results": [
+    {
+      "id": "minecraft:oak_planks",
+      "count": 6
+    },
+    {
+      "id": "minecraft:book",
+      "count": 3
+    }
+  ]
+}

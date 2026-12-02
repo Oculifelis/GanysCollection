@@ -16,6 +16,19 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.items.wrapper.InvWrapper;
+import net.minecraftforge.items.wrapper.SidedInvWrapper;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraft.world.WorldlyContainer;
+import dev.oculifelis.ganys.block.ChestPropellantBlock;
+import dev.oculifelis.ganys.block.ChestPropellantBlockEntity;
+import dev.oculifelis.ganys.block.FilteringHopperBlockEntity;
+import dev.oculifelis.ganys.block.GanysContainerBlockEntity;
+import dev.oculifelis.ganys.block.InfiniteWaterHandler;
+import dev.oculifelis.ganys.block.InfiniteWaterSourceBlockEntity;
+import dev.oculifelis.ganys.block.InventoryBinderBlockEntity;
+import dev.oculifelis.ganys.block.MagmaticCentrifugeBlockEntity;
+import dev.oculifelis.ganys.block.VolcanicFurnaceBlockEntity;
+import dev.oculifelis.ganys.block.WorkTableBlockEntity;
 import dev.oculifelis.ganys.item.EnderScytheItem;
 import dev.oculifelis.ganys.block.WeepingPodBlock;
 import java.util.Collection;
@@ -49,7 +62,8 @@ import javax.annotation.Nullable;
 public final class GanysEvents {
     public static void register(IEventBus modBus) {
         DataMaps.register(InteractionData.CROP_SEEDS, InteractionData.FREEZING, InteractionData.DETECTOR_FLUIDS, MobHead.DATA_MAP,
-                CakeFood.DATA_MAP, SoulTnt.DATA_MAP, ClubKnockback.DATA_MAP, BlazeGolemStats.DATA_MAP, SceptreStats.DATA_MAP);
+                CakeFood.DATA_MAP, SoulTnt.DATA_MAP, ClubKnockback.DATA_MAP, BlazeGolemStats.DATA_MAP, SceptreStats.DATA_MAP,
+                EnderFurnaceFuel.DATA_MAP, SpawnerUpgrade.DATA_MAP, OrganicMatter.DATA_MAP, VolcanicMelting.DATA_MAP);
         DataMaps.init();
         modBus.addListener((net.minecraftforge.event.entity.EntityAttributeCreationEvent e) ->
                 e.put(GanysSurface.BLAZE_GOLEM.get(), dev.oculifelis.ganys.entity.BlazeGolem.createAttributes().build()));
@@ -61,10 +75,21 @@ public final class GanysEvents {
         bus.addListener(GanysEvents::lightning);
         bus.addListener(GanysEvents::bonemeal);
         bus.addListener(GanysEvents::fireproofChest);
+        bus.addListener(dev.oculifelis.ganys.item.HorsalyserItem::attack);
+        bus.addListener(GanysEvents::upgradeSpawner);
+    }
+
+    /** A coal spawner upgrade used on a vanilla spawner turns it into an extended spawner. */
+    private static void upgradeSpawner(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getEntity().isShiftKeyDown()) return;
+        if (!dev.oculifelis.ganys.block.ExtendedSpawnerBlock.convert(event.getLevel(), event.getPos(), event.getEntity(), event.getItemStack())) return;
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
     }
 
     /** Right-clicking the side of obsidian with a ghast tear plants a weeping pod there. */
     private static void plantPod(PlayerInteractEvent.RightClickBlock event) {
+        if (!dev.oculifelis.ganys.config.GanysConfig.enabled("weeping_pod")) return;
         ItemStack stack = event.getItemStack();
         if (!stack.is(GanysTags.PLANTS_WEEPING_POD) || event.getFace() == null) return;
         Level level = event.getLevel();
@@ -108,16 +133,56 @@ public final class GanysEvents {
         return be == null ? null : be.getCapability(ForgeCapabilities.ITEM_HANDLER, side).resolve().orElse(null);
     }
 
+    /** The fluid handler a block entity offers on a side, or null. */
+    public static @Nullable IFluidHandler fluidHandler(Level level, BlockPos pos, @Nullable Direction side) {
+        BlockEntity be = level.getBlockEntity(pos);
+        return be == null ? null : be.getCapability(ForgeCapabilities.FLUID_HANDLER, side).resolve().orElse(null);
+    }
+
+    private static boolean offersItems(BlockEntity be) {
+        return be instanceof SoulChestBlockEntity || be instanceof VoidCrateBlockEntity || be instanceof AnchoredEnderChestBlockEntity
+                || be instanceof WorldlyContainer && be instanceof GanysContainerBlockEntity || be instanceof WorkTableBlockEntity
+                || be instanceof FilteringHopperBlockEntity || be instanceof InventoryBinderBlockEntity || be instanceof ChestPropellantBlockEntity;
+    }
+
+    private static @Nullable IItemHandler items(BlockEntity be, @Nullable Direction side) {
+        if (be instanceof AnchoredEnderChestBlockEntity chest) return chest.ender() == null ? null : new InvWrapper(chest);
+        if (be instanceof InventoryBinderBlockEntity binder) return binder.inventory();
+        if (be instanceof ChestPropellantBlockEntity) {
+            Level level = be.getLevel();
+            if (level == null) return null;
+            BlockPos target = ChestPropellantBlock.target(level, be.getBlockPos());
+            return target == null ? null : itemHandler(level, target, side);
+        }
+        if (be instanceof WorldlyContainer sided && be instanceof GanysContainerBlockEntity)
+            return side == null ? new InvWrapper(sided) : new SidedInvWrapper(sided, side);
+        return be instanceof Container c ? new InvWrapper(c) : null;
+    }
+
+    private static @Nullable IFluidHandler fluids(BlockEntity be) {
+        if (be instanceof VolcanicFurnaceBlockEntity furnace) return furnace.tank();
+        if (be instanceof MagmaticCentrifugeBlockEntity centrifuge) return centrifuge.tank();
+        if (be instanceof InfiniteWaterSourceBlockEntity) return InfiniteWaterHandler.INSTANCE;
+        return null;
+    }
+
     /** Soul chests and void crates always offer their slots; an anchored ender chest only while its owner is online. */
     private static void attachCapabilities(AttachCapabilitiesEvent<BlockEntity> event) {
         BlockEntity be = event.getObject();
-        if (!(be instanceof SoulChestBlockEntity || be instanceof VoidCrateBlockEntity || be instanceof AnchoredEnderChestBlockEntity)) return;
-        event.addCapability(GanysCollection.id("items"), new ICapabilityProvider() {
+        if (offersItems(be)) event.addCapability(GanysCollection.id("items"), new ICapabilityProvider() {
             @Override
             public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
                 if (cap != ForgeCapabilities.ITEM_HANDLER) return LazyOptional.empty();
-                if (be instanceof AnchoredEnderChestBlockEntity chest && chest.ender() == null) return LazyOptional.empty();
-                return LazyOptional.of(() -> new InvWrapper((Container) be)).cast();
+                IItemHandler handler = items(be, side);
+                return handler == null ? LazyOptional.empty() : LazyOptional.of(() -> handler).cast();
+            }
+        });
+        if (fluids(be) != null) event.addCapability(GanysCollection.id("fluids"), new ICapabilityProvider() {
+            @Override
+            public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
+                if (cap != ForgeCapabilities.FLUID_HANDLER) return LazyOptional.empty();
+                IFluidHandler handler = fluids(be);
+                return handler == null ? LazyOptional.empty() : LazyOptional.of(() -> handler).cast();
             }
         });
     }
@@ -140,7 +205,7 @@ public final class GanysEvents {
         LivingEntity victim = event.getEntity();
         if (!(victim.level() instanceof ServerLevel level)) return;
         ItemStack weapon = event.getSource().getEntity() instanceof Player p ? p.getMainHandItem() : ItemStack.EMPTY;
-        MobHead head = MobHead.of(victim.getType());
+        MobHead head = dev.oculifelis.ganys.config.GanysConfig.enabled("mob_heads") ? MobHead.of(victim.getType()) : null;
         if (head != null) {
             int looting = weapon.isEmpty() ? 0 : EnchantmentHelper.getItemEnchantmentLevel(Enchantments.MOB_LOOTING, weapon);
             if (head.random() && victim.getRandom().nextInt(head.rollBound(looting)) == 0) {
@@ -180,6 +245,7 @@ public final class GanysEvents {
     private static void bonemeal(BonemealEvent event) {
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
+        if (!dev.oculifelis.ganys.config.GanysConfig.enabled("ender_flower")) return;
         if (level.dimension() != Level.END || !event.getBlock().is(GanysTags.ENDER_FLOWER_SOIL) || !level.getBlockState(pos.above()).isAir()) return;
         if (!level.isClientSide()) {
             level.setBlockAndUpdate(pos.above(), GanysBlocks.ENDER_FLOWER.get().defaultBlockState());

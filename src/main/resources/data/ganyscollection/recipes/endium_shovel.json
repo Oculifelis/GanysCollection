@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "endium"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [

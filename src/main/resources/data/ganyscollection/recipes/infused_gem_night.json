@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "time_manipulator"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yyy",
+    "yxy",
+    "yyy"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:clock"
+    },
+    "y": [
+      {
+        "item": "minecraft:brown_mushroom"
+      },
+      {
+        "item": "minecraft:red_mushroom"
+      },
+      {
+        "item": "minecraft:rotten_flesh"
+      }
+    ]
+  },
+  "result": {
+    "item": "ganyscollection:infused_gem_night",
+    "count": 4
+  }
+}

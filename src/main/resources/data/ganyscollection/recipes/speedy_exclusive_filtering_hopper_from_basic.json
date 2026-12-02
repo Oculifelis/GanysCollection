@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "filtering_hoppers"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yxy"
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:speedy_basic_filtering_hopper"
+    },
+    "y": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:speedy_exclusive_filtering_hopper",
+    "count": 1
+  }
+}

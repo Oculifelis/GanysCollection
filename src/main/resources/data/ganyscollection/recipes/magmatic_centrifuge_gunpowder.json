@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": {
+    "item": "minecraft:coal"
+  },
+  "second": {
+    "item": "minecraft:blaze_powder"
+  },
+  "results": [
+    {
+      "id": "minecraft:gunpowder",
+      "count": 1
+    }
+  ]
+}

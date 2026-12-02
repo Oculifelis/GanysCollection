@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "#forge:teleporting_not_supported",
+      "required": false
+    }
+  ]
+}

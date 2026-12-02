@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": {
+    "item": "minecraft:sand"
+  },
+  "second": {
+    "item": "minecraft:sand"
+  },
+  "results": [
+    {
+      "id": "minecraft:glass",
+      "count": 2
+    }
+  ]
+}

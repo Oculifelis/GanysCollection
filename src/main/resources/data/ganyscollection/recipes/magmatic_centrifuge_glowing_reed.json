@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": {
+    "item": "ganyscollection:glowing_reed"
+  },
+  "second": {
+    "item": "ganyscollection:glowing_reed"
+  },
+  "results": [
+    {
+      "id": "minecraft:glowstone_dust",
+      "count": 2
+    },
+    {
+      "id": "minecraft:sugar",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "storage_case"
+    }
+  ],
+  "type": "ganyscollection:storage_case_unpack"
+}

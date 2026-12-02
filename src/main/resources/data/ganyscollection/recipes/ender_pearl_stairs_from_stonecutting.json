@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_pearl_blocks"
+    }
+  ],
   "type": "minecraft:stonecutting",
   "ingredient": {
     "item": "ganyscollection:ender_pearl_block"

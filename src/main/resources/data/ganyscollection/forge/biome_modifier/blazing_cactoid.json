@@ -1,4 +1,10 @@
 {
+  "forge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "blazing_cactoid"
+    }
+  ],
   "type": "forge:add_features",
   "biomes": "#minecraft:is_nether",
   "features": "ganyscollection:blazing_cactoid",

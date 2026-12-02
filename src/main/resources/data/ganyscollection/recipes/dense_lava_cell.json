@@ -1,0 +1,30 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "lava_cells"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yxy",
+    "xzx",
+    "yxy"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:lava_bucket"
+    },
+    "y": {
+      "item": "minecraft:diamond"
+    },
+    "z": {
+      "item": "minecraft:fire_charge"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:dense_lava_cell",
+    "count": 1
+  }
+}

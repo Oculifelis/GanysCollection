@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_furnace"
+    }
+  ],
+  "type": "ganyscollection:ender_furnace",
+  "ingredients": [
+    {
+      "tag": "minecraft:skulls"
+    },
+    {
+      "tag": "minecraft:skulls"
+    }
+  ],
+  "result": {
+    "item": "minecraft:ender_pearl",
+    "count": 4
+  }
+}

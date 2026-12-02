@@ -325,6 +325,36 @@ public final class GanysSurface {
     /** Thrown poop and bat poop share one entity; it carries the thrown stack and draws it. */
     public static final Supplier<EntityType<ThrownPoop>> THROWN_POOP = ENTITIES.register("poop", () -> EntityType.Builder.<ThrownPoop>of(ThrownPoop::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("poop"));
 
+    // tranche E
+    /** Item displays: a glass case in each dye colour that shows one item. */
+    public static final Map<DyeColor, DeferredBlock<dev.oculifelis.ganys.block.ItemDisplayBlock>> ITEM_DISPLAYS = new EnumMap<>(DyeColor.class);
+
+    static {
+        for (DyeColor c : DyeColor.values()) {
+            DeferredBlock<dev.oculifelis.ganys.block.ItemDisplayBlock> b = BLOCKS.registerBlock(c.getName() + "_item_display",
+                    dev.oculifelis.ganys.block.ItemDisplayBlock::new,
+                    Properties.of().mapColor(c.getMapColor()).strength(1.0F).sound(SoundType.GLASS).noOcclusion());
+            ITEM_DISPLAYS.put(c, b);
+            ITEMS.registerSimpleBlockItem(b);
+        }
+    }
+
+    public static final Supplier<BlockEntityType<dev.oculifelis.ganys.block.ItemDisplayBlockEntity>> ITEM_DISPLAY_ENTITY = BLOCK_ENTITIES.register(
+            "item_display", () -> BlockEntityType.Builder.of(dev.oculifelis.ganys.block.ItemDisplayBlockEntity::new,
+                    ITEM_DISPLAYS.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
+
+    /** Chest propellant: stacks on a chest and opens it from above. */
+    public static final DeferredBlock<dev.oculifelis.ganys.block.ChestPropellantBlock> CHEST_PROPELLANT = BLOCKS.registerBlock("chest_propellant",
+            dev.oculifelis.ganys.block.ChestPropellantBlock::new,
+            Properties.of().mapColor(MapColor.SAND).strength(1.0F).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredItem<BlockItem> CHEST_PROPELLANT_ITEM = ITEMS.registerSimpleBlockItem(CHEST_PROPELLANT);
+    public static final Supplier<BlockEntityType<dev.oculifelis.ganys.block.ChestPropellantBlockEntity>> CHEST_PROPELLANT_ENTITY = BLOCK_ENTITIES.register(
+            "chest_propellant", () -> BlockEntityType.Builder.of(dev.oculifelis.ganys.block.ChestPropellantBlockEntity::new, CHEST_PROPELLANT.get()).build(null));
+
+    /** Storage case: eight of one item packed into one. */
+    public static final DeferredItem<dev.oculifelis.ganys.item.StorageCaseItem> STORAGE_CASE = ITEMS.registerItem("storage_case",
+            dev.oculifelis.ganys.item.StorageCaseItem::new);
+
     private static DeferredItem<Item> food(String name, int nutrition, float saturation) {
         return ITEMS.registerSimpleItem(name, new Item.Properties().food(new FoodProperties.Builder().nutrition(nutrition).saturationMod(saturation).build()));
     }

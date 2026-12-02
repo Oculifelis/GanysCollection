@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": {
+    "item": "minecraft:leather"
+  },
+  "second": {
+    "item": "minecraft:flint"
+  },
+  "results": [
+    {
+      "id": "minecraft:string",
+      "count": 3
+    }
+  ]
+}

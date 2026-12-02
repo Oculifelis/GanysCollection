@@ -68,6 +68,12 @@ public final class GanysBlocks {
     public static final DeferredBlock<StairBlock> ENDER_PEARL_STAIRS = BLOCKS.registerBlock("ender_pearl_stairs",
             p -> new StairBlock(ENDER_PEARL_BLOCK.get().defaultBlockState(), p), pearl());
     public static final DeferredBlock<WallBlock> ENDER_PEARL_WALL = BLOCKS.registerBlock("ender_pearl_wall", WallBlock::new, pearl().forceSolidOn());
+    public static final DeferredBlock<Block> ENDSTONE_TILES = BLOCKS.registerBlock("endstone_tiles", Block::new,
+            Properties.copy(Blocks.END_STONE_BRICKS));
+    public static final DeferredBlock<StairBlock> ENDSTONE_TILE_STAIRS = BLOCKS.registerBlock("endstone_tile_stairs",
+            p -> new StairBlock(() -> ENDSTONE_TILES.get().defaultBlockState(), p), Properties.copy(Blocks.END_STONE_BRICK_STAIRS));
+    public static final DeferredBlock<WallBlock> ENDSTONE_TILE_WALL = BLOCKS.registerBlock("endstone_tile_wall", WallBlock::new,
+            Properties.copy(Blocks.END_STONE_BRICK_WALL).forceSolidOn());
     public static final DeferredBlock<EnderFlowerBlock> ENDER_FLOWER = BLOCKS.registerBlock("ender_flower", EnderFlowerBlock::new, Properties.copy(Blocks.DANDELION).mapColor(MapColor.COLOR_PURPLE).lightLevel(s -> 4));
     public static final DeferredBlock<dev.oculifelis.ganys.block.BlazeBlock> BLAZE_BLOCK = BLOCKS.registerBlock("blaze_block", dev.oculifelis.ganys.block.BlazeBlock::new, Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(5.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
 
