@@ -12,6 +12,9 @@ import dev.oculifelis.ganys.block.OrganicMatterCompressorBlockEntity;
 import dev.oculifelis.ganys.item.GearalyserItem;
 import dev.oculifelis.ganys.item.HorsalyserItem;
 import dev.oculifelis.ganys.item.SkeletonSpawnerItem;
+import dev.oculifelis.ganys.world.NetherCropFeature;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import dev.oculifelis.ganys.world.WitherShrubFeature;
 import dev.oculifelis.ganys.EnderFurnaceFuel;
 import dev.oculifelis.ganys.GanysWorks;
@@ -1470,6 +1473,41 @@ public final class GanysGameTests {
         var features = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.CONFIGURED_FEATURE);
         helper.assertTrue(features.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.CONFIGURED_FEATURE, GanysCollection.id("wither_shrub_patches"))).isPresent(),
                 "wither shrub configured feature missing");
+        helper.succeed();
+    }
+
+    /** Each wild nether crop is registered, added to the nether biomes, and grows from its own config on a lava-side site. */
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void netherCropPatches(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var features = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE);
+        var wastes = level.registryAccess().lookupOrThrow(Registries.BIOME)
+                .getOrThrow(net.minecraft.world.level.biome.Biomes.NETHER_WASTES).value();
+        helper.setBlock(new BlockPos(2, 1, 1), Blocks.LAVA);
+        helper.setBlock(new BlockPos(2, 1, 3), Blocks.LAVA);
+        Object[][] crops = {
+                {"glowing_reed_patches", new BlockPos(1, 1, 1), GanysBlocks.GLOWING_REED.get(), Blocks.NETHERRACK},
+                {"spectre_wheat_patches", new BlockPos(3, 1, 1), GanysBlocks.SPECTRE_WHEAT.get(), GanysBlocks.TILLED_NETHERRACK.get()},
+                {"quartz_berry_patches", new BlockPos(1, 1, 3), GanysBlocks.QUARTZ_BERRY_BUSH.get(), GanysBlocks.TILLED_NETHERRACK.get()},
+                {"hell_bush_patches", new BlockPos(3, 1, 3), GanysBlocks.HELL_BUSH.get(), GanysBlocks.TILLED_NETHERRACK.get()}};
+        for (Object[] c : crops) {
+            String name = (String) c[0];
+            BlockPos ground = (BlockPos) c[1];
+            var key = ResourceKey.create(Registries.CONFIGURED_FEATURE, GanysCollection.id(name));
+            var feature = features.get(key);
+            helper.assertTrue(feature.isPresent(), name + " configured feature missing");
+            helper.assertTrue(feature.get().value().config() instanceof NetherCropFeature.Config, name + " is not a nether crop feature");
+            var placed = ResourceKey.create(Registries.PLACED_FEATURE, GanysCollection.id(name));
+            helper.assertTrue(wastes.getGenerationSettings().features().stream().anyMatch(set -> set.stream().anyMatch(h -> h.is(placed))),
+                    name + " is not in the nether wastes");
+            helper.setBlock(ground, Blocks.SOUL_SAND);
+            helper.assertTrue(WitherShrubFeature.fits(level, helper.absolutePos(ground)), name + " lava-side site does not fit");
+            NetherCropFeature.grow(level, helper.absolutePos(ground), (NetherCropFeature.Config) feature.get().value().config(), level.getRandom());
+            helper.assertBlockPresent((Block) c[3], ground);
+            helper.assertBlockPresent((Block) c[2], ground.above());
+            BlockPos crop = helper.absolutePos(ground.above());
+            helper.assertTrue(level.getBlockState(crop).canSurvive(level, crop), name + " crop cannot stay where it generated");
+        }
         helper.succeed();
     }
 }
