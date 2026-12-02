@@ -1505,7 +1505,7 @@ public final class GanysGameTests {
             helper.assertBlockPresent((Block) c[3], ground);
             helper.assertBlockPresent((Block) c[2], ground.above());
             BlockPos crop = helper.absolutePos(ground.above());
-            helper.assertTrue(level.getBlockState(crop).canSurvive(level, crop), name + " crop cannot stay where it generated");
+            helper.assertTrue(level.getBlockState(crop).canSurvive(level, crop), name + " crop cannot stay on its site");
         }
         helper.succeed();
     }
