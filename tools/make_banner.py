@@ -34,10 +34,10 @@ def frame0(path):
 ROCK = {
     "end": frame0(B("endstone_tiles.png")),
     "surface": frame0(B("fertilised_soil_top.png")),
-    "nether": frame0(B("tilled_netherrack_top.png")),
+    "nether": frame0(B("tilled_netherrack_top.png")).rotate(90),   # furrows run along the band
 }
 # top to bottom: (band, mean top edge, wave amplitude, phase, brightness)
-BANDS = [("end", 0, 0, 0.0, 0.92), ("surface", 22, 2.5, 0.6, 0.5), ("nether", 58, 2.5, 2.4, 0.9)]
+BANDS = [("end", 0, 0, 0.0, 0.92), ("surface", 22, 2.5, 0.6, 0.6), ("nether", 58, 2.5, 2.4, 0.9)]
 INK = (24, 14, 18, 255)
 
 
@@ -61,7 +61,11 @@ def strata(cv):
             c = scale(ROCK[band].getpixel((x % 16, y % 16)), bright)
             d = y - tops[i]
             if i and d < 1:
+                c = INK                                  # crisp ink seam between bands
+            elif i and d < 2:
                 c = scale(c, 1.3)                        # lit top edge of each band
+            elif i == 1:
+                c = scale(c, 1.0 - 0.25 * min(1.0, (d - 2) / 30.0))   # soil darkens with depth
             elif i < len(BANDS) - 1 and tops[i + 1] - y <= 1:
                 c = scale(c, 0.5)                        # shadow along the bottom of each band
             elif i < len(BANDS) - 1 and tops[i + 1] - y <= 2.5:
