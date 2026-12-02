@@ -6,8 +6,13 @@ a  Three worlds: a 50x50 badge split three ways like the banner's cut, endstone 
 b  Hero: the reinforced ender scythe at 1x on a 20x20 End night (dithered purple sky, a few stars, a strip of endstone
    tiles) and a hard shadow, no frame.
 c  Logo mark: the spritefade style (logokit/spritefade.py) with the cup of tea over a warm brown fade.
+Round 3 (--round 3), no items, built from the approved banner (tools/make_banner.py) on an 80x80 grid, the banner's
+own density at 400 px, with its teal Pixelify lettering:
+a  An 80x80 crop of the banner's End / Surface / Nether strata with a big Pixelify "G" (6 grid pixels per font pixel).
+b  The same crop with "Gany's" at the banner's own title size.
+c  End | Surface | Nether as three upright strips with wavy ink seams and a small "GC" monogram on the soil.
 Run from the repo root:
-    python tools/make_icon_options.py <out dir>   -> icon_a.png, icon_b.png, icon_c.png at 400x400
+    python tools/make_icon_options.py <out dir> [--round 2|3]   -> icon_a.png, icon_b.png, icon_c.png at 400x400
 """
 import math
 import os
@@ -16,8 +21,12 @@ import sys
 from PIL import Image
 
 sys.path.insert(0, "H:/AI_MC_Modding/_toolkit/logokit")
-from bannerkit import BAYER, palette  # noqa: E402
+from bannerkit import BAYER, Canvas, palette  # noqa: E402
+from pixeltitle import pixel_mask  # noqa: E402
 import spritefade as sf  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import make_banner as mb  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEX = os.path.join(ROOT, "src", "main", "resources", "assets", "ganyscollection", "textures")
@@ -178,14 +187,111 @@ def icon_c():
     return sf.icon(I("cup_of_tea.png"), tint=(150, 95, 60), seed=5)
 
 
+R3 = 80   # same density as the banner: 80 grid pixels at x5 = 400
+
+
+def banner_crop(x0):
+    cv = Canvas(mb.W, mb.H)
+    mb.strata(cv)
+    out = Canvas(R3, R3)
+    out.im.paste(cv.im.crop((x0, 0, x0 + R3, R3)))
+    return out
+
+
+def corners(cv, r=4):
+    """Round the corners and run a 1-pixel ink line round the edge, lit teal inside on the top and left."""
+    px = cv.im.load()
+    def inside(x, y):
+        dx = max(0, r - x, x - (R3 - 1 - r)); dy = max(0, r - y, y - (R3 - 1 - r))
+        return dx * dx + dy * dy <= r * r + 0.5
+    edge = []
+    for y in range(R3):
+        for x in range(R3):
+            if not inside(x, y):
+                px[x, y] = (0, 0, 0, 0)
+            elif any(not (0 <= x + a < R3 and 0 <= y + b < R3) or not inside(x + a, y + b)
+                     for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                edge.append((x, y))
+    for x, y in edge:
+        px[x, y] = mb.INK
+    return cv
+
+
+GRAIN = [[1.0, 1.04, 0.97, 1.0], [0.96, 1.0, 1.03, 0.98], [1.03, 0.98, 1.0, 1.04], [1.0, 0.96, 1.02, 0.97]]
+
+
+def grain(cv, m, ox, oy, k):
+    """A barely-there tone pattern inside a big letter, one cell per font pixel, so the wide teal faces aren't flat.
+    The lit and shadowed edge pixels keep their colours."""
+    px = cv.im.load()
+    pts = {(ox + x, oy + y) for x, y in m}
+    for x, y in pts:
+        if all((x + a, y + b) in pts for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            f = GRAIN[((y - oy) // k + (x - ox) // k) % 4][((x - ox) + (y - oy)) % 4]
+            px[x, y] = mb.scale(px[x, y], f)
+
+
+def r3_a(x0=88, k=6):
+    cv = banner_crop(x0)
+    m, w, h = pixel_mask("G", k)
+    ox, oy = (R3 - w) // 2 - 1, (R3 - h) // 2 + 2
+    mb.title(cv, m, ox, oy, drop=(2, 3))
+    grain(cv, m, ox, oy, k)
+    return corners(cv).im
+
+
+def r3_b(x0=88):
+    cv = banner_crop(x0)
+    m, w, h = pixel_mask("Gany's", 2, gap=2)
+    mb.title(cv, m, (R3 - w) // 2, 38 - h // 2)
+    return corners(cv).im
+
+
+def r3_c(k=2):
+    """End | Surface | Nether as three upright strips with wavy ink seams, the GC monogram across the middle."""
+    cv = Canvas(R3, R3)
+    order = ["end", "surface", "nether"]
+    bright = {b: f for b, _, _, _, f in mb.BANDS}
+    def seam(i, y):
+        base = (24, 56)[i - 1]
+        return base + 2.0 * math.sin(y / 11.0 + i * 1.9) + 1.2 * math.sin(y / 5.0 + i)
+    for y in range(R3):
+        tops = [-99, seam(1, y), seam(2, y)]
+        for x in range(R3):
+            i = max(j for j in range(3) if x >= tops[j])
+            band = order[i]
+            t = mb.ROCK[band] if band != "nether" else mb.ROCK["nether"].rotate(-90)
+            col = mb.scale(t.getpixel((x % 16, y % 16)), bright[band])
+            d = x - tops[i]
+            if i and d < 1:
+                col = mb.INK
+            elif i and d < 2:
+                col = mb.scale(col, 1.3)
+            elif i < 2 and tops[i + 1] - x <= 1:
+                col = mb.scale(col, 0.5)
+            elif i < 2 and tops[i + 1] - x <= 2.5:
+                col = mb.scale(col, 0.72)
+            col = mb.scale(col, 1.0 - 0.18 * (y / R3))              # a little darker toward the foot
+            cv.put(x, y, col)
+    m, w, h = pixel_mask("GC", k, gap=k)
+    mb.title(cv, m, (R3 - w) // 2, (R3 - h) // 2, drop=(1, 2))
+    return corners(cv).im
+
+
 def save(im, path):
     k = 400 // im.width
     im.resize((im.width * k, im.height * k), Image.NEAREST).save(path)
 
 
 if __name__ == "__main__":
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "build", "icon_options")
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("out", nargs="?", default=os.path.join(ROOT, "build", "icon_options"))
+    ap.add_argument("--round", choices=("2", "3"), default="3")
+    a = ap.parse_args()
+    out, rnd = a.out, a.round
     os.makedirs(out, exist_ok=True)
-    for name, fn in (("a", icon_a), ("b", icon_b), ("c", icon_c)):
+    sets = {"2": (icon_a, icon_b, icon_c), "3": (r3_a, r3_b, r3_c)}[rnd]
+    for name, fn in zip("abc", sets):
         save(fn(), os.path.join(out, "icon_%s.png" % name))
     print("wrote", out)
