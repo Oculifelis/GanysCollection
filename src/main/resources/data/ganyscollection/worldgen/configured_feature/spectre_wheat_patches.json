@@ -1,0 +1,12 @@
+{
+  "type": "ganyscollection:nether_crop",
+  "config": {
+    "crop": "ganyscollection:spectre_wheat",
+    "soil": "ganyscollection:tilled_netherrack",
+    "site_rate": 20,
+    "kinds": 6,
+    "age_bound": 7,
+    "min_y": 24,
+    "max_y": 84
+  }
+}

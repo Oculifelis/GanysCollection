@@ -1,0 +1,12 @@
+{
+  "forge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "quartz_berries"
+    }
+  ],
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": "ganyscollection:quartz_berry_patches",
+  "step": "vegetal_decoration"
+}
