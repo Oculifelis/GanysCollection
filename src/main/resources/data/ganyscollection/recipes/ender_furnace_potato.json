@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_furnace"
+    }
+  ],
+  "type": "ganyscollection:ender_furnace",
+  "ingredients": [
+    {
+      "item": "minecraft:poisonous_potato"
+    }
+  ],
+  "result": {
+    "item": "minecraft:potato",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "extended_spawner"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xyx",
+    "yzy",
+    "xyx"
+  ],
+  "key": {
+    "x": {
+      "tag": "minecraft:skulls"
+    },
+    "y": {
+      "tag": "minecraft:skulls"
+    },
+    "z": {
+      "item": "ganyscollection:nether_core"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:spawner_upgrade_quantity",
+    "count": 1
+  }
+}

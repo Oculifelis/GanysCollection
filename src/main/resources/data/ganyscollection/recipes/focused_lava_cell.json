@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "lava_cells"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "zzz",
+    "xyx",
+    "xwx"
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:dense_lava_cell"
+    },
+    "y": {
+      "tag": "ganyscollection:coloured_chiseled_quartz_blocks"
+    },
+    "z": {
+      "item": "ganyscollection:blaze_ingot"
+    },
+    "w": {
+      "item": "ganyscollection:nether_core"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:focused_lava_cell",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "dislocators"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxy",
+    "xwx",
+    "yxx"
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:sensoring_dislocator"
+    },
+    "y": {
+      "item": "minecraft:glass"
+    },
+    "w": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:cubic_sensoring_dislocator",
+    "count": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": {
+    "item": "ganyscollection:spectre_wheat"
+  },
+  "second": {
+    "tag": "forge:gems/diamond"
+  },
+  "results": [
+    {
+      "id": "ganyscollection:spooky_flour",
+      "count": 1
+    },
+    {
+      "id": "minecraft:diamond",
+      "count": 1
+    }
+  ]
+}

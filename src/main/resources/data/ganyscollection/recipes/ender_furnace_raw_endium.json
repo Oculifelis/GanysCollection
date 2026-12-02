@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_furnace"
+    }
+  ],
+  "type": "ganyscollection:ender_furnace",
+  "ingredients": [
+    {
+      "tag": "forge:ores/diamond"
+    }
+  ],
+  "result": {
+    "item": "ganyscollection:raw_endium",
+    "count": 1
+  }
+}

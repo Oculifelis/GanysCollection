@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "filtering_hoppers"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " z ",
+    "yxy"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:hopper"
+    },
+    "y": {
+      "item": "minecraft:ender_pearl"
+    },
+    "z": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:basic_filtering_hopper",
+    "count": 1
+  }
+}

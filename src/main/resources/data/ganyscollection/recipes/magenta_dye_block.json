@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "dye_blocks"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [

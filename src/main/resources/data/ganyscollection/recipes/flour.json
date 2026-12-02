@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "flour"
+    }
+  ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [

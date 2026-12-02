@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "cooked_egg"
+    }
+  ],
   "type": "minecraft:smelting",
   "category": "misc",
   "ingredient": {

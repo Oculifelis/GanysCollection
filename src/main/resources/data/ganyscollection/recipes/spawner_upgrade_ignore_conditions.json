@@ -1,0 +1,30 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "extended_spawner"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xyx",
+    "yzy",
+    "xyx"
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:fire_charging_cap"
+    },
+    "y": {
+      "item": "ganyscollection:dense_lava_cell"
+    },
+    "z": {
+      "item": "ganyscollection:nether_core"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:spawner_upgrade_ignore_conditions",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "ganyscollection:block/item_display",
+  "textures": {
+    "frame": "ganyscollection:block/item_display",
+    "floor": "minecraft:block/light_gray_wool"
+  }
+}

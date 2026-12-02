@@ -1,0 +1,37 @@
+package dev.oculifelis.ganys.block;
+
+import com.mojang.serialization.MapCodec;
+import dev.oculifelis.ganys.GanysMachines;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import javax.annotation.Nullable;
+
+/** The volcanic furnace block: glows while its tank holds lava and recounts focused lava cells when a neighbour changes. */
+public class VolcanicFurnaceBlock extends NetherMachineBlock {
+
+    public VolcanicFurnaceBlock(Properties properties) {
+        super(properties);
+    }
+
+
+    @Override
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos orientation, boolean moved) {
+        super.neighborChanged(state, level, pos, block, orientation, moved);
+        if (level.getBlockEntity(pos) instanceof VolcanicFurnaceBlockEntity be) be.recountCells();
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new VolcanicFurnaceBlockEntity(pos, state);
+    }
+
+    @Override
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide() ? null : createTickerHelper(type, GanysMachines.VOLCANIC_FURNACE_ENTITY.get(), VolcanicFurnaceBlockEntity::serverTick);
+    }
+}

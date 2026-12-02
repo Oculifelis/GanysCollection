@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_scythe"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [

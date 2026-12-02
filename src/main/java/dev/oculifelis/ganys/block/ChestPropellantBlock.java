@@ -1,0 +1,76 @@
+package dev.oculifelis.ganys.block;
+
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+import javax.annotation.Nullable;
+
+/**
+ * A pillar stacked on top of a chest (up to 16 high) that reaches down to it: using the pillar opens the chest, and hoppers
+ * and pipes on the pillar move items in and out of the chest.
+ */
+public class ChestPropellantBlock extends BaseEntityBlock {
+    public static final int MAX_PILE_SIZE = 17;
+    private static final VoxelShape SHAPE = Block.box(1.12, 0, 1.12, 14.88, 16, 14.88);
+
+    public ChestPropellantBlock(Properties properties) {
+        super(properties);
+    }
+
+
+    /** The first block under the pillar that holds items and is not another propellant, or null. */
+    public static @Nullable BlockPos target(Level level, BlockPos pos) {
+        for (int i = 1; i < MAX_PILE_SIZE; i++) {
+            BlockPos p = pos.below(i);
+            BlockState s = level.getBlockState(p);
+            if (s.getBlock() instanceof ChestPropellantBlock) continue;
+            if (dev.oculifelis.ganys.GanysEvents.itemHandler(level, p, null) != null) return p;
+            return null;
+        }
+        return null;
+    }
+
+    private static BlockHitResult moved(BlockHitResult hit, BlockPos from, BlockPos to) {
+        Vec3 shift = Vec3.atLowerCornerOf(to.subtract(from));
+        return new BlockHitResult(hit.getLocation().add(shift), hit.getDirection(), to, false);
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (stack.is(asItem())) return InteractionResult.PASS;
+        BlockPos target = target(level, pos);
+        if (target == null) return InteractionResult.PASS;
+        return level.getBlockState(target).use(level, player, hand, moved(hit, pos, target));
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+
+    @Override
+    public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new ChestPropellantBlockEntity(pos, state);
+    }
+}

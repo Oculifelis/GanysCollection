@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "thermal_smelter"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "yzy"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:coal"
+    },
+    "y": {
+      "item": "minecraft:lava_bucket"
+    },
+    "z": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:thermal_smelter",
+    "count": 1
+  }
+}

@@ -4,6 +4,7 @@ import javax.annotation.Nullable;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /** Item stack data kept in the stack's NBT. */
@@ -39,6 +40,32 @@ public final class GanysComponents {
         } else {
             stack.getOrCreateTag().putInt(SCYTHE_CHARGES, charges);
         }
+    }
+
+    /** The item a storage case holds; the case stands for eight of it. */
+    public static final String STORED_ITEM = "ganyscollection:stored_item";
+    /** The mob an extended spawner item places, kept when a silky spawner is broken. */
+    public static final String SPAWNER_MOB = "ganyscollection:spawner_mob";
+
+    public static @Nullable ItemStack storedItem(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        if (tag == null || !tag.contains(STORED_ITEM, 10)) return null;
+        ItemStack inner = ItemStack.of(tag.getCompound(STORED_ITEM));
+        return inner.isEmpty() ? null : inner;
+    }
+
+    public static void setStoredItem(ItemStack stack, ItemStack inner) {
+        stack.getOrCreateTag().put(STORED_ITEM, inner.copyWithCount(1).save(new CompoundTag()));
+    }
+
+    public static @Nullable ResourceLocation spawnerMob(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        if (tag == null || !tag.contains(SPAWNER_MOB, 8)) return null;
+        return ResourceLocation.tryParse(tag.getString(SPAWNER_MOB));
+    }
+
+    public static void setSpawnerMob(ItemStack stack, ResourceLocation mob) {
+        stack.getOrCreateTag().putString(SPAWNER_MOB, mob.toString());
     }
 
     private GanysComponents() {

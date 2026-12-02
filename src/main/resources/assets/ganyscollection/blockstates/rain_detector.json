@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "ganyscollection:block/rain_detector"
+    },
+    "powered=true": {
+      "model": "ganyscollection:block/rain_detector"
+    }
+  }
+}

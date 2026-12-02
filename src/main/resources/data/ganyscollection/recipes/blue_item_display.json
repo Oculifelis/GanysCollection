@@ -1,0 +1,27 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "item_display"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "x x",
+    "xyx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:glass_pane"
+    },
+    "y": {
+      "item": "minecraft:blue_carpet"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:blue_item_display",
+    "count": 1
+  }
+}

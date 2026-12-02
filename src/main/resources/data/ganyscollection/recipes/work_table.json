@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "work_tables"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:crafting_table"
+    },
+    {
+      "tag": "forge:chests/wooden"
+    }
+  ],
+  "result": {
+    "item": "ganyscollection:work_table",
+    "count": 1
+  }
+}

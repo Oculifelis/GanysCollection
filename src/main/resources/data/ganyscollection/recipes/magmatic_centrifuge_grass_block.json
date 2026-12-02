@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": {
+    "item": "minecraft:dirt"
+  },
+  "second": {
+    "item": "minecraft:bone_meal"
+  },
+  "results": [
+    {
+      "id": "minecraft:grass_block",
+      "count": 1
+    }
+  ]
+}

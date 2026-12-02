@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "soul_glass"
+    }
+  ],
   "type": "minecraft:smelting",
   "category": "misc",
   "ingredient": {

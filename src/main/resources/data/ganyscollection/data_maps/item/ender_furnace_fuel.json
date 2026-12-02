@@ -1,0 +1,25 @@
+{
+  "forge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_furnace"
+    }
+  ],
+  "values": {
+    "minecraft:ender_pearl": {
+      "burn_time": 1600
+    },
+    "minecraft:ender_eye": {
+      "burn_time": 2000
+    },
+    "minecraft:end_stone": {
+      "burn_time": 10
+    },
+    "ganyscollection:ender_flower": {
+      "burn_time": 100
+    },
+    "ganyscollection:ender_pearl_block": {
+      "burn_time": 1600
+    }
+  }
+}

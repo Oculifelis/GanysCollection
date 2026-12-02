@@ -1,0 +1,14 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "endstone_tiles"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "ganyscollection:endstone_tiles"
+  },
+  "result": "ganyscollection:endstone_tile_wall",
+  "count": 1
+}

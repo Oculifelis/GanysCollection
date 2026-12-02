@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "ganyscollection:block/work_table_front",
+    "north": "ganyscollection:block/work_table_front",
+    "west": "ganyscollection:block/work_table_front",
+    "south": "ganyscollection:block/work_table_side",
+    "east": "ganyscollection:block/work_table_side",
+    "up": "ganyscollection:block/work_table_top",
+    "down": "minecraft:block/oak_planks"
+  }
+}

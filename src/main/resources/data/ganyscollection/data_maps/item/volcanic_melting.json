@@ -1,0 +1,118 @@
+{
+  "forge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "volcanic_furnace"
+    }
+  ],
+  "values": {
+    "#minecraft:planks": {
+      "amount": 5
+    },
+    "#minecraft:wooden_slabs": {
+      "amount": 2
+    },
+    "#minecraft:wooden_stairs": {
+      "amount": 7
+    },
+    "#minecraft:logs": {
+      "amount": 5
+    },
+    "#minecraft:saplings": {
+      "amount": 5
+    },
+    "#minecraft:leaves": {
+      "amount": 2
+    },
+    "#forge:foods": {
+      "amount": 5
+    },
+    "#forge:seeds": {
+      "amount": 5
+    },
+    "#forge:rods/wooden": {
+      "amount": 2
+    },
+    "#forge:nuggets": {
+      "amount": 2
+    },
+    "#forge:dyes": {
+      "amount": 7
+    },
+    "#minecraft:skulls": {
+      "amount": 32
+    },
+    "#minecraft:small_flowers": {
+      "amount": 0
+    },
+    "minecraft:experience_bottle": {
+      "amount": 0
+    },
+    "minecraft:snowball": {
+      "amount": 0
+    },
+    "minecraft:snow": {
+      "amount": 0
+    },
+    "minecraft:snow_block": {
+      "amount": 0
+    },
+    "minecraft:ice": {
+      "amount": 0
+    },
+    "minecraft:packed_ice": {
+      "amount": 0
+    },
+    "minecraft:blue_ice": {
+      "amount": 0
+    },
+    "minecraft:vine": {
+      "amount": 0
+    },
+    "minecraft:cactus": {
+      "amount": 0
+    },
+    "minecraft:potion": {
+      "amount": 0
+    },
+    "minecraft:splash_potion": {
+      "amount": 0
+    },
+    "minecraft:lingering_potion": {
+      "amount": 0
+    },
+    "minecraft:torch": {
+      "amount": 0
+    },
+    "ganyscollection:glowing_reed": {
+      "amount": 32
+    },
+    "ganyscollection:dense_lava_cell": {
+      "amount": 5000
+    },
+    "ganyscollection:focused_lava_cell": {
+      "amount": 25000
+    },
+    "minecraft:nether_star": {
+      "amount": 10000000
+    },
+    "minecraft:bedrock": {
+      "amount": 8000
+    },
+    "minecraft:dragon_egg": {
+      "amount": 2147483647
+    },
+    "minecraft:blaze_powder": {
+      "amount": 7
+    },
+    "minecraft:netherrack": {
+      "amount": 35
+    },
+    "minecraft:lava_bucket": {
+      "amount": 1000
+    },
+    "minecraft:spawner": {
+      "amount": 256
+    }
+  }
+}

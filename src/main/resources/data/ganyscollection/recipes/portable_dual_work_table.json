@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "work_tables"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "y ",
+    " x"
+  ],
+  "key": {
+    "y": {
+      "item": "ganyscollection:dual_work_table"
+    },
+    "x": {
+      "item": "minecraft:lead"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:portable_dual_work_table",
+    "count": 1
+  }
+}

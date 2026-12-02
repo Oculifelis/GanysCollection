@@ -1,0 +1,36 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "market"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "yzy",
+    "waw"
+  ],
+  "key": {
+    "x": {
+      "tag": "minecraft:planks"
+    },
+    "y": {
+      "item": "minecraft:item_frame"
+    },
+    "z": {
+      "tag": "ganyscollection:item_displays"
+    },
+    "w": {
+      "item": "minecraft:stone"
+    },
+    "a": {
+      "item": "minecraft:chiseled_stone_bricks"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:market",
+    "count": 1
+  }
+}
