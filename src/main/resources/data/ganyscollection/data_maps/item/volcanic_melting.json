@@ -1,0 +1,328 @@
+{
+  "values": {
+    "#minecraft:planks": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 5
+    },
+    "#minecraft:wooden_slabs": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 2
+    },
+    "#minecraft:wooden_stairs": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 7
+    },
+    "#minecraft:logs": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 5
+    },
+    "#minecraft:saplings": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 5
+    },
+    "#minecraft:leaves": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 2
+    },
+    "#c:foods": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 5
+    },
+    "#c:seeds": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 5
+    },
+    "#c:rods/wooden": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 2
+    },
+    "#c:nuggets": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 2
+    },
+    "#c:dyes": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 7
+    },
+    "#minecraft:skulls": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 32
+    },
+    "#minecraft:small_flowers": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 0
+    },
+    "minecraft:experience_bottle": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 0
+    },
+    "minecraft:snowball": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 0
+    },
+    "minecraft:snow": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 0
+    },
+    "minecraft:snow_block": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 0
+    },
+    "minecraft:ice": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 0
+    },
+    "minecraft:packed_ice": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 0
+    },
+    "minecraft:blue_ice": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 0
+    },
+    "minecraft:vine": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 0
+    },
+    "minecraft:cactus": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 0
+    },
+    "minecraft:potion": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 0
+    },
+    "minecraft:splash_potion": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 0
+    },
+    "minecraft:lingering_potion": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 0
+    },
+    "minecraft:torch": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 0
+    },
+    "ganyscollection:glowing_reed": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 32
+    },
+    "ganyscollection:dense_lava_cell": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 5000
+    },
+    "ganyscollection:focused_lava_cell": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 25000
+    },
+    "minecraft:nether_star": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 10000000
+    },
+    "minecraft:bedrock": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 8000
+    },
+    "minecraft:dragon_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 2147483647
+    },
+    "minecraft:blaze_powder": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 7
+    },
+    "minecraft:netherrack": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 35
+    },
+    "minecraft:lava_bucket": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 1000
+    },
+    "minecraft:spawner": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "volcanic_furnace"
+        }
+      ],
+      "amount": 256
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "extended_spawner"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xyx",
+    "yzy",
+    "xyx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:nether_quartz_ore"
+    },
+    "y": {
+      "type": "neoforge:components",
+      "items": "minecraft:enchanted_book",
+      "strict": false,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:silk_touch": 1
+        }
+      }
+    },
+    "z": {
+      "item": "ganyscollection:nether_core"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:spawner_upgrade_silky",
+    "count": 1
+  }
+}

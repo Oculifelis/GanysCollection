@@ -50,14 +50,33 @@ public final class GanysEvents {
             e.register(ClubKnockback.DATA_MAP);
             e.register(BlazeGolemStats.DATA_MAP);
             e.register(SceptreStats.DATA_MAP);
+            e.register(EnderFurnaceFuel.DATA_MAP);
+            e.register(dev.oculifelis.ganys.SpawnerUpgrade.DATA_MAP);
+            e.register(dev.oculifelis.ganys.OrganicMatter.DATA_MAP);
+            e.register(VolcanicMelting.DATA_MAP);
         });
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) ->
                 e.put(GanysSurface.BLAZE_GOLEM.get(), dev.oculifelis.ganys.entity.BlazeGolem.createAttributes().build()));
         modBus.addListener((RegisterCapabilitiesEvent e) -> {
             e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysSurface.SOUL_CHEST_ENTITY.get(), (be, side) -> new InvWrapper(be));
             e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysSurface.VOID_CRATE_ENTITY.get(), (be, side) -> new InvWrapper(be));
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysWorks.ENDER_FURNACE_ENTITY.get(), (be, side) -> side == null ? new InvWrapper(be) : new net.neoforged.neoforge.items.wrapper.SidedInvWrapper(be, side));
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysWorks.WORK_TABLE_ENTITY.get(), (be, side) -> new InvWrapper(be));
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysMachines.ORGANIC_MATTER_COMPRESSOR_ENTITY.get(), (be, side) -> side == null ? new InvWrapper(be) : new net.neoforged.neoforge.items.wrapper.SidedInvWrapper(be, side));
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysMachines.VOLCANIC_FURNACE_ENTITY.get(), (be, side) -> side == null ? new InvWrapper(be) : new net.neoforged.neoforge.items.wrapper.SidedInvWrapper(be, side));
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysMachines.THERMAL_SMELTER_ENTITY.get(), (be, side) -> side == null ? new InvWrapper(be) : new net.neoforged.neoforge.items.wrapper.SidedInvWrapper(be, side));
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysMachines.MAGMATIC_CENTRIFUGE_ENTITY.get(), (be, side) -> side == null ? new InvWrapper(be) : new net.neoforged.neoforge.items.wrapper.SidedInvWrapper(be, side));
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysMachines.MARKET_ENTITY.get(), (be, side) -> side == null ? new InvWrapper(be) : new net.neoforged.neoforge.items.wrapper.SidedInvWrapper(be, side));
+            e.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GanysMachines.VOLCANIC_FURNACE_ENTITY.get(), (be, side) -> be.tank());
+            e.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GanysMachines.MAGMATIC_CENTRIFUGE_ENTITY.get(), (be, side) -> be.tank());
             e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysSurface.ANCHORED_ENDER_CHEST_ENTITY.get(),
                     (be, side) -> be.ender() != null ? new InvWrapper(be) : null);
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GanysSurface.CHEST_PROPELLANT_ENTITY.get(), (be, side) -> {
+                net.minecraft.world.level.Level level = be.getLevel();
+                if (level == null) return null;
+                net.minecraft.core.BlockPos target = dev.oculifelis.ganys.block.ChestPropellantBlock.target(level, be.getBlockPos());
+                return target == null ? null : level.getCapability(Capabilities.ItemHandler.BLOCK, target, side);
+            });
         });
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener(GanysEvents::tag);
@@ -67,10 +86,21 @@ public final class GanysEvents {
         bus.addListener(GanysEvents::lightning);
         bus.addListener(GanysEvents::bonemeal);
         bus.addListener(GanysEvents::fireproofChest);
+        bus.addListener(dev.oculifelis.ganys.item.HorsalyserItem::attack);
+        bus.addListener(GanysEvents::upgradeSpawner);
+    }
+
+    /** A coal spawner upgrade used on a vanilla spawner turns it into an extended spawner. */
+    private static void upgradeSpawner(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getEntity().isShiftKeyDown()) return;
+        if (!dev.oculifelis.ganys.block.ExtendedSpawnerBlock.convert(event.getLevel(), event.getPos(), event.getEntity(), event.getItemStack())) return;
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
     }
 
     /** Right-clicking the side of obsidian with a ghast tear plants a weeping pod there. */
     private static void plantPod(PlayerInteractEvent.RightClickBlock event) {
+        if (!dev.oculifelis.ganys.config.GanysConfig.enabled("weeping_pod")) return;
         ItemStack stack = event.getItemStack();
         if (!stack.is(GanysTags.PLANTS_WEEPING_POD) || event.getFace() == null) return;
         Level level = event.getLevel();
@@ -126,7 +156,7 @@ public final class GanysEvents {
         LivingEntity victim = event.getEntity();
         if (!(victim.level() instanceof ServerLevel level)) return;
         ItemStack weapon = event.getSource().getEntity() instanceof Player p ? p.getMainHandItem() : ItemStack.EMPTY;
-        MobHead head = MobHead.of(victim.getType());
+        MobHead head = dev.oculifelis.ganys.config.GanysConfig.enabled("mob_heads") ? MobHead.of(victim.getType()) : null;
         if (head != null) {
             int looting = weapon.isEmpty() ? 0 : level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
                     .get(Enchantments.LOOTING).map(h -> EnchantmentHelper.getItemEnchantmentLevel(h, weapon)).orElse(0);
@@ -172,6 +202,7 @@ public final class GanysEvents {
     private static void bonemeal(BonemealEvent event) {
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
+        if (!dev.oculifelis.ganys.config.GanysConfig.enabled("ender_flower")) return;
         if (level.dimension() != Level.END || !event.getState().is(GanysTags.ENDER_FLOWER_SOIL) || !level.getBlockState(pos.above()).isAir()) return;
         if (!level.isClientSide()) {
             level.setBlockAndUpdate(pos.above(), GanysBlocks.ENDER_FLOWER.get().defaultBlockState());

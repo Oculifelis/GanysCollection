@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_furnace"
+    }
+  ],
+  "type": "ganyscollection:ender_furnace",
+  "ingredients": [
+    {
+      "tag": "c:ores/diamond"
+    }
+  ],
+  "result": {
+    "id": "ganyscollection:raw_endium",
+    "count": 1
+  }
+}

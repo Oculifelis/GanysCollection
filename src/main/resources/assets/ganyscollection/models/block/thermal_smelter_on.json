@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "ganyscollection:block/thermal_smelter_top",
+    "bottom": "ganyscollection:block/thermal_smelter_bottom",
+    "side": "ganyscollection:block/thermal_smelter_side_on",
+    "front": "ganyscollection:block/thermal_smelter_front_on"
+  }
+}

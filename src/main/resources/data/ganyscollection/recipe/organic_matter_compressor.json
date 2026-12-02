@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "organic_matter_compressor"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "zzz",
+    "zxz",
+    "zyz"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:cauldron"
+    },
+    "y": {
+      "item": "minecraft:emerald"
+    },
+    "z": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:organic_matter_compressor",
+    "count": 1
+  }
+}

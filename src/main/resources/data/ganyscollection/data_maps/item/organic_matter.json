@@ -1,0 +1,715 @@
+{
+  "values": {
+    "#minecraft:small_flowers": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 3
+    },
+    "#minecraft:wool": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 3
+    },
+    "#minecraft:wool_carpets": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "#minecraft:logs": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 4
+    },
+    "#minecraft:planks": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 4
+    },
+    "#minecraft:wooden_slabs": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "#minecraft:wooden_stairs": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "#minecraft:saplings": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "#minecraft:leaves": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 1
+    },
+    "#minecraft:skulls": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 8
+    },
+    "#c:music_discs": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 4
+    },
+    "#c:rods/wooden": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 1
+    },
+    "#c:seeds": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 1
+    },
+    "#minecraft:wooden_doors": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "#minecraft:wooden_buttons": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "#c:dyes": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:cactus": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 4
+    },
+    "minecraft:grass_block": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 4
+    },
+    "minecraft:pumpkin": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 4
+    },
+    "minecraft:carved_pumpkin": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 4
+    },
+    "minecraft:melon": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 4
+    },
+    "minecraft:jack_o_lantern": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 4
+    },
+    "minecraft:short_grass": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 3
+    },
+    "minecraft:fern": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 3
+    },
+    "minecraft:tall_grass": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 3
+    },
+    "minecraft:dead_bush": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 3
+    },
+    "minecraft:lily_pad": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 3
+    },
+    "minecraft:vine": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 3
+    },
+    "minecraft:cobweb": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 3
+    },
+    "minecraft:wooden_sword": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:wooden_hoe": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:wooden_axe": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:wooden_shovel": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:wooden_pickaxe": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:leather_helmet": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:leather_chestplate": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:leather_leggings": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:leather_boots": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:oak_sign": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:saddle": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:book": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:fishing_rod": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:item_frame": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:oak_boat": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:bone": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:white_bed": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:filled_map": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:map": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:writable_book": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:written_book": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:carrot_on_a_stick": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:enchanted_book": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:name_tag": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:sugar": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:cake": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:slime_ball": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:paper": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:leather": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:lead": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:wheat": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:sugar_cane": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:feather": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:egg": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:bone_meal": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:ladder": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "ganyscollection:wooden_helmet": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "ganyscollection:wooden_chestplate": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "ganyscollection:wooden_leggings": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "ganyscollection:wooden_boots": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "ganyscollection:rot": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "ganyscollection:poop": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "ganyscollection:bat_poop": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "ganyscollection:tea_leaves": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "ganyscollection:tea_bag": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "ganyscollection:wooden_wrench": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "ganyscollection:horsalyser": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "ganyscollection:pine_cone": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 2
+    },
+    "minecraft:charcoal": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 16
+    },
+    "ganyscollection:block_of_poop": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "organic_matter_compressor"
+        }
+      ],
+      "yield": 18
+    }
+  }
+}

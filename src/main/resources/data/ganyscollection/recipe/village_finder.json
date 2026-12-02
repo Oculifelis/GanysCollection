@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "village_finder"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:leather"
+    },
+    "y": {
+      "item": "minecraft:ender_pearl"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:village_finder",
+    "count": 1
+  }
+}

@@ -17,6 +17,9 @@ public final class GanysTags {
     public static final TagKey<Block> ENDER_FLOWER_SOIL = block("ender_flower_soil");
     public static final TagKey<Block> BLAZING_CACTOID_SOIL = block("blazing_cactoid_soil");
     public static final TagKey<Block> WEEPING_POD_SUPPORTS = block("weeping_pod_supports");
+    public static final TagKey<Block> SHIFTER_BLACKLIST = block("shifter_blacklist");
+    public static final TagKey<net.minecraft.world.entity.EntityType<?>> SHIFTER_ENTITY_BLACKLIST = TagKey.create(Registries.ENTITY_TYPE, GanysCollection.id("shifter_entity_blacklist"));
+    public static final TagKey<net.minecraft.world.entity.EntityType<?>> NETHER_ONLY_SPAWNER_MOBS = TagKey.create(Registries.ENTITY_TYPE, GanysCollection.id("nether_only_spawner_mobs"));
     /** Heads that wake a blaze golem when set on two blaze blocks. */
     public static final TagKey<Block> BLAZE_GOLEM_HEADS = block("blaze_golem_heads");
     /** Items that plant a weeping pod on the side of a supporting block. */

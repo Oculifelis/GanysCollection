@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": {
+    "item": "minecraft:glowstone_dust"
+  },
+  "second": {
+    "item": "minecraft:netherrack"
+  },
+  "results": [
+    {
+      "id": "minecraft:redstone",
+      "count": 4
+    }
+  ]
+}

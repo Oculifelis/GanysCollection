@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": {
+    "item": "minecraft:diamond_horse_armor"
+  },
+  "second": {
+    "item": "minecraft:flint"
+  },
+  "results": [
+    {
+      "id": "minecraft:diamond",
+      "count": 6
+    }
+  ]
+}

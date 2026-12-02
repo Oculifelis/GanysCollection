@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": {
+    "item": "minecraft:rotten_flesh"
+  },
+  "second": {
+    "item": "minecraft:rotten_flesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:leather",
+      "count": 1
+    }
+  ]
+}

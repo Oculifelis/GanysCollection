@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "fertilised_soil"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yyy",
+    "xzx",
+    "yyy"
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:bat_poop"
+    },
+    "y": {
+      "item": "ganyscollection:fertiliser"
+    },
+    "z": {
+      "item": "minecraft:dirt"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:fertilised_soil",
+    "count": 1
+  }
+}

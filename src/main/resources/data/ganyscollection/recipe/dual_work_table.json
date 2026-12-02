@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "work_tables"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yyy",
+    "x x",
+    "yyy"
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:work_table"
+    },
+    "y": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:dual_work_table",
+    "count": 1
+  }
+}
