@@ -44,7 +44,7 @@ public class GearalyserItem extends Item {
 
     private static double attribute(ItemStack stack, Holder<Attribute> attr) {
         double sum = 0;
-        ItemAttributeModifiers mods = stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+        ItemAttributeModifiers mods = stack.getAttributeModifiers();
         for (ItemAttributeModifiers.Entry e : mods.modifiers()) if (e.attribute().equals(attr)) sum += e.modifier().amount();
         return sum;
     }
