@@ -8,6 +8,10 @@ Surface band.
 Icon: the spritefade style, the endium ingot over a fade in its own teal.
 Run from the repo root:
     python tools/make_banner.py [face]   -> branding/banner_*.png, branding/icon_*.png
+    python tools/make_banner.py --font PirataOne-Regular.ttf --text "Gany's Collection" --out x.png
+        -> only the banner, 1280x400, at x.png (font options; branding/ is left alone)
+    --variation Bold picks a named instance of a variable font; --height and --tracking size the title;
+    --pixel 2 sets Pixelify Sans on its own font grid instead.
 """
 import math
 import os
@@ -16,7 +20,7 @@ import sys
 from PIL import Image
 
 sys.path.insert(0, "H:/AI_MC_Modding/_toolkit/logokit")
-from bannerkit import Canvas, ttf_mask, mask_title, save_all, palette  # noqa: E402
+from bannerkit import Canvas, ttf_mask, ttf_mask_var, mask_title, up, save_all, palette  # noqa: E402
 import spritefade as sf  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -73,13 +77,19 @@ def strata(cv):
             cv.put(x, y, c)
 
 
-def banner(face):
+def banner(face, text="GANY'S COLLECTION", variation=None, max_h=24, tracking=2, thresh=0.47, pixel=0):
     cv = Canvas(W, H)
     strata(cv)
     teal = [c for c in palette(I("endium_ingot.png"), 8, top=24) if c[1] > 150][::-1]   # the ingot's teals, lightest first
     fill = teal + [scale(teal[-1], 0.82), scale(teal[-1], 0.68)]
     path = face if os.path.isabs(face) else FONTS + face
-    m, tw, th = ttf_mask(path, "GANY'S COLLECTION", max_w=212, max_h=24, tracking=2)
+    if pixel:                                    # a pixel font kept on its own grid, pixel grid pixels per font pixel
+        from pixeltitle import pixel_mask
+        m, tw, th = pixel_mask(text, pixel, face="pixelify", variation=variation or "Bold", gap=pixel + tracking - 2)
+    elif variation:
+        m, tw, th = ttf_mask_var(path, text, variation, max_w=212, max_h=max_h, tracking=tracking, thresh=thresh)
+    else:
+        m, tw, th = ttf_mask(path, text, max_w=212, max_h=max_h, tracking=tracking, thresh=thresh)
     ox, oy = (W - tw) // 2, 40 - th // 2
     mask_title(cv, m, ox, oy, fill, INK, shadow=(12, 6, 8, 255), bottom=scale(teal[-1], 0.5), drop=(1, 2))
     return cv.im
@@ -89,7 +99,28 @@ def icon():
     return sf.icon(I("endium_ingot.png"))
 
 
+def font_option(argv):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--font", required=True)
+    ap.add_argument("--text", default="GANY'S COLLECTION")
+    ap.add_argument("--variation")
+    ap.add_argument("--height", type=int, default=24)
+    ap.add_argument("--tracking", type=int, default=2)
+    ap.add_argument("--thresh", type=float, default=0.47)
+    ap.add_argument("--pixel", type=int, default=0, help="Pixelify Sans on its own grid at this scale")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+    im = banner(a.font, a.text, a.variation, a.height, a.tracking, a.thresh, a.pixel)
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    up(im, 5).save(a.out)
+    print("wrote", a.out)
+
+
 if __name__ == "__main__":
+    if any(x.startswith("--") for x in sys.argv[1:]):
+        font_option(sys.argv[1:])
+        sys.exit()
     face = sys.argv[1] if len(sys.argv) > 1 else "RussoOne-Regular.ttf"
     out = os.path.join(ROOT, "branding")
     ic = icon()
