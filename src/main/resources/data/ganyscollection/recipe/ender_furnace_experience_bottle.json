@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_furnace"
+    }
+  ],
+  "type": "ganyscollection:ender_furnace",
+  "ingredients": [
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "minecraft:potion",
+      "strict": false,
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:healing"
+        }
+      }
+    },
+    "ganyscollection:endstone_rod"
+  ],
+  "result": {
+    "id": "minecraft:experience_bottle",
+    "count": 1
+  }
+}

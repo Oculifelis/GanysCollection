@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "spectre_wheat"
+    }
+  ],
   "type": "minecraft:smelting",
   "category": "misc",
   "ingredient": "ganyscollection:spooky_flour",

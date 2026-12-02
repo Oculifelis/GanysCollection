@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_furnace"
+    }
+  ],
+  "type": "ganyscollection:ender_furnace",
+  "ingredients": [
+    "minecraft:ghast_tear",
+    "minecraft:sugar",
+    "minecraft:glowstone_dust",
+    "minecraft:experience_bottle"
+  ],
+  "result": {
+    "id": "minecraft:ender_pearl",
+    "count": 1
+  }
+}

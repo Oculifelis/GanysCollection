@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "dislocators"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "wxw",
+    "zyz",
+    "wzw"
+  ],
+  "key": {
+    "x": "ganyscollection:dislocator",
+    "y": "ganyscollection:block_detector",
+    "z": "minecraft:smooth_stone_slab",
+    "w": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "ganyscollection:sensoring_dislocator",
+    "count": 1
+  }
+}

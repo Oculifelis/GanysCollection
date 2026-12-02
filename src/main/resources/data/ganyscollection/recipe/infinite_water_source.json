@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "infinite_water_source"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yzy",
+    "zxz",
+    "yzy"
+  ],
+  "key": {
+    "x": "ganyscollection:infinite_bucket",
+    "y": "minecraft:iron_ingot",
+    "z": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "ganyscollection:infinite_water_source",
+    "count": 1
+  }
+}

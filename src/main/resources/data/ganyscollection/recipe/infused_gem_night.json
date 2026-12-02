@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "time_manipulator"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yyy",
+    "yxy",
+    "yyy"
+  ],
+  "key": {
+    "x": "minecraft:clock",
+    "y": [
+      "minecraft:brown_mushroom",
+      "minecraft:red_mushroom",
+      "minecraft:rotten_flesh"
+    ]
+  },
+  "result": {
+    "id": "ganyscollection:infused_gem_night",
+    "count": 4
+  }
+}

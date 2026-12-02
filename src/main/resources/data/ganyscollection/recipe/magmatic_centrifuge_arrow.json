@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": "minecraft:arrow",
+  "second": "minecraft:arrow",
+  "results": [
+    {
+      "id": "minecraft:flint",
+      "count": 2
+    },
+    {
+      "id": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "id": "minecraft:feather",
+      "count": 2
+    }
+  ]
+}

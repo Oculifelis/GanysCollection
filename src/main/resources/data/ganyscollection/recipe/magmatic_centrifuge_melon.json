@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": "minecraft:melon_slice",
+  "second": "minecraft:melon_slice",
+  "results": [
+    {
+      "id": "minecraft:melon_seeds",
+      "count": 3
+    }
+  ]
+}

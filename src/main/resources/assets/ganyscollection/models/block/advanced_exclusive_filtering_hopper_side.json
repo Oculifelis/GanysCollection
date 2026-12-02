@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/hopper_side",
+  "textures": {
+    "side": "ganyscollection:block/advanced_exclusive_filtering_hopper",
+    "top": "ganyscollection:block/exclusive_filtering_hopper_top",
+    "inside": "ganyscollection:block/basic_filtering_hopper_inside",
+    "particle": "ganyscollection:block/advanced_exclusive_filtering_hopper"
+  }
+}

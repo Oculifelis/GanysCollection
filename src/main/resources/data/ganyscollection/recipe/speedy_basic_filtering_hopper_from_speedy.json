@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "filtering_hoppers"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " z ",
+    "yxy"
+  ],
+  "key": {
+    "x": "ganyscollection:speedy_hopper",
+    "y": "minecraft:ender_pearl",
+    "z": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "ganyscollection:speedy_basic_filtering_hopper",
+    "count": 1
+  }
+}

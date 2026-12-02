@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_toggler"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "wwz",
+    "zyz",
+    "zww"
+  ],
+  "key": {
+    "w": "minecraft:redstone",
+    "y": "minecraft:ender_pearl",
+    "z": "#c:glass_blocks"
+  },
+  "result": {
+    "id": "ganyscollection:ender_toggler",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "inventory_binder"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "yzy",
+    "xxx"
+  ],
+  "key": {
+    "x": "minecraft:end_stone",
+    "y": "minecraft:ender_pearl",
+    "z": "#minecraft:skulls"
+  },
+  "result": {
+    "id": "ganyscollection:inventory_binder",
+    "count": 1
+  }
+}

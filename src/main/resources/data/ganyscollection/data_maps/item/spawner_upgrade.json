@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "extended_spawner"
+    }
+  ],
+  "values": {
+    "ganyscollection:spawner_upgrade_coal": {
+      "upgrade": "coal"
+    },
+    "ganyscollection:spawner_upgrade_iron": {
+      "upgrade": "iron"
+    },
+    "ganyscollection:spawner_upgrade_lapis": {
+      "upgrade": "lapis"
+    },
+    "ganyscollection:spawner_upgrade_gold": {
+      "upgrade": "gold"
+    },
+    "ganyscollection:spawner_upgrade_diamond": {
+      "upgrade": "diamond"
+    },
+    "ganyscollection:spawner_upgrade_emerald": {
+      "upgrade": "emerald"
+    },
+    "ganyscollection:spawner_upgrade_nether_star": {
+      "upgrade": "nether_star"
+    },
+    "ganyscollection:spawner_upgrade_dragon_egg": {
+      "upgrade": "dragon_egg"
+    },
+    "ganyscollection:spawner_upgrade_redstone": {
+      "upgrade": "redstone"
+    },
+    "ganyscollection:spawner_upgrade_no_player": {
+      "upgrade": "no_player"
+    },
+    "ganyscollection:spawner_upgrade_ignore_conditions": {
+      "upgrade": "ignore_conditions"
+    },
+    "ganyscollection:spawner_upgrade_silky": {
+      "upgrade": "silky"
+    },
+    "ganyscollection:spawner_upgrade_quantity": {
+      "upgrade": "quantity"
+    },
+    "ganyscollection:spawner_upgrade_range": {
+      "upgrade": "range"
+    }
+  }
+}

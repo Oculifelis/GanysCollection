@@ -24,13 +24,24 @@ public class GanysCollection {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
-    public GanysCollection(IEventBus modBus) {
+    public GanysCollection(IEventBus modBus, net.neoforged.fml.ModContainer modContainer) {
+        modContainer.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, dev.oculifelis.ganys.config.GanysConfig.SPEC);
+        dev.oculifelis.ganys.config.FeatureCondition.CONDITIONS.register(modBus);
+        dev.oculifelis.ganys.recipe.StorageCaseRecipe.SERIALIZERS.register(modBus);
         GanysBlocks.BLOCKS.register(modBus);
         GanysItems.ITEMS.register(modBus);
         GanysSurface.BLOCKS.register(modBus);
         GanysSurface.ITEMS.register(modBus);
         GanysSurface.BLOCK_ENTITIES.register(modBus);
         GanysSurface.ENTITIES.register(modBus);
+        GanysWorks.BLOCKS.register(modBus);
+        GanysWorks.ITEMS.register(modBus);
+        GanysWorks.BLOCK_ENTITIES.register(modBus);
+        GanysWorks.MENUS.register(modBus);
+        GanysWorks.RECIPE_TYPES.register(modBus);
+        GanysWorks.RECIPE_SERIALIZERS.register(modBus);
+        GanysMachines.register(modBus);
+        GanysEnd.register(modBus);
         GanysItems.TABS.register(modBus);
         GanysComponents.COMPONENTS.register(modBus);
         GanysEvents.register(modBus);
@@ -50,11 +61,16 @@ public class GanysCollection {
             DispenserBlock.registerBehavior(GanysSurface.SCEPTRE_OF_FIRE_CHARGING.get(), dev.oculifelis.ganys.item.SceptreItem.DISPENSE);
             DispenserBlock.registerBehavior(GanysSurface.SCEPTRE_OF_LIGHTNING.get(), dev.oculifelis.ganys.item.SceptreItem.DISPENSE);
             DispenserBlock.registerBehavior(GanysSurface.SCEPTRE_OF_WITHERING.get(), dev.oculifelis.ganys.item.SceptreItem.DISPENSE);
+            DispenserBlock.registerBehavior(GanysMachines.SKELETON_SPAWNER.get(), dev.oculifelis.ganys.item.SkeletonSpawnerItem.DISPENSE);
+            DispenserBlock.registerBehavior(GanysMachines.WITHER_SKELETON_SPAWNER.get(), dev.oculifelis.ganys.item.SkeletonSpawnerItem.DISPENSE);
+            DispenserBlock.registerBehavior(GanysMachines.INFUSED_GEM_NIGHT.get(), dev.oculifelis.ganys.block.TimeManipulatorBlock.DISPENSE);
+            DispenserBlock.registerBehavior(GanysMachines.INFUSED_GEM_DAY.get(), dev.oculifelis.ganys.block.TimeManipulatorBlock.DISPENSE);
         });
     }
 
     /** A hoe turns netherrack with air above it into tilled netherrack, unless another mod already claimed it. */
     private static void till(BlockEvent.BlockToolModificationEvent event) {
+        if (!dev.oculifelis.ganys.config.GanysConfig.enabled("tilled_netherrack")) return;
         if (event.getItemAbility() != ItemAbilities.HOE_TILL || !event.getState().is(GanysTags.TILLABLE_NETHERRACK)) return;
         if (event.getFinalState() != event.getState()) return;
         UseOnContext context = event.getContext();

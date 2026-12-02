@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "blazing_cactoid"
+    }
+  ],
   "type": "minecraft:smelting",
   "category": "misc",
   "ingredient": "ganyscollection:blazing_cactoid",
