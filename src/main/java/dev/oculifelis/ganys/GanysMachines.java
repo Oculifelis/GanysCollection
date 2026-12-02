@@ -23,6 +23,7 @@ import dev.oculifelis.ganys.item.SkeletonSpawnerItem;
 import dev.oculifelis.ganys.item.SpawnerUpgradeItem;
 import dev.oculifelis.ganys.menu.GearalyserMenu;
 import dev.oculifelis.ganys.menu.OrganicMatterCompressorMenu;
+import dev.oculifelis.ganys.world.NetherCropFeature;
 import dev.oculifelis.ganys.world.WitherShrubFeature;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -150,6 +151,8 @@ public final class GanysMachines {
     // Gany's Nether wither shrub world generation
     public static final Supplier<WitherShrubFeature> WITHER_SHRUB_FEATURE = FEATURES.register("wither_shrub",
             () -> new WitherShrubFeature(WitherShrubFeature.Config.CODEC));
+    public static final Supplier<NetherCropFeature> NETHER_CROP_FEATURE = FEATURES.register("nether_crop",
+            () -> new NetherCropFeature(NetherCropFeature.Config.CODEC));
 
     public static void register(net.neoforged.bus.api.IEventBus modBus) {
         BLOCKS.register(modBus);
