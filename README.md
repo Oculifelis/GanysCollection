@@ -2,11 +2,11 @@
 
 ![Gany's Collection](branding/banner_1280x400.png)
 
-Gany's Collection is an unofficial port of Gany's Nether, Gany's End and Gany's Surface by ganymedes01, all three in one mod. It adds Nether crops, endium tools and armour, tea, filtering hoppers, spawner upgrades and many small blocks and machines.
+Gany's Collection is an unofficial port of Gany's Nether, Gany's End and Gany's Surface by ganymedes01, all three in one mod. It adds Nether crops, endium tools and armour, tea, filtering hoppers, spawner upgrades and lava machines, nearly 300 blocks and items in all.
 
 **Requires [Fundamentum](https://www.curseforge.com/projects/1765941).** Minecraft 26.1.2 (NeoForge).
 
-Datapacks can change every recipe, the ender furnace, magmatic centrifuge and volcanic furnace tables, ender furnace fuels, spawner upgrades, organic matter values, sceptre settings, mob drops, chest loot and world generation. Tags pick crop soils, shifter blacklists and repair items. Every feature has its own switch in the common config.
+**Data driven.** Datapacks can change every recipe, the ender furnace, magmatic centrifuge and volcanic furnace tables, ender furnace fuels, spawner upgrades, organic matter values, sceptre settings, mob drops, chest loot and world generation. Tags pick crop soils, shifter blacklists and repair items. Every feature has its own switch in the common config.
 
 ## The Nether
 
