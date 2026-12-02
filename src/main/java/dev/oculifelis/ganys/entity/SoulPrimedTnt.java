@@ -3,6 +3,7 @@ package dev.oculifelis.ganys.entity;
 import dev.oculifelis.ganys.GanysSurface;
 import dev.oculifelis.ganys.SoulTnt;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -39,6 +40,13 @@ public class SoulPrimedTnt extends PrimedTnt {
         tnt.setBlockState(state);
         tnt.igniter = igniter;
         return tnt;
+    }
+
+    /** A summoned one with no fuse tag waits the default 80 ticks, as on newer versions, instead of blowing up at once. */
+    @Override
+    protected void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (!tag.contains(TAG_FUSE)) setFuse(80);
     }
 
     @Override
