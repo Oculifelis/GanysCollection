@@ -2,16 +2,17 @@
 
 Banner: a cut down through the three dimensions the mod covers, drawn from the mod's own block textures at 1x, front-on:
 endstone tiles for the End on top, fertilised soil for the Surface in the middle and tilled netherrack for the Nether at
-the bottom. Each band is lit along its top edge and shadowed under the band above. The title is set in a real typeface
-cut to pixels, filled with the endium ingot's teal, with a 1-pixel ink outline and a hard drop shadow, resting on the
-Surface band.
-Icon: the spritefade style, the endium ingot over a fade in its own teal.
+the bottom. Each band is lit along its top edge and shadowed under the band above. The title "Gany's Collection" is
+Pixelify Sans Bold kept on its own font grid at 2 grid pixels per font pixel, filled with the endium ingot's teal, with
+a 1-pixel ink outline and a hard drop shadow, resting on the Surface band.
+Icon (only with --icon): the spritefade style, the endium ingot over a fade in its own teal.
 Run from the repo root:
-    python tools/make_banner.py [face]   -> branding/banner_*.png, branding/icon_*.png
-    python tools/make_banner.py --font PirataOne-Regular.ttf --text "Gany's Collection" --out x.png
+    python tools/make_banner.py          -> branding/banner_1x.png and banner_1280x400/2560x800/5120x1600.png
+    python tools/make_banner.py --icon   -> the same, plus branding/icon_*.png
+    python tools/make_banner.py --pixel 0 --font PirataOne-Regular.ttf --out x.png
         -> only the banner, 1280x400, at x.png (font options; branding/ is left alone)
-    --variation Bold picks a named instance of a variable font; --height and --tracking size the title;
-    --pixel 2 sets Pixelify Sans on its own font grid instead.
+    --pixel 0 with --font sets a TTF cut to pixels instead of Pixelify; --variation picks a named instance of a
+    variable font; --height and --tracking size the title.
 """
 import math
 import os
@@ -77,11 +78,12 @@ def strata(cv):
             cv.put(x, y, c)
 
 
-def banner(face, text="GANY'S COLLECTION", variation=None, max_h=24, tracking=2, thresh=0.47, pixel=0):
+TITLE = "Gany's Collection"
+
+
+def banner(face="PixelifySans.ttf", text=TITLE, variation=None, max_h=24, tracking=2, thresh=0.47, pixel=2):
     cv = Canvas(W, H)
     strata(cv)
-    teal = [c for c in palette(I("endium_ingot.png"), 8, top=24) if c[1] > 150][::-1]   # the ingot's teals, lightest first
-    fill = teal + [scale(teal[-1], 0.82), scale(teal[-1], 0.68)]
     path = face if os.path.isabs(face) else FONTS + face
     if pixel:                                    # a pixel font kept on its own grid, pixel grid pixels per font pixel
         from pixeltitle import pixel_mask
@@ -90,44 +92,55 @@ def banner(face, text="GANY'S COLLECTION", variation=None, max_h=24, tracking=2,
         m, tw, th = ttf_mask_var(path, text, variation, max_w=212, max_h=max_h, tracking=tracking, thresh=thresh)
     else:
         m, tw, th = ttf_mask(path, text, max_w=212, max_h=max_h, tracking=tracking, thresh=thresh)
-    ox, oy = (W - tw) // 2, 40 - th // 2
-    mask_title(cv, m, ox, oy, fill, INK, shadow=(12, 6, 8, 255), bottom=scale(teal[-1], 0.5), drop=(1, 2))
+    title(cv, m, (W - tw) // 2, 40 - th // 2)
     return cv.im
+
+
+def title(cv, m, ox, oy, drop=(1, 2)):
+    """Shade a title mask in the endium ingot's teals, lightest first, with an ink outline and a hard drop shadow."""
+    teal = [c for c in palette(I("endium_ingot.png"), 8, top=24) if c[1] > 150][::-1]
+    fill = teal + [scale(teal[-1], 0.82), scale(teal[-1], 0.68)]
+    return mask_title(cv, m, ox, oy, fill, INK, shadow=(12, 6, 8, 255), bottom=scale(teal[-1], 0.5), drop=drop)
 
 
 def icon():
     return sf.icon(I("endium_ingot.png"))
 
 
-def font_option(argv):
+def main(argv):
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--font", required=True)
-    ap.add_argument("--text", default="GANY'S COLLECTION")
+    ap.add_argument("--font", default="PixelifySans.ttf", help="TTF in logokit/fonts, used with --pixel 0")
+    ap.add_argument("--text", default=TITLE)
     ap.add_argument("--variation")
     ap.add_argument("--height", type=int, default=24)
     ap.add_argument("--tracking", type=int, default=2)
     ap.add_argument("--thresh", type=float, default=0.47)
-    ap.add_argument("--pixel", type=int, default=0, help="Pixelify Sans on its own grid at this scale")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--pixel", type=int, default=2, help="Pixelify Sans on its own grid at this scale, 0 for --font")
+    ap.add_argument("--out", help="write only a 1280x400 banner here; branding/ is left alone")
+    ap.add_argument("--icon", action="store_true", help="also rewrite branding/icon_*.png")
     a = ap.parse_args(argv)
     im = banner(a.font, a.text, a.variation, a.height, a.tracking, a.thresh, a.pixel)
-    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    up(im, 5).save(a.out)
-    print("wrote", a.out)
+    if a.out:
+        os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+        up(im, 5).save(a.out)
+        print("wrote", a.out)
+        return
+    out = os.path.join(ROOT, "branding")
+    os.makedirs(out, exist_ok=True)
+    im.save(os.path.join(out, "banner_1x.png"))
+    for k in (5, 10, 20):
+        up(im, k).save(os.path.join(out, "banner_%dx%d.png" % (W * k, H * k)))
+    if a.icon:
+        ic = icon()
+        save_all(im, ic, out)
+        sf.save_sizes(ic, out)
+        for n in (200, 500):
+            p = os.path.join(out, "icon_%dx%d.png" % (n, n))
+            if os.path.exists(p):
+                os.remove(p)
+    print("wrote", out)
 
 
 if __name__ == "__main__":
-    if any(x.startswith("--") for x in sys.argv[1:]):
-        font_option(sys.argv[1:])
-        sys.exit()
-    face = sys.argv[1] if len(sys.argv) > 1 else "RussoOne-Regular.ttf"
-    out = os.path.join(ROOT, "branding")
-    ic = icon()
-    save_all(banner(face), ic, out)
-    sf.save_sizes(ic, out)
-    for n in (200, 500):
-        p = os.path.join(out, "icon_%dx%d.png" % (n, n))
-        if os.path.exists(p):
-            os.remove(p)
-    print("wrote", out)
+    main(sys.argv[1:])
