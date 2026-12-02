@@ -1,0 +1,12 @@
+{
+  "type": "ganyscollection:nether_crop",
+  "config": {
+    "crop": "ganyscollection:glowing_reed",
+    "soil": "minecraft:netherrack",
+    "site_rate": 20,
+    "kinds": 6,
+    "stack_chance": 10,
+    "min_y": 24,
+    "max_y": 84
+  }
+}

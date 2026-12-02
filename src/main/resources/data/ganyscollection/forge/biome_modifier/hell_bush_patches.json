@@ -1,0 +1,12 @@
+{
+  "forge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "lava_berries"
+    }
+  ],
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": "ganyscollection:hell_bush_patches",
+  "step": "vegetal_decoration"
+}

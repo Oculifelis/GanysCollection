@@ -1,0 +1,12 @@
+{
+  "forge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "spectre_wheat"
+    }
+  ],
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": "ganyscollection:spectre_wheat_patches",
+  "step": "vegetal_decoration"
+}

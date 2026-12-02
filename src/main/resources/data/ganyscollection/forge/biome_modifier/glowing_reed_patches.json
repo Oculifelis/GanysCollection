@@ -1,0 +1,12 @@
+{
+  "forge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "glowing_reed"
+    }
+  ],
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": "ganyscollection:glowing_reed_patches",
+  "step": "vegetal_decoration"
+}
