@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": "#c:dyes/black",
+  "second": "minecraft:yellow_wool",
+  "results": [
+    {
+      "id": "minecraft:sponge",
+      "count": 1
+    }
+  ]
+}

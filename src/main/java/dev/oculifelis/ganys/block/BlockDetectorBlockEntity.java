@@ -56,6 +56,11 @@ public class BlockDetectorBlockEntity extends BlockEntity {
     }
 
     private boolean matches(Level level, BlockPos at) {
+        return matches(level, at, filter);
+    }
+
+    /** True when the block (or fluid) at {@code at} is what the filter item stands for. Dislocators share this check. */
+    public static boolean matches(Level level, BlockPos at, ItemStack filter) {
         if (filter.isEmpty()) {
             return false;
         }

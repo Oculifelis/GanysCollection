@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "extended_spawner"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xyx",
+    "yzy",
+    "xyx"
+  ],
+  "key": {
+    "x": "minecraft:diamond",
+    "y": "minecraft:diamond_block",
+    "z": "ganyscollection:nether_core"
+  },
+  "result": {
+    "id": "ganyscollection:spawner_upgrade_diamond",
+    "count": 1
+  }
+}

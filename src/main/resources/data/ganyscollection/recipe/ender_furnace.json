@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "ender_furnace"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xxx"
+  ],
+  "key": {
+    "x": "minecraft:end_stone",
+    "y": "ganyscollection:endium_ingot"
+  },
+  "result": {
+    "id": "ganyscollection:ender_furnace",
+    "count": 1
+  }
+}

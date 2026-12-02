@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": "#minecraft:wool",
+  "second": "minecraft:flint",
+  "results": [
+    {
+      "id": "minecraft:string",
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "filtering_hoppers"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " z ",
+    "yxy",
+    " z "
+  ],
+  "key": {
+    "x": "ganyscollection:speedy_exclusive_filtering_hopper",
+    "y": "minecraft:diamond",
+    "z": "#c:glass_blocks"
+  },
+  "result": {
+    "id": "ganyscollection:advanced_exclusive_filtering_hopper",
+    "count": 1
+  }
+}

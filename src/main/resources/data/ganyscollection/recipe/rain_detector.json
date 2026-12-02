@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "rain_detector"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xyx",
+    "yyy",
+    "xyx"
+  ],
+  "key": {
+    "x": "minecraft:emerald",
+    "y": "#minecraft:wooden_slabs"
+  },
+  "result": {
+    "id": "ganyscollection:rain_detector",
+    "count": 1
+  }
+}

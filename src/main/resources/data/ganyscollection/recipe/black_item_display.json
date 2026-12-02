@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "item_display"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "x x",
+    "xyx"
+  ],
+  "key": {
+    "x": "minecraft:glass_pane",
+    "y": "minecraft:black_carpet"
+  },
+  "result": {
+    "id": "ganyscollection:black_item_display",
+    "count": 1
+  }
+}

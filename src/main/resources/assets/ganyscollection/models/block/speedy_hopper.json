@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/hopper",
+  "textures": {
+    "side": "ganyscollection:block/speedy_hopper",
+    "top": "minecraft:block/hopper_top",
+    "inside": "minecraft:block/hopper_inside",
+    "particle": "ganyscollection:block/speedy_hopper"
+  }
+}

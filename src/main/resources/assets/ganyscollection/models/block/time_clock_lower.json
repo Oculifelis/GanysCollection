@@ -1,0 +1,149 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "front_lower": "ganyscollection:block/time_clock_front_lower",
+    "side_lower": "ganyscollection:block/time_clock_side_lower",
+    "top": "ganyscollection:block/time_clock_top",
+    "particle": "ganyscollection:block/time_clock_side_lower"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ],
+          "texture": "#front_lower"
+        },
+        "south": {
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ],
+          "texture": "#side_lower"
+        },
+        "east": {
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ],
+          "texture": "#side_lower"
+        },
+        "west": {
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ],
+          "texture": "#side_lower"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#top",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        3,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            12,
+            13
+          ],
+          "texture": "#front_lower"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            12,
+            13
+          ],
+          "texture": "#side_lower"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            12,
+            13
+          ],
+          "texture": "#side_lower"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            12,
+            13
+          ],
+          "texture": "#side_lower"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#top"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

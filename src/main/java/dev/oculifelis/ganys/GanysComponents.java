@@ -18,6 +18,16 @@ public final class GanysComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SCYTHE_CHARGES = COMPONENTS.registerComponentType(
             "scythe_charges", b -> b.persistent(Codec.intRange(0, Integer.MAX_VALUE)).networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** The item a storage case holds; the case stands for eight of it. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.world.item.ItemStackTemplate>> STORED_ITEM =
+            COMPONENTS.registerComponentType("stored_item", b -> b.persistent(net.minecraft.world.item.ItemStackTemplate.CODEC)
+                    .networkSynchronized(net.minecraft.world.item.ItemStackTemplate.STREAM_CODEC));
+
+    /** The mob an extended spawner item places, kept when a silky spawner is broken. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.resources.Identifier>> SPAWNER_MOB =
+            COMPONENTS.registerComponentType("spawner_mob", b -> b.persistent(net.minecraft.resources.Identifier.CODEC)
+                    .networkSynchronized(net.minecraft.resources.Identifier.STREAM_CODEC));
+
     private GanysComponents() {
     }
 }

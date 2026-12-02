@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "endium"
+    }
+  ],
   "type": "neoforge:add_features",
   "biomes": "#minecraft:is_end",
   "features": "ganyscollection:endium_ore",
