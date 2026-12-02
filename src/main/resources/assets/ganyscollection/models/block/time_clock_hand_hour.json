@@ -1,0 +1,77 @@
+{
+  "textures": {
+    "hands": "ganyscollection:block/time_clock_hands",
+    "particle": "ganyscollection:block/time_clock_hands"
+  },
+  "elements": [
+    {
+      "from": [
+        7.6,
+        9.0,
+        3.55
+      ],
+      "to": [
+        8.4,
+        11.9,
+        3.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2,
+            12
+          ],
+          "texture": "#hands"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2,
+            12
+          ],
+          "texture": "#hands"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            12
+          ],
+          "texture": "#hands"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            12
+          ],
+          "texture": "#hands"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            12
+          ],
+          "texture": "#hands"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2,
+            12
+          ],
+          "texture": "#hands"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,130 @@
+{
+  "values": {
+    "ganyscollection:spawner_upgrade_coal": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "extended_spawner"
+        }
+      ],
+      "upgrade": "coal"
+    },
+    "ganyscollection:spawner_upgrade_iron": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "extended_spawner"
+        }
+      ],
+      "upgrade": "iron"
+    },
+    "ganyscollection:spawner_upgrade_lapis": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "extended_spawner"
+        }
+      ],
+      "upgrade": "lapis"
+    },
+    "ganyscollection:spawner_upgrade_gold": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "extended_spawner"
+        }
+      ],
+      "upgrade": "gold"
+    },
+    "ganyscollection:spawner_upgrade_diamond": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "extended_spawner"
+        }
+      ],
+      "upgrade": "diamond"
+    },
+    "ganyscollection:spawner_upgrade_emerald": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "extended_spawner"
+        }
+      ],
+      "upgrade": "emerald"
+    },
+    "ganyscollection:spawner_upgrade_nether_star": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "extended_spawner"
+        }
+      ],
+      "upgrade": "nether_star"
+    },
+    "ganyscollection:spawner_upgrade_dragon_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "extended_spawner"
+        }
+      ],
+      "upgrade": "dragon_egg"
+    },
+    "ganyscollection:spawner_upgrade_redstone": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "extended_spawner"
+        }
+      ],
+      "upgrade": "redstone"
+    },
+    "ganyscollection:spawner_upgrade_no_player": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "extended_spawner"
+        }
+      ],
+      "upgrade": "no_player"
+    },
+    "ganyscollection:spawner_upgrade_ignore_conditions": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "extended_spawner"
+        }
+      ],
+      "upgrade": "ignore_conditions"
+    },
+    "ganyscollection:spawner_upgrade_silky": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "extended_spawner"
+        }
+      ],
+      "upgrade": "silky"
+    },
+    "ganyscollection:spawner_upgrade_quantity": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "extended_spawner"
+        }
+      ],
+      "upgrade": "quantity"
+    },
+    "ganyscollection:spawner_upgrade_range": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "extended_spawner"
+        }
+      ],
+      "upgrade": "range"
+    }
+  }
+}

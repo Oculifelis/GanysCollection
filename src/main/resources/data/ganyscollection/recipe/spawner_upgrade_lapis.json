@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "extended_spawner"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xyx",
+    "yzy",
+    "xyx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "y": {
+      "item": "minecraft:lapis_block"
+    },
+    "z": {
+      "item": "ganyscollection:nether_core"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:spawner_upgrade_lapis",
+    "count": 1
+  }
+}

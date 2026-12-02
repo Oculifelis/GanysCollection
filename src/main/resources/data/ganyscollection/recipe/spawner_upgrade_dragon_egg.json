@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "extended_spawner"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xyx",
+    "yzy",
+    "xyx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:enchanted_golden_apple"
+    },
+    "y": {
+      "item": "ganyscollection:nether_core"
+    },
+    "z": {
+      "item": "minecraft:dragon_egg"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:spawner_upgrade_dragon_egg",
+    "count": 1
+  }
+}

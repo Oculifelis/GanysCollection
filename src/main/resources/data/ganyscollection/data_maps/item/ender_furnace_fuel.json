@@ -1,0 +1,49 @@
+{
+  "values": {
+    "minecraft:ender_pearl": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "ender_furnace"
+        }
+      ],
+      "burn_time": 1600
+    },
+    "minecraft:ender_eye": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "ender_furnace"
+        }
+      ],
+      "burn_time": 2000
+    },
+    "minecraft:end_stone": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "ender_furnace"
+        }
+      ],
+      "burn_time": 10
+    },
+    "ganyscollection:ender_flower": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "ender_furnace"
+        }
+      ],
+      "burn_time": 100
+    },
+    "ganyscollection:ender_pearl_block": {
+      "neoforge:conditions": [
+        {
+          "type": "ganyscollection:feature",
+          "feature": "ender_furnace"
+        }
+      ],
+      "burn_time": 1600
+    }
+  }
+}

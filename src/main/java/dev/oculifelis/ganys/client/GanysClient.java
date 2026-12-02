@@ -24,6 +24,10 @@ public final class GanysClient {
         modBus.addListener(GanysClient::itemTints);
         modBus.addListener(GanysClient::renderers);
         modBus.addListener(GanysClient::extensions);
+        modBus.addListener(GanysClient::screens);
+        modBus.addListener(TimeManipulatorRenderer::registerModels);
+        modBus.addListener(EmulatorModel::wrap);
+        modBus.addListener(EmulatorModel::tints);
         NeoForge.EVENT_BUS.addListener(GanysClient::fov);
     }
 
@@ -31,6 +35,9 @@ public final class GanysClient {
         event.registerBlockEntityRenderer(GanysSurface.SOUL_CHEST_ENTITY.get(), SoulChestRenderer::new);
         event.registerBlockEntityRenderer(GanysSurface.ANCHORED_ENDER_CHEST_ENTITY.get(), AnchoredEnderChestRenderer::new);
         event.registerBlockEntityRenderer(GanysSurface.HORSE_ARMOUR_STAND_ENTITY.get(), HorseArmourStandRenderer::new);
+        event.registerBlockEntityRenderer(GanysSurface.ITEM_DISPLAY_ENTITY.get(), ItemDisplayRenderer::new);
+        event.registerBlockEntityRenderer(GanysSurface.CHEST_PROPELLANT_ENTITY.get(), ChestPropellantRenderer::new);
+        event.registerBlockEntityRenderer(dev.oculifelis.ganys.GanysMachines.TIME_MANIPULATOR_ENTITY.get(), TimeManipulatorRenderer::new);
         event.registerEntityRenderer(GanysSurface.ANCHORED_ENDER_CHEST_MINECART.get(),
                 context -> new MinecartRenderer(context, ModelLayers.CHEST_MINECART));
         event.registerEntityRenderer(GanysSurface.SOUL_TNT_ENTITY.get(), TntRenderer::new);
@@ -49,6 +56,9 @@ public final class GanysClient {
     private static void blockTints(RegisterColorHandlersEvent.Block event) {
         GanysSurface.LEAF_WALLS.forEach((leaf, wall) -> event.register(
                 (state, level, pos, index) -> event.getBlockColors().getColor(leaf.defaultBlockState(), level, pos, index), wall.get()));
+        event.register((state, level, pos, index) -> event.getBlockColors().getColor(
+                net.minecraft.world.level.block.Blocks.WATER.defaultBlockState(), level, pos, index),
+                dev.oculifelis.ganys.GanysEnd.INFINITE_WATER_SOURCE.get());
     }
 
     private static void itemTints(RegisterColorHandlersEvent.Item event) {
@@ -67,6 +77,21 @@ public final class GanysClient {
             fov *= 1.0F - f * f * 0.15F;
         }
         event.setNewFovModifier(fov);
+    }
+
+    private static void screens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
+        event.register(dev.oculifelis.ganys.GanysWorks.ENDER_FURNACE_MENU.get(), EnderFurnaceScreen::new);
+        event.register(dev.oculifelis.ganys.GanysMachines.ORGANIC_MATTER_COMPRESSOR_MENU.get(), OrganicMatterCompressorScreen::new);
+        event.register(dev.oculifelis.ganys.GanysMachines.GEARALYSER_MENU.get(), GearalyserScreen::new);
+        event.register(dev.oculifelis.ganys.GanysMachines.VOLCANIC_FURNACE_MENU.get(), VolcanicFurnaceScreen::new);
+        event.register(dev.oculifelis.ganys.GanysMachines.THERMAL_SMELTER_MENU.get(), ThermalSmelterScreen::new);
+        event.register(dev.oculifelis.ganys.GanysMachines.MAGMATIC_CENTRIFUGE_MENU.get(), MagmaticCentrifugeScreen::new);
+        event.register(dev.oculifelis.ganys.GanysMachines.MARKET_MENU.get(), MarketScreen::new);
+        event.register(dev.oculifelis.ganys.GanysEnd.FILTERING_HOPPER_MENU.get(), FilteringHopperScreen::new);
+        event.register(dev.oculifelis.ganys.GanysEnd.ADVANCED_FILTERING_HOPPER_MENU.get(), FilteringHopperScreen::new);
+        event.register(dev.oculifelis.ganys.GanysWorks.WORK_TABLE_MENU.get(), WorkTableScreen::new);
+        event.register(dev.oculifelis.ganys.GanysWorks.DUAL_WORK_TABLE_MENU.get(), WorkTableScreen::new);
+        event.register(dev.oculifelis.ganys.GanysWorks.PORTABLE_DUAL_WORK_TABLE_MENU.get(), WorkTableScreen::new);
     }
 
     private GanysClient() {

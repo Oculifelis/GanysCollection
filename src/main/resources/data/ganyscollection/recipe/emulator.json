@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "emulator"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xyx",
+    "yyy",
+    "xyx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:ender_pearl"
+    },
+    "y": {
+      "tag": "minecraft:terracotta"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:emulator",
+    "count": 1
+  }
+}

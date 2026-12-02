@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "dislocators"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "zxz",
+    "y y",
+    "zyz"
+  ],
+  "key": {
+    "x": {
+      "item": "ganyscollection:obsidian_head"
+    },
+    "y": {
+      "tag": "minecraft:planks"
+    },
+    "z": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:dislocator",
+    "count": 1
+  }
+}

@@ -34,7 +34,7 @@ public class BlazeBlock extends Block {
 
     /** Checks the pattern with {@code pos} as the upper blaze block. */
     private void tryBuild(Level level, BlockPos pos) {
-        if (!(level instanceof ServerLevel server)) return;
+        if (!(level instanceof ServerLevel server) || !dev.oculifelis.ganys.config.GanysConfig.enabled("blaze_golem")) return;
         BlockPos below = pos.below(), above = pos.above();
         if (!level.getBlockState(below).is(this) || !level.getBlockState(above).is(GanysTags.BLAZE_GOLEM_HEADS)) return;
         BlazeGolem golem = GanysSurface.BLAZE_GOLEM.get().create(server);

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ganyscollection:block/sensoring_dislocator"
+    },
+    "facing=east": {
+      "model": "ganyscollection:block/sensoring_dislocator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ganyscollection:block/sensoring_dislocator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ganyscollection:block/sensoring_dislocator",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "ganyscollection:block/sensoring_dislocator",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "ganyscollection:block/sensoring_dislocator",
+      "x": 90
+    }
+  }
+}

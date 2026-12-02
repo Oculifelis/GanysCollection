@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "analysers"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xyx",
+    "xzx",
+    "xwx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:iron_ingot"
+    },
+    "y": {
+      "item": "minecraft:flint"
+    },
+    "z": {
+      "item": "minecraft:glass_pane"
+    },
+    "w": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:gearalyser",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "magmatic_centrifuge"
+    }
+  ],
+  "type": "ganyscollection:magmatic_centrifuge",
+  "first": {
+    "item": "minecraft:green_dye"
+  },
+  "second": {
+    "item": "minecraft:green_dye"
+  },
+  "results": [
+    {
+      "id": "minecraft:slime_ball",
+      "count": 1
+    }
+  ]
+}
