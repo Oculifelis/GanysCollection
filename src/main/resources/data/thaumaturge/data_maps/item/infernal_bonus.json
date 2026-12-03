@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "replace": false,
+  "values": {
+    "ganyscollection:raw_blaze_ingot": [
+      {
+        "chance": 0.33,
+        "count": 2,
+        "items": "ganyscollection:blaze_nugget"
+      }
+    ],
+    "ganyscollection:raw_endium": [
+      {
+        "chance": 0.33,
+        "count": 2,
+        "items": "ganyscollection:endium_nugget"
+      }
+    ]
+  }
+}

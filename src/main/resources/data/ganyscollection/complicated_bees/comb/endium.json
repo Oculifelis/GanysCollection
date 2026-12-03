@@ -1,0 +1,10 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "complicated_bees"
+    }
+  ],
+  "inner_color": "45aca5",
+  "outer_color": "2f1d4b"
+}

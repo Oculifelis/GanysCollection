@@ -183,7 +183,8 @@ public final class GanysGameTests {
             Map.entry("ender_toggler", GanysGameTests::enderToggler),
             Map.entry("shifters", GanysGameTests::shifters),
             Map.entry("filtering_hoppers", GanysGameTests::filteringHoppers),
-            Map.entry("inventory_binder", GanysGameTests::inventoryBinder));
+            Map.entry("inventory_binder", GanysGameTests::inventoryBinder),
+            Map.entry("compat_data_optional", GanysGameTests::compatDataOptional));
 
     private GanysGameTests() {
     }
@@ -1507,6 +1508,14 @@ public final class GanysGameTests {
             BlockPos crop = helper.absolutePos(ground.above());
             helper.assertTrue(level.getBlockState(crop).canSurvive(level, crop), name + " crop cannot stay on its site");
         }
+        helper.succeed();
+    }
+
+    /** Complicated Bees recipes load only when that mod is present. */
+    static void compatDataOptional(GameTestHelper helper) {
+        boolean bees = net.neoforged.fml.ModList.get().isLoaded("complicated_bees");
+        boolean loaded = recipes(helper).byKey(recipeKey("complicated_bees/centrifuge/endium_comb")).isPresent();
+        helper.assertTrue(loaded == bees, "endium comb centrifuge recipe should load only with Complicated Bees");
         helper.succeed();
     }
 }
