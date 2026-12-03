@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "ganyscollection:black_glow_box",
+    "ganyscollection:gray_glow_box",
+    "ganyscollection:brown_glow_box",
+    "ganyscollection:blue_glow_box",
+    "ganyscollection:purple_glow_box"
+  ]
+}

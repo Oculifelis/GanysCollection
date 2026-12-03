@@ -96,6 +96,98 @@
       "rarity": "rare",
       "dimension": "end",
       "rod": "dire"
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:endium_ingot",
+      "temperature": 1650,
+      "fluid": "ganyscollection:molten_endium",
+      "amount": 144
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:endium_nugget",
+      "temperature": 1650,
+      "fluid": "ganyscollection:molten_endium",
+      "amount": 16
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:endium_block",
+      "temperature": 1650,
+      "fluid": "ganyscollection:molten_endium",
+      "amount": 1296
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:raw_endium",
+      "temperature": 1650,
+      "fluid": "ganyscollection:molten_endium",
+      "amount": 288
+    },
+    {
+      "type": "casting_add",
+      "caster": "ingot",
+      "fluid": "ganyscollection:molten_endium",
+      "result": "ganyscollection:endium_ingot"
+    },
+    {
+      "type": "casting_add",
+      "caster": "nugget",
+      "fluid": "ganyscollection:molten_endium",
+      "result": "ganyscollection:endium_nugget"
+    },
+    {
+      "type": "casting_add",
+      "caster": "block",
+      "fluid": "ganyscollection:molten_endium",
+      "result": "ganyscollection:endium_block"
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:blaze_ingot",
+      "temperature": 1300,
+      "fluid": "ganyscollection:molten_blaze",
+      "amount": 144
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:blaze_nugget",
+      "temperature": 1300,
+      "fluid": "ganyscollection:molten_blaze",
+      "amount": 16
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:blaze_block",
+      "temperature": 1300,
+      "fluid": "ganyscollection:molten_blaze",
+      "amount": 1296
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:raw_blaze_ingot",
+      "temperature": 1300,
+      "fluid": "ganyscollection:molten_blaze",
+      "amount": 144
+    },
+    {
+      "type": "casting_add",
+      "caster": "ingot",
+      "fluid": "ganyscollection:molten_blaze",
+      "result": "ganyscollection:blaze_ingot"
+    },
+    {
+      "type": "casting_add",
+      "caster": "nugget",
+      "fluid": "ganyscollection:molten_blaze",
+      "result": "ganyscollection:blaze_nugget"
+    },
+    {
+      "type": "casting_add",
+      "caster": "block",
+      "fluid": "ganyscollection:molten_blaze",
+      "result": "ganyscollection:blaze_block"
     }
   ]
 }

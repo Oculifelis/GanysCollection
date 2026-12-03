@@ -405,5 +405,18 @@
   "comb.complicated_bees.ganyscollection:endium": "Endium",
   "flower.complicated_bees.ganyscollection:nether_crops": "Nether Crops",
   "flower.complicated_bees.ganyscollection:ender_flower": "Ender Flower",
-  "flower.complicated_bees.ganyscollection:camellia": "Camellia"
+  "flower.complicated_bees.ganyscollection:camellia": "Camellia",
+  "block.ganyscollection.molten_endium": "Molten Endium",
+  "block.ganyscollection.molten_blaze": "Molten Blaze",
+  "fluid_type.ganyscollection.molten_endium": "Molten Endium",
+  "fluid_type.ganyscollection.molten_blaze": "Molten Blaze",
+  "item.ganyscollection.molten_endium_bucket": "Molten Endium Bucket",
+  "item.ganyscollection.molten_blaze_bucket": "Molten Blaze Bucket",
+  "material.hephaestus_tools.endium": "Endium",
+  "material.hephaestus_tools.blaze": "Blaze",
+  "material.hephaestus_tools.ice": "Ice",
+  "trait.ganyscollection.ender_pull": "Ender Pull",
+  "trait.ganyscollection.ender_pull.desc": "Pulls nearby items to the holder from further away.",
+  "trait.ganyscollection.blazing": "Blazing",
+  "trait.ganyscollection.blazing.desc": "Deals extra damage to cold creatures."
 }

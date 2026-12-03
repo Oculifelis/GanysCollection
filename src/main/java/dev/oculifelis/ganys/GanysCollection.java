@@ -42,6 +42,7 @@ public class GanysCollection {
         GanysWorks.RECIPE_SERIALIZERS.register(modBus);
         GanysMachines.register(modBus);
         GanysEnd.register(modBus);
+        GanysFluids.register(modBus);
         GanysItems.TABS.register(modBus);
         GanysComponents.COMPONENTS.register(modBus);
         GanysEvents.register(modBus);
@@ -49,6 +50,9 @@ public class GanysCollection {
         modBus.addListener(GanysCollection::setup);
         dev.oculifelis.ganys.test.GanysGameTests.register(modBus);
         dev.oculifelis.ganys.test.CompatLightGameTests.register(modBus);
+        dev.oculifelis.ganys.test.CompatMetalGameTests.register(modBus);
+        if (net.neoforged.fml.ModList.get().isLoaded("thaumaturge"))
+            NeoForge.EVENT_BUS.addListener(dev.oculifelis.ganys.compat.GolemShrubHarvest::onBreak);
         if (FMLEnvironment.getDist() == Dist.CLIENT) GanysClient.init(modBus);
     }
 

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "endium"
+    }
+  ],
+  "type": "hephaestus:casting_basin",
+  "cooling_time": 200,
+  "fluid": {
+    "amount": 810,
+    "id": "ganyscollection:molten_endium"
+  },
+  "result": {
+    "id": "ganyscollection:endium_block"
+  }
+}

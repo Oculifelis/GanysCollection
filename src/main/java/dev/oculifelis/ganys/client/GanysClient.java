@@ -24,6 +24,7 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class GanysClient {
     public static void init(IEventBus modBus) {
         modBus.addListener(ConnectedGlassModel::register);
+        MoltenFluidsClient.init(modBus);
         modBus.addListener(GanysClient::tints);
         modBus.addListener(GanysClient::renderers);
         modBus.addListener(GanysClient::specials);
