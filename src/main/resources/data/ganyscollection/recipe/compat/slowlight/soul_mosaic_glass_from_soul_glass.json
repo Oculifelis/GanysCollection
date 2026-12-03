@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slowlight"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "soul_glass"
+    }
+  ],
+  "type": "slowlight:ageing",
+  "ingredient": "ganyscollection:soul_glass",
+  "result": {
+    "id": "slowlight:soul_mosaic_glass",
+    "count": 1
+  },
+  "days": 1,
+  "condition": {
+    "dimension": "minecraft:the_nether"
+  }
+}
