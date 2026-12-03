@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "color"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "glow_boxes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " y ",
+    "yxy",
+    " y "
+  ],
+  "key": {
+    "x": "color:greenfly_bottle",
+    "y": "#c:glass_panes"
+  },
+  "result": {
+    "id": "ganyscollection:lime_glow_box",
+    "count": 4
+  }
+}

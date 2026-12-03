@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "color"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "glowing_reed"
+    }
+  ],
+  "input": "minecraft:awkward",
+  "ingredients": [
+    "ganyscollection:glowing_reed"
+  ],
+  "result": "color:glowing_potion"
+}

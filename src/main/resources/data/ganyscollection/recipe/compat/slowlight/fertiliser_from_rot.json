@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slowlight"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "poop"
+    }
+  ],
+  "type": "slowlight:ageing",
+  "ingredient": "ganyscollection:rot",
+  "result": {
+    "id": "ganyscollection:fertiliser",
+    "count": 1
+  },
+  "days": 3,
+  "condition": {
+    "sky": "covered"
+  }
+}
