@@ -85,7 +85,7 @@ public final class GanysItems {
     public static final DeferredItem<EndiumToolItem> REINFORCED_ENDIUM_SHOVEL = tool("reinforced_endium_shovel", GanysMaterials.REINFORCED_ENDIUM, 2);
     public static final DeferredItem<EndiumToolItem> REINFORCED_ENDIUM_SWORD = tool("reinforced_endium_sword", GanysMaterials.REINFORCED_ENDIUM, 3);
     public static final DeferredItem<EndiumBowItem> ENDIUM_BOW = ITEMS.registerItem("endium_bow", EndiumBowItem::new,
-            p -> p.durability(131).rarity(Rarity.UNCOMMON));
+            p -> p.durability(500).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<EndiumBowItem> REINFORCED_ENDIUM_BOW = ITEMS.registerItem("reinforced_endium_bow", EndiumBowItem::new,
             p -> p.durability(1561).rarity(Rarity.RARE));
     public static final DeferredItem<EnderScytheItem> ENDER_SCYTHE = ITEMS.registerItem("ender_scythe", EnderScytheItem::new,

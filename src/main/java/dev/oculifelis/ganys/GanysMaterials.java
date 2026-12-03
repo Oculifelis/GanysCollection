@@ -22,8 +22,8 @@ public final class GanysMaterials {
     public static final TagKey<Item> REPAIRS_BLAZE_ARMOR = item("repairs_blaze_armor");
     public static final TagKey<Item> REPAIRS_WOODEN_ARMOR = item("repairs_wooden_armor");
 
-    /** Diamond level, 131 uses, speed 12, +1.5 damage. Enchantability 0 in the original: items drop the component. */
-    public static final ToolMaterial ENDIUM = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 131, 12.0F, 1.5F, 1, ENDIUM_TOOL_MATERIALS);
+    /** Diamond level, 500 uses (131 in the original, raised by Miles 2026-12-03), speed 12, +1.5 damage. Enchantability 0 in the original: items drop the component. */
+    public static final ToolMaterial ENDIUM = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 500, 12.0F, 1.5F, 1, ENDIUM_TOOL_MATERIALS);
     public static final ToolMaterial REINFORCED_ENDIUM = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1561, 12.0F, 1.5F, 1, ENDIUM_TOOL_MATERIALS);
 
     public static final ResourceKey<EquipmentAsset> ENDIUM_ASSET = asset("endium");
