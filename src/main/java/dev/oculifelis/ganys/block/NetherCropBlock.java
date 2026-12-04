@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysTags;
 import dev.oculifelis.ganys.GanysItems;
 import net.minecraft.core.BlockPos;
@@ -16,15 +15,8 @@ import net.neoforged.neoforge.common.CommonHooks;
 
 /** A crop that grows only on tilled netherrack and needs no light. Bone meal adds one age. */
 public class NetherCropBlock extends CropBlock {
-    public static final MapCodec<NetherCropBlock> CODEC = simpleCodec(NetherCropBlock::new);
-
     public NetherCropBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public MapCodec<? extends NetherCropBlock> codec() {
-        return CODEC;
     }
 
     @Override

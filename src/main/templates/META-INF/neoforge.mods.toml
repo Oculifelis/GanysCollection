@@ -12,6 +12,9 @@ logoBlur = false
 authors = "${mod_authors}"
 description = '''${mod_description}'''
 
+[[mixins]]
+config = "ganyscollection.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId = "neoforge"
 type = "required"

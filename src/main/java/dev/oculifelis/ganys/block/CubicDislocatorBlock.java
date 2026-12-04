@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysMachines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -19,15 +18,8 @@ import org.jspecify.annotations.Nullable;
 
 /** The cubic sensoring dislocator: checks all six sides against its filter and fills a random neighbouring inventory. */
 public class CubicDislocatorBlock extends BaseEntityBlock {
-    public static final MapCodec<CubicDislocatorBlock> CODEC = simpleCodec(CubicDislocatorBlock::new);
-
     public CubicDislocatorBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends CubicDislocatorBlock> codec() {
-        return CODEC;
     }
 
     @Override

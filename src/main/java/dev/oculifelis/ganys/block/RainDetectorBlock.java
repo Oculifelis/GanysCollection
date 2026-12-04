@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -17,18 +16,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Gives a full redstone signal while it is raining. Checks the weather every tick. */
 public class RainDetectorBlock extends Block {
-    public static final MapCodec<RainDetectorBlock> CODEC = simpleCodec(RainDetectorBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 6, 16);
 
     public RainDetectorBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(POWERED, false));
-    }
-
-    @Override
-    protected MapCodec<? extends RainDetectorBlock> codec() {
-        return CODEC;
     }
 
     @Override

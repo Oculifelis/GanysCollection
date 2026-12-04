@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysEnd;
 import dev.oculifelis.ganys.config.GanysConfig;
 import net.minecraft.core.BlockPos;
@@ -24,15 +23,8 @@ import org.jspecify.annotations.Nullable;
 
 /** An open ender toggler: invisible, walk-through and unbreakable, with a few portal sparks. It closes when unpowered. */
 public class EnderTogglerAirBlock extends Block {
-    public static final MapCodec<EnderTogglerAirBlock> CODEC = simpleCodec(EnderTogglerAirBlock::new);
-
     public EnderTogglerAirBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends EnderTogglerAirBlock> codec() {
-        return CODEC;
     }
 
     static void open(Level level, BlockPos pos) {

@@ -227,7 +227,7 @@ public class WorkTableMenu extends AbstractContainerMenu {
         else slot.setChanged();
         if (stack.getCount() == moved.getCount()) return ItemStack.EMPTY;
         slot.onTake(player, stack);
-        if (index < inv && index % 10 == 0) player.drop(stack, false);
+        if (index < inv && index % 10 == 0) player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
         return moved;
     }
 

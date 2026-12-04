@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysComponents;
 import dev.oculifelis.ganys.GanysMachines;
 import dev.oculifelis.ganys.SpawnerUpgrade;
@@ -30,15 +29,8 @@ import org.jspecify.annotations.Nullable;
 
 /** The extended spawner block. Upgrades are applied by using them on it; sneaking with an empty hand lists them. */
 public class ExtendedSpawnerBlock extends BaseEntityBlock {
-    public static final MapCodec<ExtendedSpawnerBlock> CODEC = simpleCodec(ExtendedSpawnerBlock::new);
-
     public ExtendedSpawnerBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends ExtendedSpawnerBlock> codec() {
-        return CODEC;
     }
 
     @Override

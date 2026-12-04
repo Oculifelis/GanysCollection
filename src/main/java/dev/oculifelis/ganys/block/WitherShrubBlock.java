@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysTags;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -23,7 +22,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Grows slowly on tilled netherrack; once ripe it hangs wither skeleton skulls on its sides. Using it picks them. */
 public class WitherShrubBlock extends NetherCropBlock {
-    public static final MapCodec<WitherShrubBlock> CODEC = simpleCodec(WitherShrubBlock::new);
     private static final VoxelShape[] SHAPES = new VoxelShape[8];
 
     static {
@@ -33,11 +31,6 @@ public class WitherShrubBlock extends NetherCropBlock {
 
     public WitherShrubBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public MapCodec<WitherShrubBlock> codec() {
-        return CODEC;
     }
 
     @Override

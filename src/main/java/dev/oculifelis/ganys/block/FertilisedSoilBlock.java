@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -26,16 +25,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * tick each time it is randomly ticked itself.
  */
 public class FertilisedSoilBlock extends Block {
-    public static final MapCodec<FertilisedSoilBlock> CODEC = simpleCodec(FertilisedSoilBlock::new);
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 15, 16);
 
     public FertilisedSoilBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends FertilisedSoilBlock> codec() {
-        return CODEC;
     }
 
     @Override

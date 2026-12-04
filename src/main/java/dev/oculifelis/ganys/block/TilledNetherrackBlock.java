@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,18 +24,12 @@ import net.minecraft.util.TriState;
 
 /** Netherrack worked with a hoe. Lava nearby or rain keeps it moist, and it can't be trampled. */
 public class TilledNetherrackBlock extends Block {
-    public static final MapCodec<TilledNetherrackBlock> CODEC = simpleCodec(TilledNetherrackBlock::new);
     public static final IntegerProperty MOISTURE = BlockStateProperties.MOISTURE;
     private static final VoxelShape SHAPE = Block.column(16.0, 0.0, 15.0);
 
     public TilledNetherrackBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(MOISTURE, 0));
-    }
-
-    @Override
-    public MapCodec<TilledNetherrackBlock> codec() {
-        return CODEC;
     }
 
     @Override

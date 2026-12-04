@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -30,7 +29,6 @@ import org.jspecify.annotations.Nullable;
  * while that player is online. It stands on any face like an end rod.
  */
 public class InventoryBinderBlock extends BaseEntityBlock {
-    public static final MapCodec<InventoryBinderBlock> CODEC = simpleCodec(InventoryBinderBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     /** Pedestal layers as {inset, from, to}, measured from the face it stands on. */
     private static final double[][] LAYERS = {{1, 0, 3}, {4, 3, 11}, {2, 11, 13}, {3, 13, 19}, {5, 19, 20}};
@@ -58,11 +56,6 @@ public class InventoryBinderBlock extends BaseEntityBlock {
     public InventoryBinderBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

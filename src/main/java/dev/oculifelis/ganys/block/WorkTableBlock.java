@@ -1,8 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
@@ -18,10 +15,6 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /** A crafting table that keeps its grid. The dual table has two grids side by side. */
 public class WorkTableBlock extends BaseEntityBlock {
-    public static final MapCodec<WorkTableBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            propertiesCodec(),
-            Codec.BOOL.fieldOf("dual").forGetter(WorkTableBlock::dual))
-            .apply(i, WorkTableBlock::new));
     private final boolean dual;
 
     public WorkTableBlock(Properties properties, boolean dual) {
@@ -31,11 +24,6 @@ public class WorkTableBlock extends BaseEntityBlock {
 
     public boolean dual() {
         return dual;
-    }
-
-    @Override
-    protected MapCodec<? extends WorkTableBlock> codec() {
-        return CODEC;
     }
 
     @Override

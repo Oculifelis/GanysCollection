@@ -26,7 +26,6 @@ public class NetherClubItem extends Item {
         double len = Math.sqrt(dx * dx + dz * dz);
         Vec3 v = target.getDeltaMovement().scale(k.keep());
         target.setDeltaMovement(v.add(dx / len * k.horizontal() * frac, k.vertical() * frac, dz / len * k.horizontal() * frac));
-        target.hurtMarked = true;
         target.needsSync = true;
         target.level().playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.PLAYER_ATTACK_KNOCKBACK,
                 attacker.getSoundSource(), 1.5F, target.getRandom().nextFloat() * 0.1F + 0.9F);

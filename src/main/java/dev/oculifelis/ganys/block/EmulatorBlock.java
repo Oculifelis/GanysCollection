@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -20,16 +19,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * anything can walk through it.
  */
 public class EmulatorBlock extends DirectionalBlock {
-    public static final MapCodec<EmulatorBlock> CODEC = simpleCodec(EmulatorBlock::new);
-
     public EmulatorBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.DOWN));
-    }
-
-    @Override
-    protected MapCodec<? extends DirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

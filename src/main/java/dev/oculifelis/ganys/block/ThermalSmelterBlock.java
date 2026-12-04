@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysMachines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -12,15 +11,8 @@ import org.jspecify.annotations.Nullable;
 
 /** The thermal smelter block: lit while lava source blocks touch it. */
 public class ThermalSmelterBlock extends NetherMachineBlock {
-    public static final MapCodec<ThermalSmelterBlock> CODEC = simpleCodec(ThermalSmelterBlock::new);
-
     public ThermalSmelterBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends ThermalSmelterBlock> codec() {
-        return CODEC;
     }
 
     @Override

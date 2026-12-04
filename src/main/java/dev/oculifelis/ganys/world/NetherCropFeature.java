@@ -1,27 +1,28 @@
 package dev.oculifelis.ganys.world;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 
 /**
  * Gany's Nether wild crops: one crop on its soil beside nether lava. Like the original, each chunk is scanned
  * column by column, a site is tried at 1 in site_rate, and the first fitting site rolls 1 in kinds for this crop.
- * Every number is in the configured feature.
+ * Every number is in the feature definition.
  */
-public class NetherCropFeature extends Feature<NetherCropFeature.Config> {
-    public record Config(Block crop, Block soil, int siteRate, int kinds, int ageBound, int stackChance, int minY, int maxY)
-            implements FeatureConfiguration {
-        public static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(
+public record NetherCropFeature(Config config) implements Feature {
+    public static final MapCodec<NetherCropFeature> CODEC = Config.CODEC.xmap(NetherCropFeature::new, NetherCropFeature::config);
+
+    public record Config(Block crop, Block soil, int siteRate, int kinds, int ageBound, int stackChance, int minY, int maxY) {
+        public static final MapCodec<Config> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                 BuiltInRegistries.BLOCK.byNameCodec().fieldOf("crop").forGetter(Config::crop),
                 BuiltInRegistries.BLOCK.byNameCodec().fieldOf("soil").forGetter(Config::soil),
                 Codec.intRange(1, 100000).fieldOf("site_rate").forGetter(Config::siteRate),
@@ -33,16 +34,14 @@ public class NetherCropFeature extends Feature<NetherCropFeature.Config> {
         ).apply(i, Config::new));
     }
 
-    public NetherCropFeature(Codec<Config> codec) {
-        super(codec);
+    @Override
+    public MapCodec<NetherCropFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<Config> context) {
-        Config c = context.config();
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos origin = context.origin();
+    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
+        Config c = config;
         int cx = origin.getX() & ~15;
         int cz = origin.getZ() & ~15;
         for (int x = 0; x < 16; x++) {

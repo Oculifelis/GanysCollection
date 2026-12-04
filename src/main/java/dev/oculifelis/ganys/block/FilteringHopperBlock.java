@@ -1,8 +1,6 @@
 package dev.oculifelis.ganys.block;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.oculifelis.ganys.GanysEnd;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.StringRepresentable;
@@ -25,9 +23,6 @@ import org.jspecify.annotations.Nullable;
  * kind sets how fast they move items and how many filter slots they have.
  */
 public class FilteringHopperBlock extends HopperBlock {
-    public static final MapCodec<FilteringHopperBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            Kind.CODEC.fieldOf("kind").forGetter(FilteringHopperBlock::kind), propertiesCodec()).apply(i, FilteringHopperBlock::new));
-
     /** Cooldown in ticks between moves, filter slots, and whether the filter lets everything but its items through. */
     public enum Kind implements StringRepresentable {
         BASIC("basic", 8, 1, false),
@@ -67,12 +62,6 @@ public class FilteringHopperBlock extends HopperBlock {
 
     public Kind kind() {
         return kind;
-    }
-
-    @Override
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    public MapCodec<HopperBlock> codec() {
-        return (MapCodec) CODEC;
     }
 
     @Override

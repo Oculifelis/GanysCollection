@@ -52,7 +52,7 @@ public class ChestPropellantRenderer implements BlockEntityRenderer<ChestPropell
         for (int side = 0; side < 4; side++) {
             pose.pushPose();
             pose.translate(0.5F, 0.5F, 0.5F);
-            pose.mulPose(Axis.YP.rotationDegrees(90.0F * side));
+            pose.rotate(Axis.YP.rotationDegrees(90.0F * side));
             pose.translate(0.0F, 0.0F, 0.445F);
             pose.scale(0.5F, 0.5F, 0.02F);
             state.item.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);

@@ -1,0 +1,8 @@
+{
+  "type": "ganyscollection:wither_shrub",
+  "site_rate": 20,
+  "kinds": 6,
+  "rate": 50,
+  "min_y": 20,
+  "max_y": 84
+}

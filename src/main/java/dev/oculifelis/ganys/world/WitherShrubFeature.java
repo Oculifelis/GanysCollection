@@ -1,25 +1,27 @@
 package dev.oculifelis.ganys.world;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.oculifelis.ganys.GanysBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 
 /**
  * Gany's Nether wither shrub patches: a shrub on tilled netherrack beside lava, under a glowstone block.
- * The original scanned each chunk column by column with these odds; every number is in the configured feature.
+ * The original scanned each chunk column by column with these odds; every number is in the feature definition.
  */
-public class WitherShrubFeature extends Feature<WitherShrubFeature.Config> {
-    public record Config(int siteRate, int kinds, int rate, int minY, int maxY) implements FeatureConfiguration {
-        public static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(
+public record WitherShrubFeature(Config config) implements Feature {
+    public static final MapCodec<WitherShrubFeature> CODEC = Config.CODEC.xmap(WitherShrubFeature::new, WitherShrubFeature::config);
+
+    public record Config(int siteRate, int kinds, int rate, int minY, int maxY) {
+        public static final MapCodec<Config> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                 Codec.intRange(1, 100000).fieldOf("site_rate").forGetter(Config::siteRate),
                 Codec.intRange(1, 1000).fieldOf("kinds").forGetter(Config::kinds),
                 Codec.intRange(1, 100000).fieldOf("rate").forGetter(Config::rate),
@@ -28,16 +30,14 @@ public class WitherShrubFeature extends Feature<WitherShrubFeature.Config> {
         ).apply(i, Config::new));
     }
 
-    public WitherShrubFeature(Codec<Config> codec) {
-        super(codec);
+    @Override
+    public MapCodec<WitherShrubFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<Config> context) {
-        Config c = context.config();
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos origin = context.origin();
+    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
+        Config c = config;
         int cx = origin.getX() & ~15;
         int cz = origin.getZ() & ~15;
         for (int x = 0; x < 16; x++) {

@@ -71,7 +71,7 @@ public class TimeManipulatorRenderer implements BlockEntityRenderer<TimeManipula
         pose.pushPose();
         // the block model faces north at y 0; the blockstate turns it like this for the other facings
         pose.translate(0.5F, 0.0F, 0.5F);
-        pose.mulPose(Axis.YP.rotationDegrees(-state.facing.toYRot() + 180.0F));
+        pose.rotate(Axis.YP.rotationDegrees(-state.facing.toYRot() + 180.0F));
         pose.translate(-0.5F, 1.0F, -0.5F);
         hand(pose, collector, hour, state.hour, state.upperLight);
         hand(pose, collector, minute, state.minute, state.upperLight);
@@ -83,7 +83,7 @@ public class TimeManipulatorRenderer implements BlockEntityRenderer<TimeManipula
         if (part == null) return;
         pose.pushPose();
         pose.translate(PIVOT_X, PIVOT_Y, PIVOT_Z);
-        pose.mulPose(Axis.ZP.rotationDegrees(angle));
+        pose.rotate(Axis.ZP.rotationDegrees(angle));
         pose.translate(-PIVOT_X, -PIVOT_Y, -PIVOT_Z);
         collector.submitBlockModel(pose, HAND_TYPE, List.of(part), NO_TINT, light, OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();

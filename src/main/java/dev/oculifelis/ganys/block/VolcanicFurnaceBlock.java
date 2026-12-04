@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysMachines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -14,15 +13,8 @@ import org.jspecify.annotations.Nullable;
 
 /** The volcanic furnace block: glows while its tank holds lava and recounts focused lava cells when a neighbour changes. */
 public class VolcanicFurnaceBlock extends NetherMachineBlock {
-    public static final MapCodec<VolcanicFurnaceBlock> CODEC = simpleCodec(VolcanicFurnaceBlock::new);
-
     public VolcanicFurnaceBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends VolcanicFurnaceBlock> codec() {
-        return CODEC;
     }
 
     @Override

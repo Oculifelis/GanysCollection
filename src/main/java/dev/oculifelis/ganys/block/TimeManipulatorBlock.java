@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysMachines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -37,7 +36,6 @@ import org.jspecify.annotations.Nullable;
  * infused gem winds it back to dawn. The clock hands show the time of day.
  */
 public class TimeManipulatorBlock extends BaseEntityBlock {
-    public static final MapCodec<TimeManipulatorBlock> CODEC = simpleCodec(TimeManipulatorBlock::new);
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -59,11 +57,6 @@ public class TimeManipulatorBlock extends BaseEntityBlock {
     public TimeManipulatorBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(HALF, DoubleBlockHalf.LOWER).setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<? extends TimeManipulatorBlock> codec() {
-        return CODEC;
     }
 
     @Override

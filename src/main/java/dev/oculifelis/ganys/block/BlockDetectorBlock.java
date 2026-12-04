@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysSurface;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,17 +27,11 @@ import net.minecraft.world.phys.BlockHitResult;
  * filter (the item is not used up); right-click with an empty hand to see it, and sneak with an empty hand to clear it.
  */
 public class BlockDetectorBlock extends BaseEntityBlock {
-    public static final MapCodec<BlockDetectorBlock> CODEC = simpleCodec(BlockDetectorBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     public BlockDetectorBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(POWERED, false));
-    }
-
-    @Override
-    protected MapCodec<? extends BlockDetectorBlock> codec() {
-        return CODEC;
     }
 
     @Override

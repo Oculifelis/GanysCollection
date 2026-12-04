@@ -14,6 +14,8 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -148,6 +150,10 @@ public final class GanysItems {
         }).rarity(Rarity.UNCOMMON).component(DataComponents.ENCHANTABLE, null));
     }
 
+    static ResourceKey<ContextIntProvider> itemValue(String path) {
+        return ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, GanysCollection.id(path));
+    }
+
     private static DeferredItem<GanysArmorItem> armor(String name, GanysArmorItem.Kind kind, ArmorType type) {
         ArmorMaterial mat = switch (kind) {
             case ENDIUM -> GanysMaterials.ENDIUM_ARMOR;
@@ -159,7 +165,10 @@ public final class GanysItems {
             case BLAZE -> Rarity.UNCOMMON;
             case WOOD -> Rarity.COMMON;
         };
-        return ITEMS.registerItem(name, p -> new GanysArmorItem(kind, p), p -> p.humanoidArmor(mat, type).rarity(rarity));
+        return ITEMS.registerItem(name, p -> new GanysArmorItem(kind, p), p -> {
+            p.humanoidArmor(mat, type).rarity(rarity);
+            return kind == GanysArmorItem.Kind.WOOD ? p.cookingFuel(itemValue("cooking/" + name)) : p;
+        });
     }
 
     private static DeferredItem<BlockItem> seeds(String name, DeferredBlock<? extends Block> crop) {

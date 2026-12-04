@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -15,17 +14,11 @@ import net.minecraft.world.level.redstone.Orientation;
 
 /** A redstone lamp that is lit with no signal and goes dark while powered. Turning back on waits 4 ticks, like the lamp. */
 public class InvertedLampBlock extends Block {
-    public static final MapCodec<InvertedLampBlock> CODEC = simpleCodec(InvertedLampBlock::new);
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
     public InvertedLampBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(LIT, true));
-    }
-
-    @Override
-    protected MapCodec<? extends InvertedLampBlock> codec() {
-        return CODEC;
     }
 
     @Override

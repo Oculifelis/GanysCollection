@@ -49,7 +49,7 @@ public class ItemDisplayRenderer implements BlockEntityRenderer<ItemDisplayBlock
         if (state.item.isEmpty()) return;
         pose.pushPose();
         pose.translate(0.5F, 0.5F, 0.5F);
-        pose.mulPose(Axis.YP.rotationDegrees(state.angle));
+        pose.rotate(Axis.YP.rotationDegrees(state.angle));
         pose.scale(state.scale * 0.5F, state.scale * 0.5F, state.scale * 0.5F);
         state.item.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();

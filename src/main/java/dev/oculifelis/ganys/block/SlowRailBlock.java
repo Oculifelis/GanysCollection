@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
@@ -12,17 +11,10 @@ import net.minecraft.world.phys.Vec3;
 
 /** A powered rail that holds carts to a crawl (0.05 blocks a tick), for stations and lookouts. */
 public class SlowRailBlock extends PoweredRailBlock {
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    private static final MapCodec<PoweredRailBlock> CODEC = (MapCodec) simpleCodec(SlowRailBlock::new);
     public static final double MAX_SPEED = 0.05;
 
     public SlowRailBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public MapCodec<PoweredRailBlock> codec() {
-        return CODEC;
     }
 
     @Override

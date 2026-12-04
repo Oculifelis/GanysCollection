@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -16,15 +15,8 @@ import org.jspecify.annotations.Nullable;
 
 /** A glass case on a carpet floor that shows one item spinning inside. Use puts in one of the held item or takes it back. */
 public class ItemDisplayBlock extends BaseEntityBlock {
-    public static final MapCodec<ItemDisplayBlock> CODEC = simpleCodec(ItemDisplayBlock::new);
-
     public ItemDisplayBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<ItemDisplayBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -48,7 +40,7 @@ public class ItemDisplayBlock extends BaseEntityBlock {
         if (!level.isClientSide()) {
             ItemStack item = display.getItem();
             display.setItem(ItemStack.EMPTY);
-            if (!player.addItem(item)) player.drop(item, false);
+            if (!player.addItem(item)) player.drop(item, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
         return InteractionResult.SUCCESS;
     }

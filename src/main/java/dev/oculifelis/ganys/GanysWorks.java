@@ -90,7 +90,7 @@ public final class GanysWorks {
     // Gany's Nether lava cells
     public static final DeferredBlock<DenseLavaCellBlock> DENSE_LAVA_CELL = BLOCKS.registerBlock("dense_lava_cell", DenseLavaCellBlock::new,
             () -> Properties.of().mapColor(MapColor.METAL).strength(5.0F).requiresCorrectToolForDrops().lightLevel(s -> 15)
-                    .randomTicks().sound(SoundType.METAL).pushReaction(PushReaction.NORMAL));
+                    .randomTicks().sound(SoundType.METAL).pushReaction(PushReaction.PUSH_PULL));
     public static final DeferredItem<BlockItem> DENSE_LAVA_CELL_ITEM = ITEMS.registerSimpleBlockItem(DENSE_LAVA_CELL);
     public static final DeferredBlock<FocusedLavaCellBlock> FOCUSED_LAVA_CELL = BLOCKS.registerBlock("focused_lava_cell", FocusedLavaCellBlock::new,
             () -> Properties.of().mapColor(MapColor.METAL).strength(2.0F).requiresCorrectToolForDrops().lightLevel(s -> 15)

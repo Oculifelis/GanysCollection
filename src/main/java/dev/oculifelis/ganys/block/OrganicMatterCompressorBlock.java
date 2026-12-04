@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysMachines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,15 +20,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 public class OrganicMatterCompressorBlock extends BaseEntityBlock {
-    public static final MapCodec<OrganicMatterCompressorBlock> CODEC = simpleCodec(OrganicMatterCompressorBlock::new);
-
     public OrganicMatterCompressorBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends OrganicMatterCompressorBlock> codec() {
-        return CODEC;
     }
 
     @Override

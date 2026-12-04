@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysWorks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,18 +30,12 @@ import org.jspecify.annotations.Nullable;
 
 /** The ender furnace block: faces the player who placed it and lights up while burning. */
 public class EnderFurnaceBlock extends BaseEntityBlock {
-    public static final MapCodec<EnderFurnaceBlock> CODEC = simpleCodec(EnderFurnaceBlock::new);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
     public EnderFurnaceBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
-    }
-
-    @Override
-    protected MapCodec<? extends EnderFurnaceBlock> codec() {
-        return CODEC;
     }
 
     @Override

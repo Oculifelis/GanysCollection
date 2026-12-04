@@ -33,7 +33,7 @@ public class LightningBallRenderer extends EntityRenderer<LightningBall, EntityR
     public void submit(EntityRenderState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         pose.pushPose();
         pose.scale(0.75F, 0.75F, 0.75F);
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         collector.submitCustomGeometry(pose, RENDER_TYPE, (p, buffer) -> {
             vertex(buffer, p, state.lightCoords, 0.0F, 0, 0, 1);
             vertex(buffer, p, state.lightCoords, 1.0F, 0, 1, 1);

@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,18 +22,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * blocks like a cactus, and sets anything that touches it on fire for two seconds instead of pricking it.
  */
 public class BlazingCactoidBlock extends Block {
-    public static final MapCodec<BlazingCactoidBlock> CODEC = simpleCodec(BlazingCactoidBlock::new);
     private static final VoxelShape COLLISION = Block.column(4.0, 0.0, 16.0);
     private static final VoxelShape SHAPE = Block.column(6.0, 0.0, 16.0);
     private static final int MAX_HEIGHT = 5;
 
     public BlazingCactoidBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public MapCodec<BlazingCactoidBlock> codec() {
-        return CODEC;
     }
 
     @Override

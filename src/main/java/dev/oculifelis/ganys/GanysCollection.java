@@ -1,9 +1,7 @@
 package dev.oculifelis.ganys;
 
 import dev.oculifelis.ganys.client.GanysClient;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.DispenserBlock;
 import dev.oculifelis.ganys.item.BottomlessBucketItem;
 import dev.oculifelis.ganys.item.InfiniteBucketItem;
@@ -12,9 +10,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.BlockEvent;
 
 @Mod(GanysCollection.MOD_ID)
 public class GanysCollection {
@@ -25,7 +20,7 @@ public class GanysCollection {
     }
 
     public GanysCollection(IEventBus modBus, net.neoforged.fml.ModContainer modContainer) {
-        modContainer.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, dev.oculifelis.ganys.config.GanysConfig.SPEC);
+        modContainer.registerConfig(net.neoforged.fml.config.ModConfig.Type.LOCAL, dev.oculifelis.ganys.config.GanysConfig.SPEC, "ganyscollection-common.toml");
         dev.oculifelis.ganys.config.FeatureCondition.CONDITIONS.register(modBus);
         dev.oculifelis.ganys.recipe.StorageCaseRecipe.SERIALIZERS.register(modBus);
         GanysBlocks.BLOCKS.register(modBus);
@@ -45,7 +40,6 @@ public class GanysCollection {
         GanysItems.TABS.register(modBus);
         GanysComponents.COMPONENTS.register(modBus);
         GanysEvents.register(modBus);
-        NeoForge.EVENT_BUS.addListener(GanysCollection::till);
         modBus.addListener(GanysCollection::setup);
         dev.oculifelis.ganys.test.GanysGameTests.register(modBus);
         if (FMLEnvironment.getDist() == Dist.CLIENT) GanysClient.init(modBus);
@@ -66,16 +60,5 @@ public class GanysCollection {
             DispenserBlock.registerBehavior(GanysMachines.INFUSED_GEM_NIGHT.get(), dev.oculifelis.ganys.block.TimeManipulatorBlock.DISPENSE);
             DispenserBlock.registerBehavior(GanysMachines.INFUSED_GEM_DAY.get(), dev.oculifelis.ganys.block.TimeManipulatorBlock.DISPENSE);
         });
-    }
-
-    /** A hoe turns netherrack with air above it into tilled netherrack, unless another mod already claimed it. */
-    private static void till(BlockEvent.BlockToolModificationEvent event) {
-        if (!dev.oculifelis.ganys.config.GanysConfig.enabled("tilled_netherrack")) return;
-        if (event.getItemAbility() != ItemAbilities.HOE_TILL || !event.getState().is(GanysTags.TILLABLE_NETHERRACK)) return;
-        if (event.getFinalState() != event.getState()) return;
-        UseOnContext context = event.getContext();
-        if (context.getClickedFace() == Direction.DOWN) return;
-        if (!context.getLevel().getBlockState(context.getClickedPos().above()).isAir()) return;
-        event.setFinalState(GanysBlocks.TILLED_NETHERRACK.get().defaultBlockState());
     }
 }

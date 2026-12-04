@@ -83,8 +83,8 @@ public final class GanysSurface {
 
     // tea line
     public static final DeferredItem<BlockItem> CAMELLIA_SEEDS = ITEMS.registerItem("camellia_seeds",
-            p -> new BlockItem(CAMELLIA.get(), p), p -> p.useItemDescriptionPrefix());
-    public static final DeferredItem<Item> TEA_LEAVES = ITEMS.registerSimpleItem("tea_leaves");
+            p -> new BlockItem(CAMELLIA.get(), p), p -> p.useItemDescriptionPrefix().compostable(GanysItems.itemValue("compostable/camellia_seeds")));
+    public static final DeferredItem<Item> TEA_LEAVES = ITEMS.registerSimpleItem("tea_leaves", p -> p.compostable(GanysItems.itemValue("compostable/tea_leaves")));
     public static final DeferredItem<Item> TEA_BAG = ITEMS.registerSimpleItem("tea_bag");
     public static final DeferredItem<Item> CLAY_MUG = ITEMS.registerSimpleItem("clay_mug");
     public static final DeferredItem<Item> MUG = ITEMS.registerSimpleItem("mug");
@@ -104,7 +104,7 @@ public final class GanysSurface {
                             new MobEffectInstance(MobEffects.WEAKNESS, 1200, 3), new MobEffectInstance(MobEffects.HUNGER, 900)))).build()));
 
     // food (nutrition and saturation from the original)
-    public static final DeferredItem<Item> PINE_CONE = ITEMS.registerSimpleItem("pine_cone");
+    public static final DeferredItem<Item> PINE_CONE = ITEMS.registerSimpleItem("pine_cone", p -> p.compostable(GanysItems.itemValue("compostable/pine_cone")));
     public static final DeferredItem<Item> PINE_NUTS = food("pine_nuts", 4, 0.3F);
     public static final DeferredItem<Item> CHOCOLATE_BAR = food("chocolate_bar", 3, 1.2F);
     public static final DeferredItem<Item> COOKED_EGG = ITEMS.registerSimpleItem("cooked_egg", p -> p.stacksTo(16)
@@ -114,12 +114,12 @@ public final class GanysSurface {
             .usingConvertsTo(Items.BOWL).food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F).build()));
 
     // fertiliser line: rot and fertiliser work as bone meal, as in the original
-    public static final DeferredItem<BoneMealItem> ROT = ITEMS.registerItem("rot", BoneMealItem::new);
+    public static final DeferredItem<BoneMealItem> ROT = ITEMS.registerItem("rot", BoneMealItem::new, p -> p.compostable(GanysItems.itemValue("compostable/rot")));
     public static final DeferredItem<BoneMealItem> FERTILISER = ITEMS.registerItem("fertiliser", BoneMealItem::new);
-    public static final DeferredItem<PoopItem> POOP = ITEMS.registerItem("poop", PoopItem::new);
-    public static final DeferredItem<PoopItem> BAT_POOP = ITEMS.registerItem("bat_poop", PoopItem::new);
-    public static final DeferredItem<BlockItem> BLOCK_OF_POOP_ITEM = ITEMS.registerSimpleBlockItem(BLOCK_OF_POOP);
-    public static final DeferredItem<BlockItem> CHARCOAL_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(CHARCOAL_BLOCK);
+    public static final DeferredItem<PoopItem> POOP = ITEMS.registerItem("poop", PoopItem::new, p -> p.compostable(GanysItems.itemValue("compostable/poop")));
+    public static final DeferredItem<PoopItem> BAT_POOP = ITEMS.registerItem("bat_poop", PoopItem::new, p -> p.compostable(GanysItems.itemValue("compostable/bat_poop")));
+    public static final DeferredItem<BlockItem> BLOCK_OF_POOP_ITEM = ITEMS.registerSimpleBlockItem(BLOCK_OF_POOP, p -> p.compostable(GanysItems.itemValue("compostable/block_of_poop")));
+    public static final DeferredItem<BlockItem> CHARCOAL_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(CHARCOAL_BLOCK, p -> p.cookingFuel(GanysItems.itemValue("cooking/charcoal_block")));
 
     // Gany's Nether mob drops and materials
     public static final DeferredItem<Item> BAT_WING = ITEMS.registerSimpleItem("bat_wing");
@@ -202,7 +202,7 @@ public final class GanysSurface {
             Block kin = (Block) l[1];
             DeferredBlock<WallBlock> b = BLOCKS.registerBlock(l[0] + "_leaf_wall", WallBlock::new,
                     p -> p.mapColor(kin.defaultMapColor()).strength(1.0F).sound(kin.defaultBlockState().getSoundType())
-                            .noOcclusion().isSuffocating((st, lv, ps) -> false).isViewBlocking((st, lv, ps) -> false)
+                            .noOcclusion().isSuffocating((st, lv, ps) -> false).isViewBlocking((st, lv, ps, box) -> false)
                             .ignitedByLava());
             LEAF_WALLS.put(kin, b);
             ITEMS.registerSimpleBlockItem(b);
@@ -213,7 +213,7 @@ public final class GanysSurface {
     /** Nether cactus that grows on netherrack and sets what touches it alight. */
     public static final DeferredBlock<BlazingCactoidBlock> BLAZING_CACTOID = BLOCKS.registerBlock("blazing_cactoid", BlazingCactoidBlock::new,
             () -> Properties.of().mapColor(MapColor.NETHER).strength(0.4F).lightLevel(s -> 12).sound(SoundType.WOOL)
-                    .randomTicks().noOcclusion().pushReaction(PushReaction.DESTROY));
+                    .randomTicks().noOcclusion().pushReaction(PushReaction.POPPED));
     public static final DeferredItem<BlockItem> BLAZING_CACTOID_ITEM = ITEMS.registerSimpleBlockItem(BLAZING_CACTOID);
 
     /** Six slices, eaten with either mouse button; what a slice feeds is the block data map ganyscollection:cake_food. */
@@ -241,7 +241,7 @@ public final class GanysSurface {
     /** Weeping pod: grows on obsidian from a ghast tear and drops ghast tears; no item of its own. */
     public static final DeferredBlock<WeepingPodBlock> WEEPING_POD = BLOCKS.registerBlock("weeping_pod", WeepingPodBlock::new,
             () -> Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0.2F, 5.0F).sound(SoundType.WOOD).randomTicks()
-                    .noOcclusion().pushReaction(PushReaction.DESTROY));
+                    .noOcclusion().pushReaction(PushReaction.POPPED));
 
     /** Glow boxes: a light-15 glass post in each dye colour. */
     public static final Map<DyeColor, DeferredBlock<GlowBoxBlock>> GLOW_BOXES = new EnumMap<>(DyeColor.class);
@@ -311,7 +311,7 @@ public final class GanysSurface {
     /** Horse armour stand: a wooden horse that shows one horse armour from the horse_armour_stand_armour item tag. */
     public static final DeferredBlock<HorseArmourStandBlock> HORSE_ARMOUR_STAND = BLOCKS.registerBlock("horse_armour_stand",
             HorseArmourStandBlock::new, () -> Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion()
-                    .pushReaction(PushReaction.BLOCK));
+                    .pushReaction(PushReaction.IMMOVEABLE));
     public static final DeferredItem<BlockItem> HORSE_ARMOUR_STAND_ITEM = ITEMS.registerSimpleBlockItem(HORSE_ARMOUR_STAND);
     public static final Supplier<BlockEntityType<HorseArmourStandBlockEntity>> HORSE_ARMOUR_STAND_ENTITY = BLOCK_ENTITIES.register(
             "horse_armour_stand", () -> new BlockEntityType<>(HorseArmourStandBlockEntity::new, HORSE_ARMOUR_STAND.get()));

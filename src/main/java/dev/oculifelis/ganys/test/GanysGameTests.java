@@ -610,6 +610,10 @@ public final class GanysGameTests {
         ServerPlayer player = holding(helper, hoe);
         hoe.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit(helper, rel, Direction.UP)));
         helper.assertBlockPresent(GanysBlocks.TILLED_NETHERRACK.get(), rel);
+        BlockPos dirt = rel.east();
+        helper.setBlock(dirt, Blocks.DIRT);
+        hoe.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit(helper, dirt, Direction.UP)));
+        helper.assertBlockPresent(Blocks.FARMLAND, dirt);
         helper.succeed();
     }
 
@@ -654,7 +658,7 @@ public final class GanysGameTests {
                 new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
         helper.assertBlockProperty(new BlockPos(2, 1, 2), WeepingPodBlock.AGE, 1);
         helper.assertTrue(soul.getCount() == 1, "living soul not spent");
-        helper.assertFalse(GanysSurface.WEEPING_POD.get().isValidBonemealTarget(level, at, level.getBlockState(at)), "bone meal grows the pod");
+        helper.assertFalse(GanysSurface.WEEPING_POD.get().isValidBonemealTarget(level, at, level.getBlockState(at), net.minecraft.world.level.block.BonemealSource.INTERACTION), "bone meal grows the pod");
         helper.succeed();
     }
 
@@ -667,7 +671,7 @@ public final class GanysGameTests {
         zombie.hurtServer(level, level.damageSources().inFire(), 4.0F);
         zombie.hurtServer(level, level.damageSources().lava(), 4.0F);
         helper.assertTrue(zombie.getHealth() == full, "fire hurt a zombie in an endium chestplate");
-        zombie.invulnerableTime = 0;
+        zombie.setInvulnerableTime(0);
         zombie.hurtServer(level, level.damageSources().generic(), 4.0F);
         helper.assertTrue(zombie.getHealth() < full, "endium chestplate stopped plain damage");
         helper.succeed();
@@ -1144,23 +1148,23 @@ public final class GanysGameTests {
         helper.assertFalse(clock.infuse(new ItemStack(Items.DIAMOND)), "a diamond winds the clock");
         if (level.dimension() == net.minecraft.world.level.Level.OVERWORLD) {
             var holder = dev.oculifelis.ganys.block.TimeManipulatorBlockEntity.overworldClock(level).orElseThrow();
-            long before = level.clockManager().getTotalTicks(holder);
+            long before = level.clockManager().getInstance(holder).totalTicks();
             long day = 5 * 24000L;
             try {
                 level.clockManager().setTotalTicks(holder, day + 12400);
                 helper.assertTrue(clock.infuse(new ItemStack(GanysMachines.INFUSED_GEM_NIGHT.get())) && clock.advancing(), "night gem did not start the clock");
                 for (int i = 0; i < 5; i++)
                     dev.oculifelis.ganys.block.TimeManipulatorBlockEntity.serverTick(level, pos, level.getBlockState(pos), clock);
-                helper.assertTrue(level.clockManager().getTotalTicks(holder) == day + 12500, "night gem did not stop at dusk: "
-                        + level.clockManager().getTotalTicks(holder));
+                helper.assertTrue(level.clockManager().getInstance(holder).totalTicks() == day + 12500, "night gem did not stop at dusk: "
+                        + level.clockManager().getInstance(holder).totalTicks());
                 helper.assertFalse(clock.active(), "clock still turning after dusk");
                 level.clockManager().setTotalTicks(holder, day + 120);
                 helper.assertTrue(clock.infuse(new ItemStack(GanysMachines.INFUSED_GEM_DAY.get())) && clock.reverting(), "day gem did not start the clock");
                 dev.oculifelis.ganys.block.TimeManipulatorBlockEntity.serverTick(level, pos, level.getBlockState(pos), clock);
-                helper.assertTrue(level.clockManager().getTotalTicks(holder) == day + 70, "day gem should turn back 50 ticks");
+                helper.assertTrue(level.clockManager().getInstance(holder).totalTicks() == day + 70, "day gem should turn back 50 ticks");
                 for (int i = 0; i < 4; i++)
                     dev.oculifelis.ganys.block.TimeManipulatorBlockEntity.serverTick(level, pos, level.getBlockState(pos), clock);
-                helper.assertTrue(level.clockManager().getTotalTicks(holder) == day, "day gem did not stop at dawn of the same day");
+                helper.assertTrue(level.clockManager().getInstance(holder).totalTicks() == day, "day gem did not stop at dawn of the same day");
                 helper.assertFalse(clock.active(), "clock still turning after dawn");
             } finally {
                 level.clockManager().setTotalTicks(holder, before);
@@ -1255,7 +1259,7 @@ public final class GanysGameTests {
         menu.getSlot(11).set(new ItemStack(Items.STICK, 3));
         menu.removed(player);
         ItemStack held = player.getInventory().getItem(slot);
-        List<ItemStack> saved = held.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).allItemsCopyStream().toList();
+        List<ItemStack> saved = held.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).itemCopies().toList();
         helper.assertTrue(saved.stream().anyMatch(s -> s.is(Items.STICK) && s.getCount() == 3), "grid was not saved into the item");
         WorkTableMenu again = WorkTableMenu.portableServer(2, player.getInventory(), slot);
         helper.assertTrue(again.getSlot(11).getItem().is(Items.STICK), "grid did not come back on reopening");
@@ -1471,16 +1475,16 @@ public final class GanysGameTests {
         helper.assertBlockPresent(GanysBlocks.TILLED_NETHERRACK.get(), ground);
         helper.assertBlockPresent(GanysBlocks.WITHER_SHRUB.get(), ground.above());
         helper.assertBlockPresent(Blocks.GLOWSTONE, ground.above(2));
-        var features = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE);
-        helper.assertTrue(features.get(ResourceKey.create(Registries.CONFIGURED_FEATURE, GanysCollection.id("wither_shrub_patches"))).isPresent(),
-                "wither shrub configured feature missing");
+        var features = level.registryAccess().lookupOrThrow(Registries.FEATURE);
+        helper.assertTrue(features.get(ResourceKey.create(Registries.FEATURE, GanysCollection.id("wither_shrub_patches"))).isPresent(),
+                "wither shrub feature missing");
         helper.succeed();
     }
 
     /** Each wild nether crop is registered, added to the nether biomes, and grows from its own config on a lava-side site. */
     static void netherCropPatches(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        var features = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE);
+        var features = level.registryAccess().lookupOrThrow(Registries.FEATURE);
         var wastes = level.registryAccess().lookupOrThrow(Registries.BIOME)
                 .getOrThrow(net.minecraft.world.level.biome.Biomes.NETHER_WASTES).value();
         helper.setBlock(new BlockPos(2, 1, 1), Blocks.LAVA);
@@ -1493,16 +1497,16 @@ public final class GanysGameTests {
         for (Object[] c : crops) {
             String name = (String) c[0];
             BlockPos ground = (BlockPos) c[1];
-            var key = ResourceKey.create(Registries.CONFIGURED_FEATURE, GanysCollection.id(name));
+            var key = ResourceKey.create(Registries.FEATURE, GanysCollection.id(name));
             var feature = features.get(key);
-            helper.assertTrue(feature.isPresent(), name + " configured feature missing");
-            helper.assertTrue(feature.get().value().config() instanceof NetherCropFeature.Config, name + " is not a nether crop feature");
+            helper.assertTrue(feature.isPresent(), name + " feature missing");
+            helper.assertTrue(feature.get().value() instanceof NetherCropFeature, name + " is not a nether crop feature");
             var placed = ResourceKey.create(Registries.PLACED_FEATURE, GanysCollection.id(name));
             helper.assertTrue(wastes.getGenerationSettings().features().stream().anyMatch(set -> set.stream().anyMatch(h -> h.is(placed))),
                     name + " is not in the nether wastes");
             helper.setBlock(ground, Blocks.SOUL_SAND);
             helper.assertTrue(WitherShrubFeature.fits(level, helper.absolutePos(ground)), name + " lava-side site does not fit");
-            NetherCropFeature.grow(level, helper.absolutePos(ground), (NetherCropFeature.Config) feature.get().value().config(), level.getRandom());
+            NetherCropFeature.grow(level, helper.absolutePos(ground), ((NetherCropFeature) feature.get().value()).config(), level.getRandom());
             helper.assertBlockPresent((Block) c[3], ground);
             helper.assertBlockPresent((Block) c[2], ground.above());
             BlockPos crop = helper.absolutePos(ground.above());

@@ -76,7 +76,7 @@ public final class GanysEnd {
     public static final DeferredItem<BlockItem> ENDER_TOGGLER_ITEM = ITEMS.registerSimpleBlockItem(ENDER_TOGGLER);
     public static final DeferredBlock<EnderTogglerAirBlock> ENDER_TOGGLER_AIR = BLOCKS.registerBlock("ender_toggler_air", EnderTogglerAirBlock::new,
             () -> Properties.of().mapColor(MapColor.NONE).strength(-1.0F, 3600000.0F).noLootTable().noOcclusion().noCollision()
-                    .pushReaction(PushReaction.BLOCK).isValidSpawn((s, l, p, e) -> false));
+                    .pushReaction(PushReaction.IMMOVEABLE).isValidSpawn((s, l, p, e) -> false));
 
     // Infinite water source
     public static final DeferredBlock<InfiniteWaterSourceBlock> INFINITE_WATER_SOURCE = BLOCKS.registerBlock("infinite_water_source", InfiniteWaterSourceBlock::new,
@@ -88,7 +88,7 @@ public final class GanysEnd {
     // Emulator
     public static final DeferredBlock<EmulatorBlock> EMULATOR = BLOCKS.registerBlock("emulator", EmulatorBlock::new,
             () -> Properties.of().mapColor(MapColor.NONE).strength(0.3F).sound(SoundType.GLASS).noOcclusion().noCollision()
-                    .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false).isValidSpawn((s, l, p, e) -> false));
+                    .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, box) -> false).isValidSpawn((s, l, p, e) -> false));
     public static final DeferredItem<BlockItem> EMULATOR_ITEM = ITEMS.registerSimpleBlockItem(EMULATOR);
 
     // Inventory binder

@@ -95,7 +95,7 @@ public final class ConnectedGlassModel {
                             CuboidFace cf = new CuboidFace(face, -1, "", new CuboidFace.UVs(uv[0], uv[1], uv[2], uv[3]), Quadrant.R0);
                             for (int s = 0; s < mats.length; s++) {
                                 BakedQuad q = FaceBakery.bakeQuad(baker, from, to, cf, mats[s], face,
-                                        BlockModelRotation.IDENTITY, null, true, 0);
+                                        BlockModelRotation.IDENTITY, null, null, 0);
                                 quads[face.get3DDataValue()][ConnectedGlass.quadrant(su, sv)][s + mats.length * t] = q;
                                 flags |= q.materialInfo().flags();
                             }

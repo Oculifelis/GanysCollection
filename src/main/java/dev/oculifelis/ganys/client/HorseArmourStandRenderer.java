@@ -82,14 +82,18 @@ public class HorseArmourStandRenderer implements BlockEntityRenderer<HorseArmour
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         pose.pushPose();
         pose.translate(0.5F, 0.0F, 0.5F);
-        pose.mulPose(Axis.YP.rotationDegrees(180.0F - state.facing.toYRot()));
+        pose.rotate(Axis.YP.rotationDegrees(180.0F - state.facing.toYRot()));
         pose.translate(0.0F, 0.0F, 0.5F);
         toModel(pose);
         collector.submitModel(wood, POSE, pose, RenderTypes.entityCutout(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, 0,
-                null, 0, state.breakProgress);
+                null, 0);
+        if (state.breakProgress != null) {
+            collector.submitCrumblingOverlay(wood, POSE, pose, RenderTypes.entityCutout(TEXTURE), state.lightCoords,
+                    OverlayTexture.NO_OVERLAY, 0, state.breakProgress);
+        }
         if (state.armourTexture != null)
             collector.order(1).submitModel(armour, POSE, pose, RenderTypes.armorCutoutNoCull(state.armourTexture), state.lightCoords,
-                    OverlayTexture.NO_OVERLAY, -1, null, 0, null);
+                    OverlayTexture.NO_OVERLAY, -1, null, 0);
         pose.popPose();
     }
 
@@ -117,7 +121,7 @@ public class HorseArmourStandRenderer implements BlockEntityRenderer<HorseArmour
         public void submit(PoseStack pose, SubmitNodeCollector collector, int light, int overlay, boolean foil, int outline) {
             pose.pushPose();
             place(pose);
-            collector.submitModel(wood, POSE, pose, RenderTypes.entityCutout(TEXTURE), light, overlay, -1, null, outline, null);
+            collector.submitModel(wood, POSE, pose, RenderTypes.entityCutout(TEXTURE), light, overlay, -1, null, outline);
             pose.popPose();
         }
 

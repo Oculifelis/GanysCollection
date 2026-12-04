@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysEnd;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -37,15 +36,8 @@ import org.jspecify.annotations.Nullable;
  * lava into cobblestone).
  */
 public class InfiniteWaterSourceBlock extends BaseEntityBlock {
-    public static final MapCodec<InfiniteWaterSourceBlock> CODEC = simpleCodec(InfiniteWaterSourceBlock::new);
-
     public InfiniteWaterSourceBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends InfiniteWaterSourceBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -65,7 +57,7 @@ public class InfiniteWaterSourceBlock extends BaseEntityBlock {
             }
             return InteractionResult.SUCCESS;
         }
-        if (FluidUtil.interactWithFluidHandler(player, hand, pos, InfiniteWaterHandler.INSTANCE)) return InteractionResult.SUCCESS;
+        if (FluidUtil.interactWithFluidHandler(player, hand, pos, InfiniteWaterHandler.INSTANCE, null)) return InteractionResult.SUCCESS;
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 

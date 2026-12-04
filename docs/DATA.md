@@ -1,6 +1,6 @@
 # Gany's Collection pack settings
 
-On NeoForge 26.1.2 the following paths are relative to `data/ganyscollection/`. A higher-priority pack can change individual entries in the `values` object of a data map.
+On NeoForge 26.3 the following paths are relative to `data/ganyscollection/`. A higher-priority pack can change individual entries in the `values` object of a data map.
 
 | Data map | What it controls |
 | --- | --- |
@@ -24,5 +24,6 @@ For example, `{"values":{"minecraft:flowing_water":"minecraft:packed_ice"}}` in 
 ## Other data
 
 - `recipe/`, `loot_table/`, `loot_modifiers/` and `enchantment/` contain recipes, drops and Imperviousness.
-- `worldgen/configured_feature/`, `worldgen/placed_feature/` and `neoforge/biome_modifier/` control crop and ore generation.
-- `data/neoforge/data_maps/item/` holds compostables and furnace fuels. Shared ingredient and vanilla block and item tags live under `data/c/tags/` and `data/minecraft/tags/`.
+- `worldgen/feature/`, `worldgen/placed_feature/` and `neoforge/biome_modifier/` control crop and ore generation.
+- `context_int_provider/compostable/` sets the layers added by each compostable item, including the first layer. `context_int_provider/cooking/` sets burn time for the charcoal block and individual wooden armour pieces.
+- `block_transformer/till_netherrack.json` defines the hoe transformation applied after the normal hoe rules. Shared ingredient and vanilla block and item tags live under `data/c/tags/` and `data/minecraft/tags/`.

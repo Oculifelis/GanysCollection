@@ -40,6 +40,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -51,7 +52,7 @@ public final class GanysMachines {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(GanysCollection.MOD_ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, GanysCollection.MOD_ID);
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, GanysCollection.MOD_ID);
-    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, GanysCollection.MOD_ID);
+    public static final DeferredRegister<MapCodec<? extends Feature>> FEATURE_TYPES = DeferredRegister.create(Registries.FEATURE_TYPE, GanysCollection.MOD_ID);
 
     // Gany's Nether extended spawner and upgrades
     public static final DeferredBlock<ExtendedSpawnerBlock> EXTENDED_SPAWNER = BLOCKS.registerBlock("extended_spawner", ExtendedSpawnerBlock::new,
@@ -150,17 +151,17 @@ public final class GanysMachines {
             () -> new MenuType<>(GearalyserMenu::new, FeatureFlags.VANILLA_SET));
 
     // Gany's Nether wither shrub world generation
-    public static final Supplier<WitherShrubFeature> WITHER_SHRUB_FEATURE = FEATURES.register("wither_shrub",
-            () -> new WitherShrubFeature(WitherShrubFeature.Config.CODEC));
-    public static final Supplier<NetherCropFeature> NETHER_CROP_FEATURE = FEATURES.register("nether_crop",
-            () -> new NetherCropFeature(NetherCropFeature.Config.CODEC));
+    public static final Supplier<MapCodec<WitherShrubFeature>> WITHER_SHRUB_FEATURE =
+            FEATURE_TYPES.register("wither_shrub", () -> WitherShrubFeature.CODEC);
+    public static final Supplier<MapCodec<NetherCropFeature>> NETHER_CROP_FEATURE =
+            FEATURE_TYPES.register("nether_crop", () -> NetherCropFeature.CODEC);
 
     public static void register(net.neoforged.bus.api.IEventBus modBus) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
-        FEATURES.register(modBus);
+        FEATURE_TYPES.register(modBus);
     }
 
     private GanysMachines() {

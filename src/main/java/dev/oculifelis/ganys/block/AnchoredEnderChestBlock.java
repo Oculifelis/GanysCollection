@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysSurface;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -26,17 +25,10 @@ import org.jspecify.annotations.Nullable;
  * (placed by a command or found in a structure) belongs to the first player who opens it.
  */
 public class AnchoredEnderChestBlock extends EnderChestBlock {
-    public static final MapCodec<AnchoredEnderChestBlock> CODEC = simpleCodec(AnchoredEnderChestBlock::new);
     private static final Component TITLE = Component.translatable("container.ganyscollection.anchored_ender_chest");
 
     public AnchoredEnderChestBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    public MapCodec<EnderChestBlock> codec() {
-        return (MapCodec) CODEC;
     }
 
     @Override

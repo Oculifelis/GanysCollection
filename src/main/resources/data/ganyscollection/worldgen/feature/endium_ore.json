@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:ore",
+  "size": 7,
+  "discard_chance_on_air_exposure": 0.0,
+  "targets": [
+    {
+      "state": {
+        "Name": "ganyscollection:raw_endium"
+      },
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "minecraft:end_stone"
+      }
+    }
+  ]
+}

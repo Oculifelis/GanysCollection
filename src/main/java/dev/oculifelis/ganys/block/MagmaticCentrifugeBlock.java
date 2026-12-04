@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysMachines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,15 +21,8 @@ import org.jspecify.annotations.Nullable;
 
 /** The magmatic centrifuge block. A redstone signal stops it, as in the original. */
 public class MagmaticCentrifugeBlock extends BaseEntityBlock {
-    public static final MapCodec<MagmaticCentrifugeBlock> CODEC = simpleCodec(MagmaticCentrifugeBlock::new);
-
     public MagmaticCentrifugeBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends MagmaticCentrifugeBlock> codec() {
-        return CODEC;
     }
 
     @Override

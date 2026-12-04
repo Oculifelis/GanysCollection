@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -34,18 +33,12 @@ import org.jspecify.annotations.Nullable;
  * same shop. The player who places it owns it.
  */
 public class MarketBlock extends BaseEntityBlock {
-    public static final MapCodec<MarketBlock> CODEC = simpleCodec(MarketBlock::new);
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     public MarketBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(HALF, DoubleBlockHalf.LOWER).setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<? extends MarketBlock> codec() {
-        return CODEC;
     }
 
     @Override

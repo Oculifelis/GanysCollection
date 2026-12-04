@@ -1,8 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.oculifelis.ganys.GanysComponents;
 import dev.oculifelis.ganys.GanysEnd;
 import net.minecraft.core.BlockPos;
@@ -32,9 +29,6 @@ import org.jspecify.annotations.Nullable;
  * receiver.
  */
 public class ShifterBlock extends BaseEntityBlock {
-    public static final MapCodec<ShifterBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            Codec.BOOL.fieldOf("entities").forGetter(ShifterBlock::entities), propertiesCodec()).apply(i, ShifterBlock::new));
-
     private final boolean entities;
 
     public ShifterBlock(boolean entities, Properties properties) {
@@ -44,11 +38,6 @@ public class ShifterBlock extends BaseEntityBlock {
 
     public boolean entities() {
         return entities;
-    }
-
-    @Override
-    protected MapCodec<? extends ShifterBlock> codec() {
-        return CODEC;
     }
 
     @Override

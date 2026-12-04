@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -20,16 +19,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * the way lava does.
  */
 public class DenseLavaCellBlock extends Block {
-    public static final MapCodec<DenseLavaCellBlock> CODEC = simpleCodec(DenseLavaCellBlock::new);
     private static final VoxelShape COLLISION = Block.box(0, 0, 0, 16, 14, 16);
 
     public DenseLavaCellBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends DenseLavaCellBlock> codec() {
-        return CODEC;
     }
 
     @Override

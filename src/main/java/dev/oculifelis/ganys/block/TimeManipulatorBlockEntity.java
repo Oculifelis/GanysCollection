@@ -79,7 +79,7 @@ public class TimeManipulatorBlockEntity extends BlockEntity {
         if (!be.active() || level.dimension() != Level.OVERWORLD || !(level instanceof ServerLevel server)) return;
         Optional<Holder.Reference<WorldClock>> clock = overworldClock(level);
         if (clock.isEmpty()) return;
-        long total = server.clockManager().getTotalTicks(clock.get());
+        long total = server.clockManager().getInstance(clock.get()).totalTicks();
         long dayStart = total - Math.floorMod(total, DAY);
         long time = total - dayStart;
         if (be.revert) {

@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -14,15 +13,8 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /** Storage that destroys overflow; it drops what it holds when broken. */
 public class VoidCrateBlock extends BaseEntityBlock {
-    public static final MapCodec<VoidCrateBlock> CODEC = simpleCodec(VoidCrateBlock::new);
-
     public VoidCrateBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

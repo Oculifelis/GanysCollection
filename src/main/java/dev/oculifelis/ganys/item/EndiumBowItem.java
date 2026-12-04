@@ -62,7 +62,7 @@ public class EndiumBowItem extends BowItem {
             return super.releaseUsing(bow, level, entity, remainingTime);
         }
         int timeHeld = getUseDuration(bow, entity) - remainingTime;
-        timeHeld = net.neoforged.neoforge.event.EventHooks.onArrowLoose(bow, level, player, timeHeld, true);
+        timeHeld = net.neoforged.neoforge.event.EventHooks.onArrowLoose(bow, level, player, timeHeld);
         if (timeHeld < 0) return false;
         float pow = getPowerForTime(timeHeld);
         if (pow < 0.1) return false;

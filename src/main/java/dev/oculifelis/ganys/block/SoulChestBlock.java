@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysSurface;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,15 +30,8 @@ import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
  * right-clicking it with an item puts that stack in; it opens when nothing fits or the hand is empty.
  */
 public class SoulChestBlock extends ChestBlock {
-    public static final MapCodec<SoulChestBlock> CODEC = simpleCodec(SoulChestBlock::new);
-
     public SoulChestBlock(Properties properties) {
         super(() -> GanysSurface.SOUL_CHEST_ENTITY.get(), SoundEvents.CHEST_OPEN, SoundEvents.CHEST_CLOSE, properties);
-    }
-
-    @Override
-    public MapCodec<SoulChestBlock> codec() {
-        return CODEC;
     }
 
     @Override

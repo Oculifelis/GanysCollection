@@ -1,8 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.oculifelis.ganys.GanysMachines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,8 +32,6 @@ import org.jspecify.annotations.Nullable;
  * behind it. The sensoring one takes a filter like the block detector.
  */
 public class DislocatorBlock extends BaseEntityBlock {
-    public static final MapCodec<DislocatorBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            propertiesCodec(), Codec.BOOL.fieldOf("sensoring").forGetter(DislocatorBlock::sensoring)).apply(i, DislocatorBlock::new));
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     private final boolean sensoring;
 
@@ -48,11 +43,6 @@ public class DislocatorBlock extends BaseEntityBlock {
 
     public boolean sensoring() {
         return sensoring;
-    }
-
-    @Override
-    protected MapCodec<? extends DislocatorBlock> codec() {
-        return CODEC;
     }
 
     @Override

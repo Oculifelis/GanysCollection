@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysSurface;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,7 +33,6 @@ import org.jspecify.annotations.Nullable;
  * Part 0 is the front bottom and holds the block entity; bit 1 marks the back half, bit 2 the top half.
  */
 public class HorseArmourStandBlock extends HorizontalDirectionalBlock implements EntityBlock {
-    public static final MapCodec<HorseArmourStandBlock> CODEC = simpleCodec(HorseArmourStandBlock::new);
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, 3);
     private static final VoxelShape BOTTOM = Block.box(0, 0, 0, 16, 16, 16);
     private static final VoxelShape TOP = Block.box(3, 0, 3, 13, 12, 13);
@@ -42,11 +40,6 @@ public class HorseArmourStandBlock extends HorizontalDirectionalBlock implements
     public HorseArmourStandBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PART, 0));
-    }
-
-    @Override
-    protected MapCodec<HorseArmourStandBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -137,7 +130,7 @@ public class HorseArmourStandBlock extends HorizontalDirectionalBlock implements
         if (!level.isClientSide()) {
             ItemStack armour = stand.getArmour();
             stand.setArmour(ItemStack.EMPTY);
-            if (!player.addItem(armour)) player.drop(armour, false);
+            if (!player.addItem(armour)) player.drop(armour, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
         return InteractionResult.SUCCESS;
     }

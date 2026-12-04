@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,16 +16,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Nether sugar cane: grows three tall on netherrack or soul sand beside lava, and glows. */
 public class GlowingReedBlock extends Block {
-    public static final MapCodec<GlowingReedBlock> CODEC = simpleCodec(GlowingReedBlock::new);
     private static final VoxelShape SHAPE = Block.column(12.0, 0.0, 16.0);
 
     public GlowingReedBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public MapCodec<GlowingReedBlock> codec() {
-        return CODEC;
     }
 
     @Override

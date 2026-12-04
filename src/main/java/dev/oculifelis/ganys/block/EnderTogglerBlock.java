@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.oculifelis.ganys.GanysEnd;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -16,16 +15,10 @@ import org.jspecify.annotations.Nullable;
  * of a powered one opens with it, from the bottom up, and closes again when the signal stops.
  */
 public class EnderTogglerBlock extends Block {
-    public static final MapCodec<EnderTogglerBlock> CODEC = simpleCodec(EnderTogglerBlock::new);
     static final int DELAY = 1;
 
     public EnderTogglerBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends EnderTogglerBlock> codec() {
-        return CODEC;
     }
 
     @Override

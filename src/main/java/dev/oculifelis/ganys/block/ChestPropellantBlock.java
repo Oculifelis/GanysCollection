@@ -1,6 +1,5 @@
 package dev.oculifelis.ganys.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -25,17 +24,11 @@ import org.jspecify.annotations.Nullable;
  * and pipes on the pillar move items in and out of the chest.
  */
 public class ChestPropellantBlock extends BaseEntityBlock {
-    public static final MapCodec<ChestPropellantBlock> CODEC = simpleCodec(ChestPropellantBlock::new);
     public static final int MAX_PILE_SIZE = 17;
     private static final VoxelShape SHAPE = Block.box(1.12, 0, 1.12, 14.88, 16, 14.88);
 
     public ChestPropellantBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<ChestPropellantBlock> codec() {
-        return CODEC;
     }
 
     /** The first block under the pillar that holds items and is not another propellant, or null. */
