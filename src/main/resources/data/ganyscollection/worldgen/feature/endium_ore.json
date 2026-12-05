@@ -5,7 +5,7 @@
   "targets": [
     {
       "state": {
-        "Name": "ganyscollection:raw_endium"
+        "id": "ganyscollection:raw_endium"
       },
       "target": {
         "predicate_type": "minecraft:block_match",

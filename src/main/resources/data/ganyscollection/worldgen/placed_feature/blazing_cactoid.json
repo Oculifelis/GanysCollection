@@ -24,7 +24,7 @@
           {
             "type": "minecraft:would_survive",
             "state": {
-              "Name": "ganyscollection:blazing_cactoid"
+              "id": "ganyscollection:blazing_cactoid"
             }
           }
         ]
