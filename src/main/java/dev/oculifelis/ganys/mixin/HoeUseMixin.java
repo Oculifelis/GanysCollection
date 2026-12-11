@@ -32,6 +32,6 @@ abstract class HoeUseMixin {
             return;
         }
         context.getLevel().registryAccess().lookupOrThrow(Registries.BLOCK_TRANSFORMER).get(ganys$TILL_NETHERRACK)
-                .ifPresent(rules -> result.setReturnValue(rules.value().transformBlock(context)));
+                .ifPresent(rules -> result.setReturnValue(rules.value().transformBlock(context, rules)));
     }
 }

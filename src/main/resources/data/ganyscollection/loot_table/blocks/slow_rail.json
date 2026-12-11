@@ -10,11 +10,9 @@
           "name": "ganyscollection:slow_rail"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "ganyscollection:blocks/slow_rail"

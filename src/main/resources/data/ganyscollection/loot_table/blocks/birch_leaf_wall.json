@@ -10,11 +10,9 @@
           "name": "ganyscollection:birch_leaf_wall"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "ganyscollection:blocks/birch_leaf_wall"

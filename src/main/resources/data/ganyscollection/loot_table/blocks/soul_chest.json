@@ -10,11 +10,9 @@
           "name": "ganyscollection:soul_chest"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "ganyscollection:blocks/soul_chest"

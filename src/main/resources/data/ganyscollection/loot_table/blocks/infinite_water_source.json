@@ -10,11 +10,9 @@
           "name": "ganyscollection:infinite_water_source"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "ganyscollection:blocks/infinite_water_source"

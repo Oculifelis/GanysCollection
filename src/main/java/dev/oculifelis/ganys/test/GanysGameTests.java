@@ -225,7 +225,9 @@ public final class GanysGameTests {
         stand.setArmour(new ItemStack(Items.IRON_HORSE_ARMOR));
         helper.assertTrue(stand.getArmour().is(Items.IRON_HORSE_ARMOR), "stand lost its armour");
         level.removeBlock(HorseArmourStandBlock.partPos(main, Direction.NORTH, 3), false);
-        helper.assertTrue(level.getBlockState(main).isAir(), "stand main part stayed after a part broke");
+        for (int part = 0; part < 3; part++)
+            helper.assertTrue(level.getBlockState(HorseArmourStandBlock.partPos(main, Direction.NORTH, part)).isAir(),
+                    "stand part " + part + " stayed after a part broke");
         helper.succeed();
     }
 

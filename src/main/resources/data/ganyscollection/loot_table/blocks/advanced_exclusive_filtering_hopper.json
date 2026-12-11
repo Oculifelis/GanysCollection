@@ -10,11 +10,9 @@
           "name": "ganyscollection:advanced_exclusive_filtering_hopper"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "ganyscollection:blocks/advanced_exclusive_filtering_hopper"

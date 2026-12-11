@@ -10,11 +10,9 @@
           "name": "ganyscollection:bamboo_disguised_trapdoor"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "ganyscollection:blocks/bamboo_disguised_trapdoor"

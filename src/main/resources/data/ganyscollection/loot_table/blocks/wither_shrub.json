@@ -14,19 +14,22 @@
     {
       "rolls": 1,
       "bonus_rolls": 0,
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "ganyscollection:wither_shrub",
-          "properties": {
-            "age": "7"
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:match_block",
+            "blocks": "ganyscollection:wither_shrub",
+            "state": {
+              "age": "7"
+            }
+          },
+          {
+            "type": "minecraft:random_chance",
+            "chance": 0.0125
           }
-        },
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.0125
-        }
-      ],
+        ]
+      },
       "entries": [
         {
           "type": "minecraft:item",

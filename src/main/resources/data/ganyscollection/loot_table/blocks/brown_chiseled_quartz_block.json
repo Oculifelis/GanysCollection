@@ -10,11 +10,9 @@
           "name": "ganyscollection:brown_chiseled_quartz_block"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "ganyscollection:blocks/brown_chiseled_quartz_block"

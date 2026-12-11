@@ -20,15 +20,13 @@
           "name": "minecraft:ghast_tear"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "ganyscollection:weeping_pod",
-          "properties": {
-            "age": "2"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "ganyscollection:weeping_pod",
+        "state": {
+          "age": "2"
         }
-      ]
+      }
     }
   ],
   "random_sequence": "ganyscollection:blocks/weeping_pod"

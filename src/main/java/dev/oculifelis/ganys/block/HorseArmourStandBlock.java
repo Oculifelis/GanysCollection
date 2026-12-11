@@ -3,6 +3,7 @@ package dev.oculifelis.ganys.block;
 import dev.oculifelis.ganys.GanysSurface;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -99,6 +100,20 @@ public class HorseArmourStandBlock extends HorizontalDirectionalBlock implements
         if (want < 0) return super.updateShape(state, level, ticks, pos, dir, neighbourPos, neighbourState, random);
         return neighbourState.is(this) && neighbourState.getValue(FACING) == facing && neighbourState.getValue(PART) == want
                 ? state : Blocks.AIR.defaultBlockState();
+    }
+
+    /** Removing any part takes the rest of the stand with it; only the main part drops the stand. */
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+        Direction facing = state.getValue(FACING);
+        BlockPos main = mainPos(pos, state);
+        for (int part = 0; part < 4; part++) {
+            BlockPos p = partPos(main, facing, part);
+            if (p.equals(pos)) continue;
+            BlockState there = level.getBlockState(p);
+            if (there.is(this) && there.getValue(FACING) == facing && there.getValue(PART) == part) level.destroyBlock(p, true);
+        }
     }
 
     @Override

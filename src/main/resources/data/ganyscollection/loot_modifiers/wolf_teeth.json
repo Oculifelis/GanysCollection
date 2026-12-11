@@ -7,10 +7,8 @@
   ],
   "type": "neoforge:add_table",
   "table": "ganyscollection:drops/wolf_teeth",
-  "conditions": [
-    {
-      "condition": "neoforge:loot_table_id",
-      "loot_table_id": "minecraft:entities/wolf"
-    }
-  ]
+  "condition": {
+    "type": "neoforge:loot_table_id",
+    "loot_table_id": "minecraft:entities/wolf"
+  }
 }

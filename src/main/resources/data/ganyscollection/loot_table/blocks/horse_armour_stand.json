@@ -10,18 +10,21 @@
           "name": "ganyscollection:horse_armour_stand"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        },
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "ganyscollection:horse_armour_stand",
-          "properties": {
-            "part": "0"
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "ganyscollection:horse_armour_stand",
+            "state": {
+              "part": "0"
+            }
           }
-        }
-      ]
+        ]
+      }
     }
   ],
   "random_sequence": "ganyscollection:blocks/horse_armour_stand"

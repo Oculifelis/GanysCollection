@@ -11,33 +11,15 @@
             {
               "type": "minecraft:item",
               "name": "ganyscollection:soul_glass",
-              "conditions": [
-                {
-                  "condition": "minecraft:match_tool",
-                  "predicate": {
-                    "predicates": {
-                      "minecraft:enchantments": [
-                        {
-                          "enchantments": "minecraft:silk_touch",
-                          "levels": {
-                            "min": 1
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              ]
+              "condition": "minecraft:tool/can_silk_touch"
             },
             {
               "type": "minecraft:item",
               "name": "ganyscollection:soul_glass",
-              "conditions": [
-                {
-                  "condition": "minecraft:random_chance",
-                  "chance": 0.1
-                }
-              ]
+              "condition": {
+                "type": "minecraft:random_chance",
+                "chance": 0.1
+              }
             }
           ]
         }

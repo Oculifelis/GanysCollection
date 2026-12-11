@@ -10,11 +10,9 @@
           "name": "ganyscollection:focused_lava_cell"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "ganyscollection:blocks/focused_lava_cell"

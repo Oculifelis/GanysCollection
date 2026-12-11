@@ -10,11 +10,9 @@
           "name": "ganyscollection:birch_disguised_trapdoor"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "ganyscollection:blocks/birch_disguised_trapdoor"
