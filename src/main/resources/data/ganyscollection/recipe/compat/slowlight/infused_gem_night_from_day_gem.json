@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slowlight"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "slowlight"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "time_manipulator"
+    }
+  ],
+  "type": "slowlight:ageing",
+  "ingredient": "ganyscollection:infused_gem_day",
+  "result": {
+    "id": "ganyscollection:infused_gem_night",
+    "count": 1
+  },
+  "days": 1,
+  "condition": {
+    "sky": "open",
+    "time": "night"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus_tools"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "hephaestus"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/endium"
+      }
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "endium"
+    }
+  ],
+  "id": "hephaestus_tools:endium",
+  "ingredient": {
+    "tag": "c:ingots/endium"
+  },
+  "color": 5223598,
+  "head_stats": {
+    "durability": 131,
+    "mining_speed": 12.0,
+    "attack_damage": 1.5,
+    "attack_speed": 1.0,
+    "tier": 3,
+    "enchantability": 0,
+    "trait": "ganyscollection:ender_pull"
+  },
+  "handle_stats": {
+    "durability_mult": -0.2,
+    "speed_mult": 0.15,
+    "damage_mult": 0.05,
+    "attack_speed_mult": 0.0
+  },
+  "binding_stats": {
+    "durability": 40
+  }
+}

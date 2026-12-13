@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ganyscollection:fertilised_soil",
+      "required": false
+    }
+  ]
+}

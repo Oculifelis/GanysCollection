@@ -79,17 +79,17 @@ public final class GanysItems {
     public static final DeferredItem<EndiumToolItem> ENDIUM_PICKAXE = tool("endium_pickaxe", GanysMaterials.ENDIUM, 0);
     public static final DeferredItem<EndiumToolItem> ENDIUM_AXE = tool("endium_axe", GanysMaterials.ENDIUM, 1);
     public static final DeferredItem<EndiumToolItem> ENDIUM_SHOVEL = tool("endium_shovel", GanysMaterials.ENDIUM, 2);
-    public static final DeferredItem<EndiumToolItem> ENDIUM_SWORD = tool("endium_sword", GanysMaterials.ENDIUM, 3);
+    public static final DeferredItem<EndiumToolItem> ENDIUM_SWORD = tool("endium_sword", GanysMaterials.ENDIUM_WEAPON, 3);
     public static final DeferredItem<EndiumToolItem> REINFORCED_ENDIUM_PICKAXE = tool("reinforced_endium_pickaxe", GanysMaterials.REINFORCED_ENDIUM, 0);
     public static final DeferredItem<EndiumToolItem> REINFORCED_ENDIUM_AXE = tool("reinforced_endium_axe", GanysMaterials.REINFORCED_ENDIUM, 1);
     public static final DeferredItem<EndiumToolItem> REINFORCED_ENDIUM_SHOVEL = tool("reinforced_endium_shovel", GanysMaterials.REINFORCED_ENDIUM, 2);
     public static final DeferredItem<EndiumToolItem> REINFORCED_ENDIUM_SWORD = tool("reinforced_endium_sword", GanysMaterials.REINFORCED_ENDIUM, 3);
     public static final DeferredItem<EndiumBowItem> ENDIUM_BOW = ITEMS.registerItem("endium_bow", EndiumBowItem::new,
-            p -> p.durability(131).rarity(Rarity.UNCOMMON));
+            p -> p.durability(500).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<EndiumBowItem> REINFORCED_ENDIUM_BOW = ITEMS.registerItem("reinforced_endium_bow", EndiumBowItem::new,
             p -> p.durability(1561).rarity(Rarity.RARE));
     public static final DeferredItem<EnderScytheItem> ENDER_SCYTHE = ITEMS.registerItem("ender_scythe", EnderScytheItem::new,
-            p -> p.sword(GanysMaterials.ENDIUM, 3.0F, -2.4F).rarity(Rarity.EPIC).component(DataComponents.ENCHANTABLE, null));
+            p -> p.sword(GanysMaterials.ENDIUM_WEAPON, 3.0F, -2.4F).rarity(Rarity.EPIC).component(DataComponents.ENCHANTABLE, null));
     public static final DeferredItem<EnderScytheItem> REINFORCED_ENDER_SCYTHE = ITEMS.registerItem("reinforced_ender_scythe", EnderScytheItem::new,
             p -> p.sword(GanysMaterials.REINFORCED_ENDIUM, 3.0F, -2.4F).rarity(Rarity.EPIC).component(DataComponents.ENCHANTABLE, null));
 
@@ -129,6 +129,7 @@ public final class GanysItems {
                 GanysWorks.ITEMS.getEntries().forEach(e -> output.accept(e.get()));
                 GanysMachines.ITEMS.getEntries().forEach(e -> output.accept(e.get()));
                 dev.oculifelis.ganys.GanysEnd.ITEMS.getEntries().forEach(e -> output.accept(e.get()));
+                GanysFluids.ITEMS.getEntries().forEach(e -> output.accept(e.get()));
             })
             .build());
 

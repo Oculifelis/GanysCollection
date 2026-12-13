@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "complicated_bees"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "complicated_bees"
+    }
+  ],
+  "type": "complicated_bees:mutation",
+  "chance": 0.08,
+  "conditions": {
+    "complicated_bees:temperature": {
+      "min": "hellish",
+      "max": "hellish"
+    }
+  },
+  "first": "complicated_bees:infernal",
+  "result": "ganyscollection:blazing",
+  "second": "complicated_bees:quartz"
+}

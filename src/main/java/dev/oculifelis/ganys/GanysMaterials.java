@@ -24,6 +24,8 @@ public final class GanysMaterials {
 
     /** Diamond level, 131 uses, speed 12, +1.5 damage. Enchantability 0 in the original: items drop the component. */
     public static final ToolMaterial ENDIUM = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 131, 12.0F, 1.5F, 1, ENDIUM_TOOL_MATERIALS);
+    /** Endium sword and ender scythe: the tool stats with 500 uses, so the weapons last. */
+    public static final ToolMaterial ENDIUM_WEAPON = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 500, 12.0F, 1.5F, 1, ENDIUM_TOOL_MATERIALS);
     public static final ToolMaterial REINFORCED_ENDIUM = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1561, 12.0F, 1.5F, 1, ENDIUM_TOOL_MATERIALS);
 
     public static final ResourceKey<EquipmentAsset> ENDIUM_ASSET = asset("endium");
