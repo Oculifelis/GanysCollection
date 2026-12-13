@@ -1,9 +1,3 @@
 {
-  "replace": false,
-  "values": [
-    {
-      "id": "mariculture:raw_blazefish",
-      "required": false
-    }
-  ]
+  "values": []
 }

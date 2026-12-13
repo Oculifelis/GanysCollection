@@ -51,6 +51,7 @@ public class GanysCollection {
         dev.oculifelis.ganys.test.GanysGameTests.register(modBus);
         dev.oculifelis.ganys.test.CompatLightGameTests.register(modBus);
         dev.oculifelis.ganys.test.CompatMetalGameTests.register(modBus);
+        modBus.addListener(dev.oculifelis.ganys.compat.CompatPacks::add);
         if (net.neoforged.fml.ModList.get().isLoaded("thaumaturge"))
             NeoForge.EVENT_BUS.addListener(dev.oculifelis.ganys.compat.GolemShrubHarvest::onBreak);
         if (FMLEnvironment.getDist() == Dist.CLIENT) GanysClient.init(modBus);
