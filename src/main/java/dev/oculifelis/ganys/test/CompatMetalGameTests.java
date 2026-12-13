@@ -48,7 +48,7 @@ public final class CompatMetalGameTests {
             DeferredRegister.create(Registries.TEST_FUNCTION, GanysCollection.MOD_ID);
     private static final Map<String, Consumer<GameTestHelper>> TESTS = Map.of(
             "molten_fluids_register", CompatMetalGameTests::moltenFluids,
-            "hephaestus_data_follows_host", CompatMetalGameTests::hephaestusData,
+            "tinkers_data_follows_host", CompatMetalGameTests::tinkersData,
             "mariculture_catches_feed_machines", CompatMetalGameTests::maricultureCatches,
             "slowlight_dark_glow_boxes", CompatMetalGameTests::darkGlowBoxes,
             "golem_picks_wither_shrub", CompatMetalGameTests::golemPicksShrub);
@@ -90,16 +90,14 @@ public final class CompatMetalGameTests {
         helper.succeed();
     }
 
-    /** Smeltery recipes exist with Hephaestus; tool part recipes also need Hephaestus Tools. */
-    static void hephaestusData(GameTestHelper helper) {
-        boolean forge = ModList.get().isLoaded("hephaestus");
-        boolean tools = forge && ModList.get().isLoaded("hephaestus_tools");
+    /** Smeltery, casting and tool material recipes exist exactly when Tinkers' Construct is loaded. */
+    static void tinkersData(GameTestHelper helper) {
+        boolean loaded = ModList.get().isLoaded("tconstruct");
         for (String metal : List.of("endium", "blaze")) {
             for (String name : List.of("melting_ingot", "melting_nugget", "melting_block", "melting_raw",
-                    "casting_ingot", "casting_nugget", "casting_block"))
-                expect(helper, "compat/hephaestus/" + metal + "/" + name, forge);
-            for (String name : List.of("part_casting_pick_head", "part_melting_pick_head", "part_casting_tool_handle"))
-                expect(helper, "compat/hephaestus/" + metal + "/" + name, tools);
+                    "casting_ingot_gold_cast", "casting_ingot_sand_cast", "casting_nugget_gold_cast", "casting_block",
+                    "material_ingot", "material_casting", "material_melting"))
+                expect(helper, "compat/tconstruct/" + metal + "/" + name, loaded);
         }
         helper.succeed();
     }

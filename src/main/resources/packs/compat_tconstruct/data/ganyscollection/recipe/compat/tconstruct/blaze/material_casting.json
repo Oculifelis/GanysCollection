@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "tinkers_construct"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "blaze_metal"
+    }
+  ],
+  "type": "tconstruct:material_fluid",
+  "fluid": {
+    "amount": 90,
+    "tag": "c:molten_blaze"
+  },
+  "output": "ganyscollection:blaze",
+  "temperature": 1000
+}

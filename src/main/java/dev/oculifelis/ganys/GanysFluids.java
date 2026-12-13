@@ -29,7 +29,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
  * Molten endium and molten blaze: real fluids with a source, a flowing form, a liquid block and a bucket. Smelteries
- * (Mariculture, Hephaestus) melt the metals into them and cast them back; the recipes live in data under conditions.
+ * (Mariculture, Tinkers' Construct) melt the metals into them and cast them back; the recipes live in data under conditions.
  */
 public final class GanysFluids {
     public static final DeferredRegister<FluidType> TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, GanysCollection.MOD_ID);
