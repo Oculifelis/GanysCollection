@@ -71,7 +71,7 @@ public final class GanysFluids {
             source = FLUIDS.register(name, () -> new BaseFlowingFluid.Source(properties()));
             flowing = FLUIDS.register("flowing_" + name, () -> new BaseFlowingFluid.Flowing(properties()));
             block = BLOCKS.registerBlock(name, p -> new MoltenBlock(source.get(), p), () -> BlockBehaviour.Properties.of()
-                    .mapColor(color).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.DESTROY)
+                    .mapColor(color).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED)
                     .noLootTable().liquid().lightLevel(s -> light));
             bucket = ITEMS.registerItem(name + "_bucket", p -> new BucketItem(source.get(), p.craftRemainder(Items.BUCKET).stacksTo(1)));
         }
