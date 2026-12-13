@@ -7,3 +7,5 @@ run-server/
 *.log
 .idea/
 run-gametest/
+compat-test.gradle
+compat-mods/

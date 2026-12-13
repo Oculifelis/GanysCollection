@@ -26,6 +26,9 @@ dependencies {
     modRuntimeOnly "top.theillusivec4.curios:curios-forge:${curios_version}"
 }
 
+// Optional local test setup: other mods to run beside this one in the dev server (not part of the build).
+if (file('compat-test.gradle').exists()) apply from: 'compat-test.gradle'
+
 legacyForge {
     version = "${minecraft_version}-${forge_version}"
     parchment {
