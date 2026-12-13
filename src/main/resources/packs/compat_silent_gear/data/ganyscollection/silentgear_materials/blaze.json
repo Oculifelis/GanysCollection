@@ -1,0 +1,75 @@
+{
+  "type": "silentgear:standard",
+  "simple": true,
+  "harvest_tier": "minecraft:iron",
+  "availability": {
+    "tier": 2,
+    "categories": [
+      "metal"
+    ],
+    "visible": true,
+    "gear_blacklist": [],
+    "can_salvage": true
+  },
+  "crafting_items": {
+    "main": {
+      "tag": "forge:ingots/blaze"
+    }
+  },
+  "name": {
+    "translate": "material.ganyscollection.blaze"
+  },
+  "stats": {
+    "main": {
+      "armor": 15.0,
+      "armor/boots": 2.0,
+      "armor/chestplate": 6.0,
+      "armor/helmet": 2.0,
+      "armor/leggings": 5.0,
+      "armor_durability": 3.0,
+      "armor_toughness": 0.0,
+      "melee_damage": 2.0,
+      "attack_speed": 0.0,
+      "charging_value": 1.1,
+      "ranged_speed": 0.1,
+      "durability": 160.0,
+      "enchantment_value": 25.0,
+      "harvest_speed": 10.0,
+      "magic_armor": 8.0,
+      "magic_damage": 3.0,
+      "projectile_accuracy": 1.0,
+      "projectile_speed": 1.1,
+      "ranged_damage": 1.0,
+      "rarity": 40.0
+    }
+  },
+  "traits": {
+    "main": [
+      {
+        "name": "silentgear:fiery",
+        "level": 1
+      },
+      {
+        "name": "silentgear:flame_ward",
+        "level": 1
+      }
+    ]
+  },
+  "model": {
+    "main/all": [
+      {
+        "texture": "silentgear:main_generic_hc",
+        "color": "#E08021"
+      },
+      {
+        "texture": "silentgear:_highlight"
+      }
+    ],
+    "main/fragment": [
+      {
+        "texture": "silentgear:metal",
+        "color": "#E08021"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mariculture:fish_meal",
+      "required": false
+    },
+    {
+      "id": "mariculture:kelp_wrap",
+      "required": false
+    }
+  ]
+}

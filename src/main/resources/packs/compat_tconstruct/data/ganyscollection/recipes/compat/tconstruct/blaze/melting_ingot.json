@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "tinkers_construct"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "blaze_metal"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "forge:ingots/blaze"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "forge:molten_blaze"
+  },
+  "temperature": 1000,
+  "time": 65
+}

@@ -46,6 +46,8 @@ public class GanysCollection {
         GanysWorks.RECIPE_SERIALIZERS.register(modBus);
         GanysMachines.register(modBus);
         GanysEnd.register(modBus);
+        GanysFluids.register(modBus);
+        modBus.addListener(dev.oculifelis.ganys.compat.CompatPacks::add);
         GanysItems.TABS.register(modBus);
         GanysLoot.register(modBus);
         GanysEvents.register(modBus);

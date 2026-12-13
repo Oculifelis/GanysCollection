@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "color"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "colorfly"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "glowing_reed"
+    }
+  ],
+  "type": "color:brewing",
+  "input": "minecraft:awkward",
+  "ingredients": [
+    "ganyscollection:glowing_reed"
+  ],
+  "result": "color:glowing_potion"
+}

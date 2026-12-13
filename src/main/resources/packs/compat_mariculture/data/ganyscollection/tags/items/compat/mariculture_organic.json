@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#mariculture:raw_fish",
+      "required": false
+    },
+    {
+      "id": "#mariculture:coral",
+      "required": false
+    },
+    {
+      "id": "#mariculture:bait",
+      "required": false
+    }
+  ]
+}

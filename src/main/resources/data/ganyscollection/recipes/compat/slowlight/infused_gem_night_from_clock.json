@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "slowlight"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "slowlight"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "time_manipulator"
+    }
+  ],
+  "type": "slowlight:ageing",
+  "ingredient": {
+    "item": "minecraft:clock"
+  },
+  "result": {
+    "item": "ganyscollection:infused_gem_night",
+    "count": 4
+  },
+  "days": 1,
+  "condition": {
+    "sky": "open",
+    "time": "night"
+  }
+}

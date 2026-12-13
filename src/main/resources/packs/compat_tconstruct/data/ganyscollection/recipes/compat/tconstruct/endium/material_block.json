@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "tinkers_construct"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "endium"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "tag": "forge:storage_blocks/endium"
+  },
+  "material": "ganyscollection:endium",
+  "needed": 1,
+  "value": 9
+}

@@ -1562,4 +1562,61 @@ public final class GanysGameTests {
         }
         helper.succeed();
     }
+
+    /** Complicated Bees data loads only when that mod is present. */
+    @GameTest(template = "empty")
+    public static void compatDataOptional(GameTestHelper helper) {
+        boolean bees = net.minecraftforge.fml.ModList.get().isLoaded("complicated_bees");
+        boolean loaded = recipes(helper).byKey(GanysCollection.id("complicated_bees/centrifuge/endium_comb")).isPresent();
+        helper.assertTrue(loaded == bees, "endium comb centrifuge recipe should load only with Complicated Bees");
+        helper.succeed();
+    }
+
+    /**
+     * The Silent Gear materials ship as plain data that only Silent Gear reads: each file parses, its ingredient tag
+     * holds the Gany's item, and its numbers match the Gany's tool and armour materials.
+     */
+    @GameTest(template = "empty")
+    public static void silentGearMaterials(GameTestHelper helper) {
+        var resources = helper.getLevel().getServer().getResourceManager();
+        Object[][] materials = {
+                {"endium", new ItemStack(GanysItems.ENDIUM_INGOT.get()), dev.oculifelis.ganys.GanysMaterials.ENDIUM,
+                        dev.oculifelis.ganys.GanysMaterials.ENDIUM_ARMOR, dev.oculifelis.ganys.GanysMaterials.ENDIUM_DURABILITY},
+                {"blaze", new ItemStack(GanysItems.BLAZE_INGOT.get()), null, dev.oculifelis.ganys.GanysMaterials.BLAZE_ARMOR,
+                        dev.oculifelis.ganys.GanysMaterials.BLAZE_DURABILITY},
+                {"ice", new ItemStack(Items.PACKED_ICE), GanysSurface.ICE, null, 0}};
+        for (Object[] m : materials) {
+            String name = (String) m[0];
+            JsonObject json;
+            try (Reader reader = resources.getResourceOrThrow(GanysCollection.id("silentgear_materials/" + name + ".json")).openAsReader()) {
+                json = JsonParser.parseReader(reader).getAsJsonObject();
+            } catch (Exception e) {
+                helper.fail(name + " material could not be read: " + e);
+                return;
+            }
+            JsonObject ingredient = json.getAsJsonObject("crafting_items").getAsJsonObject("main");
+            helper.assertTrue(ingredient.has("tag"), name + " ingredient is not a tag");
+            var tag = net.minecraft.tags.TagKey.create(Registries.ITEM, new net.minecraft.resources.ResourceLocation(ingredient.get("tag").getAsString()));
+            helper.assertTrue(((ItemStack) m[1]).is(tag), name + " ingredient tag does not hold the Gany's item");
+            helper.assertTrue(json.getAsJsonObject("name").get("translate").getAsString()
+                    .equals("material.ganyscollection." + name), name + " has the wrong name key");
+            JsonObject main = json.getAsJsonObject("stats").getAsJsonObject("main");
+            if (m[2] instanceof net.minecraft.world.item.Tier tool) {
+                helper.assertTrue(main.get("durability").getAsInt() == tool.getUses(), name + " durability differs");
+                helper.assertTrue(main.get("harvest_speed").getAsFloat() == tool.getSpeed(), name + " speed differs");
+                helper.assertTrue(main.get("melee_damage").getAsFloat() == tool.getAttackDamageBonus(), name + " damage differs");
+                // Endium tools take no enchantments in the original, so their material carries 0.
+                int enchanting = tool == dev.oculifelis.ganys.GanysMaterials.ENDIUM ? 0 : tool.getEnchantmentValue();
+                helper.assertTrue(main.get("enchantment_value").getAsInt() == enchanting, name + " enchantability differs");
+            }
+            if (m[3] instanceof net.minecraft.world.item.ArmorMaterial armour) {
+                helper.assertTrue(main.get("armor_durability").getAsInt() == (Integer) m[4], name + " armour durability differs");
+                for (var type : net.minecraft.world.item.ArmorItem.Type.values()) {
+                    String key = "armor/" + type.getName();
+                    helper.assertTrue(main.has(key) && main.get(key).getAsInt() == armour.getDefenseForType(type), name + " " + key + " differs");
+                }
+            }
+        }
+        helper.succeed();
+    }
 }

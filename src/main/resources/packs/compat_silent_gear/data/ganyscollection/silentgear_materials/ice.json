@@ -1,0 +1,75 @@
+{
+  "type": "silentgear:standard",
+  "simple": true,
+  "harvest_tier": "minecraft:iron",
+  "availability": {
+    "tier": 2,
+    "categories": [
+      "rock"
+    ],
+    "visible": true,
+    "gear_blacklist": [],
+    "can_salvage": true
+  },
+  "crafting_items": {
+    "main": {
+      "tag": "ganyscollection:ice_tool_materials"
+    }
+  },
+  "name": {
+    "translate": "material.ganyscollection.ice"
+  },
+  "stats": {
+    "main": {
+      "armor": 11.0,
+      "armor/boots": 1.0,
+      "armor/chestplate": 5.0,
+      "armor/helmet": 2.0,
+      "armor/leggings": 3.0,
+      "armor_durability": 12.0,
+      "armor_toughness": 0.0,
+      "melee_damage": 2.0,
+      "attack_speed": 0.0,
+      "charging_value": 0.8,
+      "ranged_speed": 0.0,
+      "durability": 512.0,
+      "enchantment_value": 14.0,
+      "harvest_speed": 6.0,
+      "magic_armor": 4.0,
+      "magic_damage": 1.0,
+      "projectile_accuracy": 1.0,
+      "projectile_speed": 1.0,
+      "ranged_damage": 1.0,
+      "rarity": 15.0
+    }
+  },
+  "traits": {
+    "main": [
+      {
+        "name": "silentgear:chilled",
+        "level": 2
+      },
+      {
+        "name": "silentgear:snow_walker",
+        "level": 1
+      }
+    ]
+  },
+  "model": {
+    "main/all": [
+      {
+        "texture": "silentgear:main_generic_lc",
+        "color": "#86AEFD"
+      },
+      {
+        "texture": "silentgear:_highlight"
+      }
+    ],
+    "main/fragment": [
+      {
+        "texture": "silentgear:stone",
+        "color": "#86AEFD"
+      }
+    ]
+  }
+}

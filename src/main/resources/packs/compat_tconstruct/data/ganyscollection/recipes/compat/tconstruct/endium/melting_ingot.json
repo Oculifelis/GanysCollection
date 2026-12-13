@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "tinkers_construct"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "endium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "forge:ingots/endium"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "forge:molten_endium"
+  },
+  "temperature": 1200,
+  "time": 72
+}

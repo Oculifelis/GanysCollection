@@ -1,0 +1,15 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:conditional_melee_damage",
+      "each_level": 3.0,
+      "percent": false,
+      "target": {
+        "type": "mantle:tag",
+        "tag": "ganyscollection:weak_to_blaze"
+      }
+    }
+  ],
+  "tooltip_display": "always"
+}

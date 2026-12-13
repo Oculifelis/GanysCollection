@@ -1,0 +1,83 @@
+{
+  "color": "45aca5",
+  "default_chromosome": {
+    "complicated_bees:active_time": {
+      "data": "diurnal",
+      "dominant": 1
+    },
+    "complicated_bees:cave_dwelling": {
+      "data": 0,
+      "dominant": 1
+    },
+    "complicated_bees:effect": {
+      "data": "complicated_bees:ends",
+      "dominant": 0
+    },
+    "complicated_bees:fertility": {
+      "data": 2,
+      "dominant": 1
+    },
+    "complicated_bees:flower": {
+      "data": "ganyscollection:ender_flower",
+      "dominant": 1
+    },
+    "complicated_bees:humidity": {
+      "data": "normal",
+      "dominant": 1,
+      "tolerance": "NONE"
+    },
+    "complicated_bees:lifespan": {
+      "data": "long",
+      "dominant": 0
+    },
+    "complicated_bees:productivity": {
+      "data": "slower",
+      "dominant": 0
+    },
+    "complicated_bees:species": {
+      "data": "ganyscollection:endium",
+      "dominant": 1
+    },
+    "complicated_bees:temperature": {
+      "data": "cold",
+      "dominant": 1,
+      "tolerance": "UP_2"
+    },
+    "complicated_bees:territory": {
+      "data": [
+        4,
+        2
+      ],
+      "dominant": 1
+    },
+    "complicated_bees:weatherproof": {
+      "data": 0,
+      "dominant": 1
+    }
+  },
+  "dominant": false,
+  "foil": false,
+  "nest_color": "2f1d4b",
+  "products": [
+    {
+      "chance": 0.2,
+      "item": "complicated_bees:comb",
+      "nbt": {
+        "comb_type": "complicated_bees:mysterious"
+      }
+    },
+    {
+      "chance": 0.15,
+      "item": "complicated_bees:comb",
+      "nbt": {
+        "comb_type": "ganyscollection:endium"
+      }
+    }
+  ],
+  "specialty_products": [
+    {
+      "chance": 0.05,
+      "item": "ganyscollection:endium_nugget"
+    }
+  ]
+}

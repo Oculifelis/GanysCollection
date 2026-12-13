@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "requires": [
+    "mariculture"
+  ],
+  "changes": [
+    {
+      "type": "fuel_add",
+      "item": "ganyscollection:blaze_block",
+      "max_temperature": 2000,
+      "temperature_per_tick": 240,
+      "ticks_per_step": 21600
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:lava_berry",
+      "temperature": 1200,
+      "fluid": "minecraft:lava",
+      "amount": 100
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:quartz_berry",
+      "temperature": 1670,
+      "fluid": "mariculture:molten_glass",
+      "amount": 125
+    },
+    {
+      "type": "loot_add",
+      "item": "ganyscollection:lava_berry",
+      "chance": 10,
+      "rarity": "junk",
+      "dimension": "nether",
+      "rod": "old"
+    },
+    {
+      "type": "loot_add",
+      "item": "ganyscollection:hell_bush_seeds",
+      "chance": 8,
+      "rarity": "junk",
+      "dimension": "nether",
+      "rod": "old"
+    },
+    {
+      "type": "loot_add",
+      "item": "ganyscollection:quartz_berry_seeds",
+      "chance": 8,
+      "rarity": "junk",
+      "dimension": "nether",
+      "rod": "old"
+    },
+    {
+      "type": "loot_add",
+      "item": "ganyscollection:glowing_reed",
+      "chance": 8,
+      "rarity": "junk",
+      "dimension": "nether",
+      "rod": "old"
+    },
+    {
+      "type": "loot_add",
+      "item": "ganyscollection:ghost_seeds",
+      "chance": 5,
+      "rarity": "good",
+      "dimension": "nether",
+      "rod": "good"
+    },
+    {
+      "type": "loot_add",
+      "item": "ganyscollection:wither_seeds",
+      "chance": 2,
+      "rarity": "rare",
+      "dimension": "nether",
+      "rod": "dire"
+    },
+    {
+      "type": "loot_add",
+      "item": "ganyscollection:endium_nugget",
+      "chance": 10,
+      "rarity": "junk",
+      "dimension": "end",
+      "rod": "old"
+    },
+    {
+      "type": "loot_add",
+      "item": "ganyscollection:ender_flower",
+      "chance": 5,
+      "rarity": "good",
+      "dimension": "end",
+      "rod": "good"
+    },
+    {
+      "type": "loot_add",
+      "item": "ganyscollection:raw_endium",
+      "chance": 3,
+      "rarity": "rare",
+      "dimension": "end",
+      "rod": "dire"
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:endium_ingot",
+      "temperature": 1650,
+      "fluid": "ganyscollection:molten_endium",
+      "amount": 144
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:endium_nugget",
+      "temperature": 1650,
+      "fluid": "ganyscollection:molten_endium",
+      "amount": 16
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:endium_block",
+      "temperature": 1650,
+      "fluid": "ganyscollection:molten_endium",
+      "amount": 1296
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:raw_endium",
+      "temperature": 1650,
+      "fluid": "ganyscollection:molten_endium",
+      "amount": 288
+    },
+    {
+      "type": "casting_add",
+      "caster": "ingot",
+      "fluid": "ganyscollection:molten_endium",
+      "result": "ganyscollection:endium_ingot"
+    },
+    {
+      "type": "casting_add",
+      "caster": "nugget",
+      "fluid": "ganyscollection:molten_endium",
+      "result": "ganyscollection:endium_nugget"
+    },
+    {
+      "type": "casting_add",
+      "caster": "block",
+      "fluid": "ganyscollection:molten_endium",
+      "result": "ganyscollection:endium_block"
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:blaze_ingot",
+      "temperature": 1300,
+      "fluid": "ganyscollection:molten_blaze",
+      "amount": 144
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:blaze_nugget",
+      "temperature": 1300,
+      "fluid": "ganyscollection:molten_blaze",
+      "amount": 16
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:blaze_block",
+      "temperature": 1300,
+      "fluid": "ganyscollection:molten_blaze",
+      "amount": 1296
+    },
+    {
+      "type": "melting_add",
+      "input": "ganyscollection:raw_blaze_ingot",
+      "temperature": 1300,
+      "fluid": "ganyscollection:molten_blaze",
+      "amount": 144
+    },
+    {
+      "type": "casting_add",
+      "caster": "ingot",
+      "fluid": "ganyscollection:molten_blaze",
+      "result": "ganyscollection:blaze_ingot"
+    },
+    {
+      "type": "casting_add",
+      "caster": "nugget",
+      "fluid": "ganyscollection:molten_blaze",
+      "result": "ganyscollection:blaze_nugget"
+    },
+    {
+      "type": "casting_add",
+      "caster": "block",
+      "fluid": "ganyscollection:molten_blaze",
+      "result": "ganyscollection:blaze_block"
+    }
+  ]
+}

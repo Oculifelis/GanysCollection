@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "tinkers_construct"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "blaze_metal"
+    }
+  ],
+  "type": "tconstruct:casting_basin",
+  "cooling_time": 195,
+  "fluid": {
+    "amount": 810,
+    "tag": "forge:molten_blaze"
+  },
+  "result": {
+    "tag": "forge:storage_blocks/blaze"
+  }
+}

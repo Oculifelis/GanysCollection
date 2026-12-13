@@ -1,0 +1,12 @@
+{
+  "chance": 0.08,
+  "conditions": {
+    "complicated_bees:temperature": {
+      "min": "hellish",
+      "max": "hellish"
+    }
+  },
+  "first": "complicated_bees:infernal",
+  "result": "ganyscollection:blazing",
+  "second": "complicated_bees:quartz"
+}

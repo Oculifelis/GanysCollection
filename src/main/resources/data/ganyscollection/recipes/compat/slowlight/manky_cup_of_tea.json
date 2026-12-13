@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "slowlight"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "slowlight"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "tea"
+    }
+  ],
+  "type": "slowlight:ageing",
+  "ingredient": {
+    "item": "ganyscollection:cup_of_tea"
+  },
+  "result": {
+    "item": "ganyscollection:manky_cup_of_tea",
+    "count": 1
+  },
+  "days": 2
+}

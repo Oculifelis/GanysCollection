@@ -1,0 +1,24 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "tinkers_construct"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "blaze_metal"
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/nugget"
+  },
+  "cooling_time": 21,
+  "fluid": {
+    "amount": 10,
+    "tag": "forge:molten_blaze"
+  },
+  "result": {
+    "tag": "forge:nuggets/blaze"
+  }
+}

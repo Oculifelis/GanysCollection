@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "tinkers_construct"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "blaze_metal"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "tag": "forge:storage_blocks/blaze"
+  },
+  "material": "ganyscollection:blaze",
+  "needed": 1,
+  "value": 9
+}

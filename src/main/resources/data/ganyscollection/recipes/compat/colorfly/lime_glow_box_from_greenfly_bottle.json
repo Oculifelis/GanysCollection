@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "color"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "colorfly"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "glow_boxes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " y ",
+    "yxy",
+    " y "
+  ],
+  "key": {
+    "x": {
+      "item": "color:greenfly_bottle"
+    },
+    "y": {
+      "tag": "forge:glass_panes"
+    }
+  },
+  "result": {
+    "item": "ganyscollection:lime_glow_box",
+    "count": 4
+  }
+}

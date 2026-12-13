@@ -1,0 +1,11 @@
+{
+  "chance": 0.08,
+  "conditions": {
+    "complicated_bees:dimension": {
+      "dimension": "minecraft:the_end"
+    }
+  },
+  "first": "complicated_bees:ender",
+  "result": "ganyscollection:endium",
+  "second": "complicated_bees:precious"
+}

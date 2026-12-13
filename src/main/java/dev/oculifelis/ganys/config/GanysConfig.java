@@ -7,7 +7,8 @@ import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
  * Common config: one switch per feature, all on by default. A feature that is off loses its recipes, loot modifiers and
- * world gen through the ganyscollection:feature load condition; its blocks and items stay registered.
+ * world gen through the ganyscollection:feature load condition; its blocks and items stay registered. A compat group
+ * that is off loses its recipes, materials and data for that mod.
  */
 public final class GanysConfig {
     public static final Map<String, List<String>> SECTIONS = new LinkedHashMap<>();
@@ -25,6 +26,8 @@ public final class GanysConfig {
                 "volcanic_furnace", "thermal_smelter", "magmatic_centrifuge"));
         SECTIONS.put("end", List.of("endium", "ender_scythe", "ender_pearl_blocks", "ender_flower", "endstone_tiles", "ender_furnace", "time_manipulator",
                 "filtering_hoppers", "speedy_hoppers", "shifters", "ender_toggler", "infinite_water_source", "emulator", "inventory_binder"));
+        // other mods: each group only matters while that mod is installed
+        SECTIONS.put("compat", List.of("tinkers_construct", "silent_gear", "mariculture", "complicated_bees", "slowlight", "colorfly"));
     }
 
     private static final Map<String, ForgeConfigSpec.BooleanValue> VALUES = new LinkedHashMap<>();
