@@ -323,6 +323,9 @@
         }
       ],
       "amount": 256
+    },
+    "#ganyscollection:compat/mariculture_volcanic": {
+      "amount": 25
     }
   }
 }

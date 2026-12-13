@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "tinkers_construct"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "blaze_metal"
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/ingot"
+  },
+  "cooling_time": 65,
+  "fluid": {
+    "amount": 90,
+    "tag": "c:molten_blaze"
+  },
+  "result": {
+    "tag": "c:ingots/blaze"
+  }
+}

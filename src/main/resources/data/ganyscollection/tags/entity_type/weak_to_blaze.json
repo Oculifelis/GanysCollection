@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:stray",
+    "minecraft:snow_golem",
+    "minecraft:polar_bear",
+    {
+      "id": "minecraft:bogged",
+      "required": false
+    }
+  ]
+}

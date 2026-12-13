@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slowlight"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "slowlight"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "spectre_wheat"
+    }
+  ],
+  "type": "slowlight:transit",
+  "ingredient": {
+    "item": "minecraft:bread"
+  },
+  "result": {
+    "id": "ganyscollection:dimensional_bread",
+    "count": 1
+  },
+  "from": "any",
+  "to": "minecraft:the_end"
+}

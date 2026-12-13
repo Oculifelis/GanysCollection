@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slowlight"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "slowlight"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "glow_boxes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " y ",
+    "yxy",
+    " y "
+  ],
+  "key": {
+    "x": {
+      "item": "slowlight:slowlight_shard"
+    },
+    "y": {
+      "tag": "c:glass_panes"
+    }
+  },
+  "result": {
+    "id": "ganyscollection:blue_glow_box",
+    "count": 4
+  }
+}

@@ -710,6 +710,12 @@
         }
       ],
       "yield": 18
+    },
+    "#ganyscollection:compat/mariculture_organic": {
+      "yield": 2
+    },
+    "#ganyscollection:compat/mariculture_organic_small": {
+      "yield": 1
     }
   }
 }

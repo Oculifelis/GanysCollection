@@ -26,6 +26,8 @@ public final class GanysMaterials {
 
     /** Diamond level, 131 uses, speed 12, +1.5 damage. Enchantability 0, as in the original. */
     public static final Tier ENDIUM = new EndiumTier(131);
+    /** Endium sword and ender scythe: the tool stats with 500 uses, so the weapons last. */
+    public static final Tier ENDIUM_WEAPON = new EndiumTier(500);
     public static final Tier REINFORCED_ENDIUM = new EndiumTier(1561);
 
     /** Armour durability multipliers: durability is ArmorItem.Type's base times this. */
