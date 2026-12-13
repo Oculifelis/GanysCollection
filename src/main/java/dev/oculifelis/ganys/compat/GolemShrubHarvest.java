@@ -1,6 +1,7 @@
 package dev.oculifelis.ganys.compat;
 
 import dev.oculifelis.ganys.block.WitherShrubBlock;
+import dev.oculifelis.ganys.config.GanysConfig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -24,6 +25,7 @@ public final class GolemShrubHarvest {
 
     public static void onBreak(BreakBlockEvent event) {
         if (!(event.getState().getBlock() instanceof WitherShrubBlock)) return;
+        if (!GanysConfig.enabled("thaumaturge")) return;
         if (!(event.getLevel() instanceof Level level) || level.isClientSide()) return;
         if (!isGolem(event.getPlayer())) return;
         event.setCanceled(true);

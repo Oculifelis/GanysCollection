@@ -5,6 +5,10 @@
       "modid": "hephaestus_tools"
     },
     {
+      "type": "ganyscollection:feature",
+      "feature": "hephaestus"
+    },
+    {
       "type": "neoforge:not",
       "value": {
         "type": "neoforge:tag_empty",

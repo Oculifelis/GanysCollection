@@ -6,6 +6,10 @@
     },
     {
       "type": "ganyscollection:feature",
+      "feature": "colorfly"
+    },
+    {
+      "type": "ganyscollection:feature",
       "feature": "glowing_reed"
     }
   ],

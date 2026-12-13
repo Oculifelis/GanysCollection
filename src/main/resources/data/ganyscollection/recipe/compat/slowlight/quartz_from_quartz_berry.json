@@ -6,6 +6,10 @@
     },
     {
       "type": "ganyscollection:feature",
+      "feature": "slowlight"
+    },
+    {
+      "type": "ganyscollection:feature",
       "feature": "quartz_berries"
     }
   ],

@@ -10,6 +10,10 @@
     },
     {
       "type": "ganyscollection:feature",
+      "feature": "hephaestus"
+    },
+    {
+      "type": "ganyscollection:feature",
       "feature": "blaze_metal"
     }
   ],
