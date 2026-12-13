@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "complicated_bees"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "complicated_bees"
+    }
+  ],
+  "type": "complicated_bees:mutation",
+  "chance": 0.06,
+  "conditions": {
+    "complicated_bees:temperature": {
+      "min": "hellish",
+      "max": "hellish"
+    },
+    "complicated_bees:block_under": {
+      "block": "minecraft:soul_soil"
+    }
+  },
+  "first": "complicated_bees:haunted",
+  "result": "ganyscollection:withered",
+  "second": "complicated_bees:fiendish"
+}

@@ -9,6 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -57,16 +58,24 @@ public class WitherShrubBlock extends NetherCropBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        return pickSkulls(level, pos, player) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+    }
+
+    /**
+     * Breaks every skull hanging on the shrub's sides so it drops, leaving the shrub itself in place. Used by a player's
+     * hand and by harvesting golems. Returns whether there was anything to pick.
+     */
+    public static boolean pickSkulls(Level level, BlockPos pos, Entity picker) {
         boolean picked = false;
         for (Direction d : shuffled(level.getRandom())) {
             BlockPos at = pos.relative(d);
             BlockState there = level.getBlockState(at);
             if (there.is(GanysTags.WITHER_SHRUB_HARVEST)) {
-                if (!level.isClientSide()) level.destroyBlock(at, true, player);
+                if (!level.isClientSide()) level.destroyBlock(at, true, picker);
                 picked = true;
             }
         }
-        return picked ? InteractionResult.SUCCESS : InteractionResult.PASS;
+        return picked;
     }
 
     private static List<Direction> shuffled(RandomSource random) {

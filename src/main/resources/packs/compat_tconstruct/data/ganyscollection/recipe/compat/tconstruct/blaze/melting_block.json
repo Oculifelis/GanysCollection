@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ganyscollection:feature",
+      "feature": "tinkers_construct"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "blaze_metal"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": "#c:storage_blocks/blaze",
+  "result": {
+    "amount": 810,
+    "tag": "c:molten_blaze"
+  },
+  "temperature": 1000,
+  "time": 195
+}

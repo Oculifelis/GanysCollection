@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "complicated_bees"
+    },
+    {
+      "type": "ganyscollection:feature",
+      "feature": "complicated_bees"
+    }
+  ],
+  "blocks": [
+    "ganyscollection:camellia"
+  ]
+}

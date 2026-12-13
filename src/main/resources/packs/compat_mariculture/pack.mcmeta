@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Gany's Collection support for Mariculture",
+    "min_format": [
+      121,
+      0
+    ],
+    "max_format": [
+      121,
+      0
+    ]
+  }
+}
