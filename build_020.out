@@ -1,0 +1,7 @@
+2026-12-13T13:04:08-05:00 waiting for medium points: over budget: 10 of 10 points in use; a medium job needs 2
+2026-12-13T13:09:09-05:00 waiting for medium points: not your turn yet (queue order)
+2026-12-13T13:10:09-05:00 waiting for medium points: over budget: 10 of 10 points in use; a medium job needs 2
+2026-12-13T13:12:09-05:00 claimed heavy-job-p2.lock (medium) for jobrunner build runGameTestServer
+2026-12-13T13:12:09-05:00 started pid 59116: cmd /c ..\GanysCollection_1201\gradlew.bat build runGameTestServer --no-daemon --max-workers=4 -Dorg.gradle.jvmargs=-Xmx4g
+2026-12-13T13:13:48-05:00 released heavy-job-p2.lock
+2026-12-13T13:13:48-05:00 PASS PASS; build runGameTestServer; GameTests 76 passed, 0 failed; 1 jar(s) (8c09560, 2026-12-13T13:13)  result: ..\GanysCollection_1201\build\jobrunner\result.json
